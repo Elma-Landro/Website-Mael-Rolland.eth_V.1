@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thesis - Maël Rolland</title>
+    <title>Thèse - Maël Rolland</title>
+    <link rel="alternate" type="text/markdown" href="assets/MD/lecture.md" title="Textes de la thèse">
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon_16x16.png">
-    
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+
     <link rel="stylesheet" href="style.css">
     
         <style>
@@ -216,8 +215,10 @@
             max-width: 315px;
         }
         .shorts-wrap iframe {
-            width: 315px;
-            height: 560px;
+            width: min(315px,100%);
+            aspect-ratio: 9/16;
+            height: auto;
+            box-sizing: border-box;
             border: 2px solid #ffaa33;
             display: block;
             margin: 0 auto;
@@ -334,7 +335,7 @@
         
         </style>    
 </head>
-<body>
+<body class="thesis-front">
     <!-- Theme Toggle -->
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Basculer mode sombre/clair">
         <img id="theme-icon" src="assets/icons/Moon.jpg" alt="Lune"> <span id="theme-text">Sombre</span>
@@ -354,27 +355,25 @@
     <div class="container">
         <header>
             <h1 class="main-title">Thèse</h1>
-            <p class="subtitle">Au-delà des codes : infrastructures discrètes et gouvernance polycentrique des cryptomonnaies Bitcoin et Ethereum dévoilées par leurs crises</p>
+            <p class="subtitle">Au-delà des codes : infrastructure et gouvernance discrète et polycentrique des cryptomonnaies Bitcoin et Ethereum dévoilées par leurs crises</p>
             <div class="video-hero-wrap">
-                <iframe
-                    src="https://www.youtube.com/embed/FlzuhVJaM6M"
-                    frameborder="0"
-                    allowfullscreen
-                    title="Au-delà des codes — la thèse en 4 minutes">
-                </iframe>
+                <details class="thesis-media">
+                <summary>La thèse en quatre minutes</summary>
+                <a href="https://www.youtube.com/watch?v=FlzuhVJaM6M" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
+                <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/FlzuhVJaM6M" allowfullscreen title="La thèse en quatre minutes"></iframe></template>
+            </details>
             </div>
-            <p class="video-hero-label">— la thèse en 4 minutes —</p>
         </header>
 
         <section class="these-section">
             <div class="these-intro">
-                <p>Cette thèse analyse les cryptomonnaies Bitcoin et Ethereum ainsi que leurs formes de gouvernance en remettant en question les récits libéraux-technicistes qui les décrivent comme acéphales, décentralisées, autonomes, neutres</p>
+                <p>Que reste-t-il du gouvernement par le code lorsqu’une crise oblige à en discuter les règles ? La thèse suit les collectifs qui entretiennent Bitcoin et Ethereum, les usages qui font de leurs unités de compte des monnaies et les accords qui permettent d’intervenir sur les protocoles.</p>
             </div>
 
             <!-- ── Lecteur interactif ── -->
             <div class="reader-card">
                 <div class="reader-card-title">◈ LECTEUR INTERACTIF</div>
-                <p class="reader-card-desc">Texte intégral de la thèse — structuré, exportable,<br>lisible par machine. 564 pages.</p>
+                <p class="reader-card-desc">Texte français et traduction de travail en anglais.<br>Pour citer la thèse, consulter le PDF original de 455 pages.</p>
                 <div class="reader-tags">
                     <span class="reader-tag">MARKDOWN</span>
                     <span class="reader-tag">JSON</span>
@@ -382,19 +381,19 @@
                     <span class="reader-tag">AGENT-READABLE</span>
                 </div>
                 <div class="soutenance-button">
-                    <a href="lecteur.html"><img src="assets/icons/eye-pixel.svg" class="pixel-icon" alt="" style="height:1.1em;vertical-align:middle;margin-right:6px;image-rendering:pixelated;">LIRE LA THESE</a>
+                    <a href="lecteur.html"><img src="assets/icons/eye-pixel.svg" class="pixel-icon" alt="" style="height:1.1em;vertical-align:middle;margin-right:6px;image-rendering:pixelated;">LIRE LA THÈSE</a>
                 </div>
             </div>
 
             <!-- ── Téléchargements ── -->
-            <div class="section-divider">TELECHARGER</div>
+            <div class="section-divider">TÉLÉCHARGER</div>
 
             <div class="download-complete download-item">
                 <div class="tooltip-container">
-                    <a href="https://www.researchgate.net/profile/Mael-Rolland/publication/387786227_ROLLAND_Mael_-_These_-_Au-dela_des_codes_infrastructure_et_gouvernance_polycentrique_des_cryptomonnaies_2024/links/677d00a7e74ca64e1f52b385/ROLLAND-Mael-These-Au-dela-des-codes-infrastructure-et-gouvernance-polycentrique-des-cryptomonnaies-2024.pdf" class="pixel-button large" target="_blank" rel="noopener noreferrer">Télécharger la thèse complète
+                    <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf" download class="pixel-button large" target="_blank" rel="noopener noreferrer">Télécharger la thèse complète
                     <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="PDF">
                     </a>
-                    <div class="tooltip-text">Thèse de doctorat complète (564 pages) - tous chapitres inclus</div>
+                    <div class="tooltip-text">Thèse de doctorat complète (455 pages) - tous chapitres inclus</div>
                 </div>
                 <div class="checksum-container">
                     <button class="checksum-toggle" onclick="toggleChecksum('checksum-complete')">Checksum (SHA-256)</button>
@@ -405,6 +404,7 @@
             </div>
 
             <h2 style="color: #33ff33; font-size: 1em; margin-top: 30px; text-align: center;">Télécharger la thèse chapitre par chapitre</h2>
+            <p class="description" style="font-size:20px">Les fascicules peuvent différer de la version déposée. Le texte de référence est disponible sur <a style="color:var(--text-accent)" href="https://theses.fr/2024EHES0127">theses.fr</a>.</p>
             <div class="chapters-grid">
                 <div class="download-item">
                     <a href="assets/pdf/1_Premi%C3%A8res_pages.pdf" class="pixel-button chapter-button" download>1. Premières pages
@@ -528,12 +528,11 @@
             </div>
 
             <div class="shorts-wrap">
-                <iframe
-                    src="https://www.youtube.com/embed/OsPZZMLp6UY"
-                    frameborder="0"
-                    allowfullscreen
-                    title="Edition Soutenance Tokenisée">
-                </iframe>
+                <details class="thesis-media">
+                <summary>Le livre de soutenance</summary>
+                <a href="https://www.youtube.com/watch?v=OsPZZMLp6UY" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
+                <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/OsPZZMLp6UY" allowfullscreen title="Le livre de soutenance"></iframe></template>
+            </details>
             </div>
 
             <div class="soutenance-button">
@@ -565,7 +564,7 @@
                 <a href="sitemap.xml" style="color: #33ff33; text-decoration: none; margin: 0 10px;">Sitemap XML</a>
             </div>
             <div class="ethereum-badge-centered">
-                <a href="https://ipfs.tech/" target="_blank" rel="noopener noreferrer" aria-label="Built on Ethereum (Swarm)">
+                <a href="these-fr.html" aria-label="Clin d’œil à Bitcoin Socialist · Voir la thèse">
                     <img src="assets/icons/builtonethereum.png" alt="Built on Ethereum" class="pixel-ethereum-badge">
                 </a>
                 <div class="ethereum-tooltip">
@@ -627,5 +626,13 @@
             }
         });
     </script>
+<script>
+  document.querySelectorAll('.thesis-media').forEach(box => {
+    box.addEventListener('toggle', () => {
+      if (!box.open) box.querySelector('iframe')?.remove();
+      else if (!box.querySelector('iframe')) box.append(box.querySelector('template').content.cloneNode(true));
+    });
+  });
+</script>
 </body>
 </html>

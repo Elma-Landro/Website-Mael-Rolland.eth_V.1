@@ -6,14 +6,13 @@
   <title>Defense – Maël Rolland</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon_32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon_16x16.png">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="style.css">
 
   <style>
-        
+
         .these-section {
             margin: 20px auto;
             max-width: 700px;
@@ -55,20 +54,20 @@
             justify-content: space-between;
             position: relative;
         }
-        
+
         /* Style pour les boutons avec icône PDF */
         .pixel-button.chapter-button .pixel-icon {
             margin-left: 8px;
             flex-shrink: 0;
         }
-        
+
         /* Style pour le bouton complet */
         .download-complete .pixel-button {
             display: inline-flex;
             align-items: center;
             gap: 10px;
         }
-        
+
         .json-notice {
             margin-top: 40px;
             padding: 15px;
@@ -80,7 +79,7 @@
             text-align: center;
             border-radius: 4px;
         }
-        
+
         .checksum-container {
             margin-top: 1px;
             margin-bottom: 10px;
@@ -218,7 +217,7 @@
                 font-size: 0.8em;
             }
         }
-        
+
         /* Pour les très petits écrans - centrer l'icône en dessous */
         @media (max-width: 480px) {
             .chapter-button {
@@ -227,20 +226,20 @@
                 gap: 8px;
                 padding: 10px;
             }
-            
+
             .pixel-button.chapter-button .pixel-icon {
                 margin-left: 0;
                 align-self: center;
             }
         }
-        
+
         @media screen and (min-width: 768px) {
             .thesis-video {
                 max-width: 480px;
                 height: auto;
             }
         }
-        
+
   </style>
 </head>
 <body>
@@ -260,7 +259,11 @@
     <img src="assets/img/avatar-closky-mael-rolland.eth.jpg" alt="Maël Rolland Avatar" class="avatar-icon">
     <p class="subtitle">PhD Defense Presentation</p>
     <div class="video-container">
-      <iframe width="100%" height="180" src="https://www.youtube.com/embed/dVYihgujyXA" title="Maël Rolland Defense" frameborder="0" allowfullscreen></iframe>
+      <details class="thesis-media">
+                <summary>Thesis defence</summary>
+                <a href="https://www.youtube.com/watch?v=dVYihgujyXA" target="_blank" rel="noopener">Open on YouTube ↗</a>
+                <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/dVYihgujyXA" allowfullscreen title="Thesis defence"></iframe></template>
+            </details>
       <div class="caption">
         Source: <a href="https://m.youtube.com/c/FauneRadio" target="_blank" style="color: #33ff33; text-decoration: none;">Faune Radio</a>
       </div>
@@ -277,7 +280,7 @@
       <div class="checksum-container">
         <button class="checksum-toggle" onclick="toggleChecksum('checksum-pp')">Checksum (SHA-256)</button>
         <div id="checksum-pp" class="checksum-content">
-          2f18730e3d01321078c0bb34b23a2b6119d7b8c8052b8b87a0cb1c7f5275c6c8
+          90e1029cde4064848747d8cc02994c0ac8b4c08c7268315267d7cfbdde353b38
         </div>
       </div>
     </div>
@@ -289,7 +292,7 @@
       <div class="checksum-container">
         <button class="checksum-toggle" onclick="toggleChecksum('checksum-rapport')">Checksum (SHA-256)</button>
         <div id="checksum-rapport" class="checksum-content">
-          dcfbe9cd27a60d68182a452785888b0f5743bd7893f3481b2223e9015df0228f
+          018d4d01df869f8f69e7d6e6c6e6829e02818e74beb2b9da69fba562e395b271
         </div>
       </div>
     </div>
@@ -341,6 +344,14 @@
       button.classList.add("active");
     }
   }
+</script>
+<script>
+  document.querySelectorAll('.thesis-media').forEach(box => {
+    box.addEventListener('toggle', () => {
+      if (!box.open) box.querySelector('iframe')?.remove();
+      else if (!box.querySelector('iframe')) box.append(box.querySelector('template').content.cloneNode(true));
+    });
+  });
 </script>
 </body>
 </html>

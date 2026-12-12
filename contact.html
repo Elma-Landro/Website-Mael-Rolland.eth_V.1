@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8" />
   <title>Contact – Maël Rolland | TheDyorLab.eth</title>
   <link rel="stylesheet" href="style.css" />
@@ -118,6 +119,10 @@
         width: 30px; /* Adjust size as needed */
         height: 30px;
     }
+    form input, form select, form textarea {box-sizing:border-box;font-size:19px}
+    form input[type="checkbox"] {width:auto;vertical-align:middle}
+    .container .subtitle {font-size:21px!important}
+    form label {font-size:20px}
   </style>
 </head>
 <body>
@@ -133,12 +138,13 @@
 
   <div class="container">
     <header>
-      <h1 class="main-title">Contact – Maël Rolland | TheDyorLab.eth</h1>
+      <h1 class="main-title">Contact</h1>
       <p class="subtitle">
         For any inquiry, collaboration project, or invitation, please fill out this form. I will get back to you as soon as possible.
       </p>
     </header>
 
+    <p style="font:21px/1.35 'VT323',monospace;text-align:center;overflow-wrap:anywhere">Email <a style="color:var(--text-accent)" href="mailto:mael.rolland@protonmail.com">mael.rolland@protonmail.com</a></p>
     <form action="https://formsubmit.co/mael.rolland@protonmail.com" method="POST">
       <label for="name">Full Name*</label>
       <input type="text" id="name" name="name" required />
@@ -173,6 +179,7 @@
         I agree that my data will be used to contact me as part of this inquiry.*
       </label>
 
+      <p style="font-size:18px">The form sends your message through FormSubmit.</p>
       <button type="submit" class="pixel-button">Send</button>
     </form>
 
@@ -194,7 +201,7 @@
             <a href="sitemap.xml" style="color: #33ff33; text-decoration: none; margin: 0 10px;">XML Sitemap</a>
         </div>
         <div class="ethereum-badge-centered">
-            <a href="https://ipfs.tech/" target="_blank" rel="noopener noreferrer" aria-label="Built on Ethereum (Swarm)">
+            <a href="these.html" aria-label="A nod to Bitcoin Socialist · View the thesis">
                 <img src="assets/icons/builtonethereum.png" alt="Built on Ethereum" class="pixel-ethereum-badge">
             </a>
             <div class="ethereum-tooltip">

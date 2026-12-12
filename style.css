@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+@import url("assets/vendor/fonts.css");
 
 /* CSS for Maël Rolland Landing Page */
 /*
@@ -403,7 +403,7 @@ header, section, footer {
     color: var(--text-primary);
     margin-bottom: 30px;
     transition: color 0.3s ease;
-    animation: slideInFromRight 0.8s ease-out 0.4s both;
+    animation: none;
 }
 
 /* Animation du sous-titre - apparition de la droite */
@@ -505,8 +505,6 @@ footer {
     gap: 20px;
 }
 
-/* Add import for VT323 if used */
-@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
 
 /* Refine icon styles if needed */
 .icon-lens {
@@ -1512,4 +1510,50 @@ footer {
     font-size: 0.85em !important; /* légère augmentation du texte d'exemple */
     color: var(--text-primary) !important;
     line-height: 1.3 !important;
+}
+
+
+/* Focus and reflow on the bilingual static pages */
+:focus-visible {outline:3px solid var(--text-accent);outline-offset:4px}
+body:not(.crisis-page) .container > header .main-title {animation:none; border-right:0; white-space:normal; overflow-wrap:break-word; max-width:100%; line-height:1.35}
+@media(max-width:720px){
+  .container{min-width:0;box-sizing:border-box}
+  .container .tooltip-text{white-space:normal;width: min(230px,75vw)}
+  .container .sources-text,.container .description,.container .talk-entry{overflow-wrap:anywhere}
+  body:not(.crisis-page) .container > header .main-title{font-size:clamp(17px,4.6vw,27px);letter-spacing:0}
+  .container .back-link a{max-width:100%;box-sizing:border-box}
+  .theme-toggle{right:6px;top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}
+}
+@media(max-width:680px){
+  .social-icons{flex-wrap:wrap;gap:12px}
+  body .container .social-icons img{margin:0;width:25px;height:25px;object-fit:contain}
+  .container .error-details{overflow-wrap:anywhere}
+  .container .subtitle{font-size:19px!important;line-height:1.18!important}
+  .container .tooltip-container>.tooltip-text{display:none}
+}
+.thesis-front .container .subtitle{font:26px/1.18 'VT323',monospace!important;max-width:660px;margin:12px auto;letter-spacing:0}
+.thesis-front .these-section .these-intro{font:22px/1.26 'VT323',monospace}
+.thesis-front .these-section .reader-card-desc{font-size:21px}
+.thesis-media{color:var(--text-primary);font:20px/1.2 'VT323',monospace;text-align:center}
+.thesis-media summary{cursor:pointer;background:var(--button-bg);border:1px solid var(--text-secondary);padding:11px 8px;list-style-position:inside;font-size:23px}
+.thesis-media summary:hover{background:var(--button-hover)}
+.thesis-media a{display:inline-block;margin:10px auto;color:var(--text-accent)}
+.thesis-media iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:none;box-sizing:border-box}
+.thesis-front .video-hero-wrap .thesis-media iframe{aspect-ratio:16/9;height:auto}
+.thesis-front .these-section .pixel-button.large{display:inline-block;font-size:14px!important;line-height:1.55}
+@media(max-width:1020px){
+  .thesis-front .theses-fr-stamp{top:73px;right:18px}
+  .thesis-front .theses-fr-stamp img{width:44px}
+  .thesis-front .main-title{padding-right:44px!important;padding-left:44px!important}
+  .thesis-front .container .subtitle{font-size:22px!important;margin-top:24px}
+}
+@media(max-width:520px){
+ .thesis-front .these-section .reader-card{padding:18px 10px}
+ .thesis-front .these-section .reader-card-title{font-size:12px;line-height:1.5}
+ .thesis-front .reader-card .soutenance-button a{font-size:11px}
+ .container .talks-container .section-title{font-size:16px!important}
+ .container .talks-container .talk-entry{font-size:20px;line-height:1.3}
 }

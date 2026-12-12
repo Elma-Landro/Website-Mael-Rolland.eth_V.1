@@ -77,6 +77,7 @@
         "curriculum-fr.html",
         "curriculum.html",
         "graphe.html",
+        "graphe.panel-render.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
         "scripts/build_section_headings_map.py",
@@ -259,6 +260,8 @@
       "count": 292,
       "status": "structural",
       "readBy": [
+        "graphe.panel-render.js",
+        "lecteur.html",
         "narrative-anchors-build.mjs",
         "scripts/sourcequote-migration/normalize.mjs"
       ],
@@ -397,9 +400,12 @@
       "status": "structural",
       "readBy": [
         "graphe.html",
+        "graphe.panel-render.js",
         "graphe.story-helpers.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
+        "scripts/check_citation_pages.py",
+        "scripts/check_graph_panels.mjs",
         "scripts/sourcequote-migration/apply.mjs",
         "scripts/sourcequote-migration/normalize.mjs"
       ],
@@ -423,6 +429,7 @@
         "graphe.story-helpers.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
+        "scripts/check_citation_pages.py",
         "scripts/sourcequote-migration/apply.mjs",
         "scripts/sourcequote-migration/normalize.mjs"
       ],
@@ -453,6 +460,8 @@
       "count": 200,
       "status": "structural",
       "readBy": [
+        "graphe.panel-render.js",
+        "lecteur.html",
         "scripts/make_section_creation_patch.py",
         "scripts/make_v104_ethereum_hard_forks.py"
       ],
@@ -832,7 +841,6 @@
       "status": "structural",
       "readBy": [
         "graph-worker.mjs",
-        "graphe.panel-render.js",
         "index.html",
         "scripts/dump_story_presets.mjs"
       ],
@@ -2548,7 +2556,6 @@
       "readBy": [
         "cv-fr.html",
         "cv.html",
-        "graphe.panel-render.js",
         "index-fr.html",
         "index.html"
       ],
@@ -4055,11 +4062,8 @@
         "Concept"
       ],
       "count": 1,
-      "status": "structural",
-      "readBy": [
-        "rare-pepe-fr.html",
-        "rare-pepe.html"
-      ],
+      "status": "editorial",
+      "readBy": [],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": ""
@@ -5714,9 +5718,7 @@
       "status": "structural",
       "readBy": [
         "crisis-fr.html",
-        "crisis.html",
-        "rare-pepe-fr.html",
-        "rare-pepe.html"
+        "crisis.html"
       ],
       "vocabulary": null,
       "derivedFrom": null,

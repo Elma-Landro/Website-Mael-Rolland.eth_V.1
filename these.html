@@ -3,36 +3,36 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PhD Thesis: Beyond Codes - Infrastructure and Polycentric Governance of Cryptocurrencies | Maël Rolland</title>
+    <title>PhD Thesis: Beyond the Code — Infrastructure and Polycentric Governance of Cryptocurrencies | Maël Rolland</title>
     <meta name="description" content="Complete PhD thesis by Maël Rolland on cryptocurrency infrastructure and polycentric governance. Download full dissertation and defense presentation on Bitcoin, Ethereum, and Web3 governance.">
     <meta name="keywords" content="PhD thesis cryptocurrencies, Bitcoin governance, Ethereum infrastructure, polycentric governance, blockchain research, Maël Rolland dissertation">
     <meta name="author" content="Maël Rolland">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="PhD Thesis: Beyond Codes - Infrastructure and Polycentric Governance of Cryptocurrencies">
+    <meta property="og:title" content="PhD Thesis: Beyond the Code — Infrastructure and Polycentric Governance of Cryptocurrencies">
     <meta property="og:description" content="Complete PhD thesis by Maël Rolland on cryptocurrency infrastructure and polycentric governance. Download full dissertation and defense presentation.">
-    <meta property="og:image" content="https://mael-rolland.eth.limo/assets/img/avatar-closky-mael-rolland.eth.jpg">
-    <meta property="og:url" content="https://mael-rolland.eth.limo/these.html">
+    <meta property="og:image" content="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/img/avatar-closky-mael-rolland.eth.jpg">
+    <meta property="og:url" content="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html">
 
     <!-- Twitter -->
-    <meta property="twitter:title" content="PhD Thesis: Beyond Codes - Infrastructure and Polycentric Governance of Cryptocurrencies">
+    <meta property="twitter:title" content="PhD Thesis: Beyond the Code — Infrastructure and Polycentric Governance of Cryptocurrencies">
     <meta property="twitter:description" content="Complete PhD thesis by Maël Rolland on cryptocurrency infrastructure and polycentric governance. Download full dissertation and defense presentation.">
-    <meta property="twitter:image" content="https://mael-rolland.eth.limo/assets/img/avatar-closky-mael-rolland.eth.jpg">
+    <meta property="twitter:image" content="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/img/avatar-closky-mael-rolland.eth.jpg">
 
-    <link rel="canonical" href="https://mael-rolland.eth.limo/these.html"></meta>
+    <link rel="canonical" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html"></meta>
     <!-- Machine-readable / agent access -->
     <link rel="alternate" type="application/json" href="grc20-these-mael-rolland-v115.json" title="Knowledge graph GRC-20 — Au-delà des codes">
-    <link rel="alternate" type="text/markdown" href="assets/MD/INDEX.md" title="Thesis index — agent-readable entry point">
-    <meta name="ai-content-index" content="assets/MD/INDEX.md">
+    <link rel="alternate" type="text/markdown" href="assets/MD/lecture.md" title="Thesis index — agent-readable entry point">
+    <meta name="ai-content-index" content="assets/MD/lecture.md">
     <meta name="knowledge-graph" content="grc20-these-mael-rolland-v115.json">
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon_16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_32x32.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+
+
     <link rel="stylesheet" href="style.css">
     <style>
 
@@ -236,8 +236,10 @@
             max-width: 315px;
         }
         .shorts-wrap iframe {
-            width: 315px;
-            height: 560px;
+            width: min(315px,100%);
+            aspect-ratio: 9/16;
+            height: auto;
+            box-sizing: border-box;
             border: 2px solid #ffaa33;
             display: block;
             margin: 0 auto;
@@ -346,7 +348,7 @@
                 right: 20px;
                 transform: rotate(15deg);
             }
-            
+
             .theses-fr-stamp img {
                 width: 60px;
             }
@@ -355,14 +357,14 @@
     </style>
 
 </head>
-<body>
+<body class="thesis-front">
     <!-- Theme Toggle -->
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode">
         <img id="theme-icon" src="assets/icons/Sun.jpg" alt="Sun"> <span id="theme-text">Light</span>
     </button>
 
     <div class="language-switcher">
-        <a href="these.html">🇬🇧 English</a> | 
+        <a href="these.html">🇬🇧 English</a> |
         <a href="these-fr.html">🇫🇷 Français</a>
     </div>
     <!-- Badge theses.fr en haut à droite -->
@@ -376,28 +378,26 @@
         <header>
             <h1 class="main-title">Thesis</h1>
             <p class="subtitle">
-                Beyond the Codes : Discreet and Polycentric Infrastructure and Governance of Cryptocurrencies Bitcoin and Ethereum Unveiled by Their Crises
+                Beyond the Code: The Infrastructure and Discreet, Polycentric Governance of Bitcoin and Ethereum Revealed Through Their Crises
             </p>
             <div class="video-hero-wrap">
-                <iframe
-                    src="https://www.youtube.com/embed/FlzuhVJaM6M"
-                    frameborder="0"
-                    allowfullscreen
-                    title="Beyond the Codes — thesis in 4 minutes">
-                </iframe>
+                <details class="thesis-media">
+                <summary>The thesis in four minutes</summary>
+                <a href="https://www.youtube.com/watch?v=FlzuhVJaM6M" target="_blank" rel="noopener">Open on YouTube ↗</a>
+                <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/FlzuhVJaM6M" allowfullscreen title="The thesis in four minutes"></iframe></template>
+            </details>
             </div>
-            <p class="video-hero-label">— thesis in 4 minutes —</p>
         </header>
 
         <section class="these-section">
             <div class="these-intro">
-                <p>This thesis studies the Bitcoin and Ethereum CMs and their governance, questioning the liberal-technicist claims that portray them as acephalous, decentralized, autonomous, neutral</p>
+                <p>What happens to governance by code when a crisis brings the rules themselves into question? The thesis follows the groups maintaining Bitcoin and Ethereum, the practices that turn units of account into money and the agreements that make it possible to intervene in the protocols.</p>
             </div>
 
             <!-- ── Interactive Reader Card ── -->
             <div class="reader-card">
                 <div class="reader-card-title">◈ INTERACTIVE READER</div>
-                <p class="reader-card-desc">Full thesis text — structured, exportable,<br>machine-readable. 564 pages.</p>
+                <p class="reader-card-desc">French text and working English translation.<br>For citations, use the original 455-page French PDF.</p>
                 <div class="reader-tags">
                     <span class="reader-tag">MARKDOWN</span>
                     <span class="reader-tag">JSON</span>
@@ -405,7 +405,7 @@
                     <span class="reader-tag">AGENT-READABLE</span>
                 </div>
                 <div class="soutenance-button">
-                    <a href="lecteur.html"><img src="assets/icons/eye-pixel.svg" class="pixel-icon" alt="" style="height:1.1em;vertical-align:middle;margin-right:6px;image-rendering:pixelated;">READ THE THESIS</a>
+                    <a href="lecteur.html?lang=en"><img src="assets/icons/eye-pixel.svg" class="pixel-icon" alt="" style="height:1.1em;vertical-align:middle;margin-right:6px;image-rendering:pixelated;">READ THE THESIS</a>
                 </div>
             </div>
 
@@ -414,10 +414,10 @@
 
             <div class="download-complete download-item">
                 <div class="tooltip-container">
-                    <a href="https://www.researchgate.net/profile/Mael-Rolland/publication/387786227_ROLLAND_Mael_-_These_-_Au-dela_des_codes_infrastructure_et_gouvernance_polycentrique_des_cryptomonnaies_2024/links/677d00a7e74ca64e1f52b385/ROLLAND-Mael-These-Au-dela-des-codes-infrastructure-et-gouvernance-polycentrique-des-cryptomonnaies-2024.pdf" class="pixel-button large" target="_blank" rel="noopener noreferrer">Download complete thesis
+                    <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf" download class="pixel-button large" target="_blank" rel="noopener noreferrer">Download complete thesis
                     <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="PDF">
                     </a>
-                    <div class="tooltip-text">Complete PhD dissertation (564 pages) - all chapters included</div>
+                    <div class="tooltip-text">Complete PhD dissertation (455 pages) - all chapters included</div>
                 </div>
                 <div class="checksum-container">
                     <button class="checksum-toggle" onclick="toggleChecksum('checksum-complete')">Checksum (SHA-256)</button>
@@ -428,6 +428,7 @@
             </div>
 
             <h2 style="color: #33ff33; font-size: 1em; margin-top: 30px; text-align: center;">Download by chapters</h2>
+            <p class="description" style="font-size:20px">Chapter files may differ from the deposited version. The reference text is available on <a style="color:var(--text-accent)" href="https://theses.fr/2024EHES0127">theses.fr</a>.</p>
             <div class="chapters-grid">
                 <div class="download-item">
                     <a href="assets/pdf/1_Premi%C3%A8res_pages.pdf" class="pixel-button chapter-button" download>1. First pages
@@ -551,12 +552,11 @@
             </div>
 
             <div class="shorts-wrap">
-                <iframe
-                    src="https://www.youtube.com/embed/OsPZZMLp6UY"
-                    frameborder="0"
-                    allowfullscreen
-                    title="Tokenized Soutenance Edition">
-                </iframe>
+                <details class="thesis-media">
+                <summary>The defence edition</summary>
+                <a href="https://www.youtube.com/watch?v=OsPZZMLp6UY" target="_blank" rel="noopener">Open on YouTube ↗</a>
+                <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/OsPZZMLp6UY" allowfullscreen title="The defence edition"></iframe></template>
+            </details>
             </div>
 
             <div class="soutenance-button">
@@ -567,7 +567,7 @@
             <div class="section-divider">EXPLORE</div>
 
             <div class="soutenance-button">
-                <a href="graphe.html">◈ Explore the Graph</a>
+                <a href="graphe.html?lang=en">◈ Explore the Graph</a>
             </div>
 
             <div class="back-link" style="margin-top: 40px;">
@@ -588,7 +588,7 @@
                 <a href="sitemap.xml" style="color: #33ff33; text-decoration: none; margin: 0 10px;">XML Sitemap</a>
             </div>
             <div class="ethereum-badge-centered">
-                <a href="https://ipfs.tech/" target="_blank" rel="noopener noreferrer" aria-label="Built on Ethereum (Swarm)">
+                <a href="these.html" aria-label="A nod to Bitcoin Socialist · View the thesis">
                     <img src="assets/icons/builtonethereum.png" alt="Built on Ethereum" class="pixel-ethereum-badge">
                 </a>
                 <div class="ethereum-tooltip">
@@ -614,7 +614,7 @@
             const body = document.body;
             const themeIcon = document.getElementById('theme-icon');
             const themeText = document.getElementById('theme-text');
-            
+
             if (body.dataset.theme === 'dark') {
                 body.dataset.theme = 'light';
                 themeIcon.src = 'assets/icons/Moon.jpg';
@@ -629,14 +629,14 @@
                 localStorage.setItem('theme', 'dark');
             }
         }
-        
+
         // Load saved theme or default to light
         document.addEventListener('DOMContentLoaded', function() {
             const savedTheme = localStorage.getItem('theme') || 'light';
             const body = document.body;
             const themeIcon = document.getElementById('theme-icon');
             const themeText = document.getElementById('theme-text');
-            
+
             if (savedTheme === 'light') {
                 body.dataset.theme = 'light';
                 themeIcon.src = 'assets/icons/Moon.jpg';
@@ -650,5 +650,13 @@
             }
         });
     </script>
+<script>
+  document.querySelectorAll('.thesis-media').forEach(box => {
+    box.addEventListener('toggle', () => {
+      if (!box.open) box.querySelector('iframe')?.remove();
+      else if (!box.querySelector('iframe')) box.append(box.querySelector('template').content.cloneNode(true));
+    });
+  });
+</script>
 </body>
 </html>

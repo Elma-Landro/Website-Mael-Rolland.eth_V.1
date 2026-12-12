@@ -7,11 +7,9 @@
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="favicon_32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon_16x16.png">
-  
 
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet"/>
+
+
   <link rel="stylesheet" href="style.css" />
   <style>
     .language-switcher {
@@ -108,6 +106,9 @@
   </style>
 </head>
 <body>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode">
+    <img id="theme-icon" src="assets/icons/Moon.jpg" alt="Moon"> <span id="theme-text">Dark</span>
+  </button>
   <!-- 🌍 Language switcher -->
   <div class="language-switcher">
     <a href="collaborate.html">🇬🇧 English</a> |
@@ -124,8 +125,10 @@
 
     </header>
 
-    <section class="content-section">
-      <h2>Open Collaboration Opportunities:</h2>
+    <section class="content-section" id="thedyorlab">
+            <h2>TheDyorLab</h2>
+            <p class="description" style="font-size:21px">TheDyorLab.eth is the name I use for applied research into cryptocurrency practices, collective organisation and the everyday work of governing protocols.</p>
+      <h2>Ways to work together</h2>
       <ul>
         <li>External review or peer-review</li>
         <li>
@@ -172,7 +175,7 @@
             <a href="sitemap.xml" style="color: #33ff33; text-decoration: none; margin: 0 10px;">XML Sitemap</a>
         </div>
         <div class="ethereum-badge-centered">
-            <a href="https://ipfs.tech/" target="_blank" rel="noopener noreferrer" aria-label="Built on Ethereum (Swarm)">
+            <a href="these.html" aria-label="A nod to Bitcoin Socialist · View the thesis">
                 <img src="assets/icons/builtonethereum.png" alt="Built on Ethereum" class="pixel-ethereum-badge">
             </a>
             <div class="ethereum-tooltip">

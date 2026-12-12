@@ -240,6 +240,21 @@ EXCLUSIONS_READ_BY.setdefault('count', set()).add('scripts/make_v3_4_catalogue.p
 # Chemins RELATIFS AU DEPOT, comme EXCLUSIONS_READ_BY — pas des noms de
 # fichier : un basename exclurait aussi un homonyme range ailleurs, qui lui
 # pourrait etre un vrai lecteur.
+# location.protocol dans la prévisualisation hors ligne relève du navigateur.
+EXCLUSIONS_READ_BY.setdefault("protocol", set()).add("scripts/build_vitrine.py")
+
+# La vitrine ne transforme pas les colonnes CSV en clés du graphe.
+# Les fiches de l’Observatoire sont statiques, sans lecture des entités.
+for _cle in ('date', 'description', 'page', 'source', 'status', 'title'):
+    EXCLUSIONS_READ_BY.setdefault(_cle, set()).add('scripts/build_observatoire.py')
+for _cle in ('description', 'page', 'status'):
+    EXCLUSIONS_READ_BY.setdefault(_cle, set()).update({'observatoire.html', 'observatoire-fr.html'})
+# Métadonnées HTML, filtres de la chronologie, titre du récit et import.meta.url.
+EXCLUSIONS_READ_BY.setdefault('description', set()).add('these-fr.html')
+EXCLUSIONS_READ_BY.setdefault('critical', set()).add('crisis.html')
+EXCLUSIONS_READ_BY.setdefault('title', set()).add('graphe.story-helpers.js')
+EXCLUSIONS_READ_BY.setdefault('url', set()).add('scripts/check_graph_panels.mjs')
+
 SCRIPTS_ENUMERANTS = frozenset({
     'scripts/audit_chronology_dates.py',
 })
@@ -285,7 +300,7 @@ def appliquer_patch(entites, patch):
 
 def fichiers_code(repo):
     """Fichiers de code scannes pour `status`/`readBy` : *.html, *.js, *.mjs
-    du depot entier (hors node_modules et assets/MD) plus tout scripts/.
+    du depot entier (hors node_modules, assets/MD et assets/vendor) plus tout scripts/.
     Ce script-ci est exclu : il nomme les cles depreciees dans SUPERSEDED_BY et
     se marquerait lui-meme comme lecteur. Meme raison pour les autres scripts
     d'ENUMERATION (SCRIPTS_ENUMERANTS) : un inventaire dont l'objet est de
@@ -296,7 +311,10 @@ def fichiers_code(repo):
         fs += glob.glob(os.path.join(repo, pat), recursive=True)
     for pat in ('**/*.py', '**/*.mjs', '**/*.js'):
         fs += glob.glob(os.path.join(repo, 'scripts', pat), recursive=True)
+    # Les distributions tierces (Chart.js, Cytoscape, etc.) sont maintenant
+    # embarquées. Comme node_modules, elles ignorent le schéma de la thèse.
     exclus = (os.sep + 'node_modules' + os.sep,
+              os.sep + os.path.join('assets', 'vendor') + os.sep,
               os.sep + os.path.join('assets', 'MD') + os.sep)
     moi = os.path.abspath(__file__)
     return sorted(set(

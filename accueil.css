@@ -1,0 +1,58 @@
+/* The original nine routes and the two identities, with a shorter path to the buttons. */
+.home{padding:14px 18px;min-height:100vh;box-sizing:border-box;animation:none}
+.home .container{max-width:828px;width:100%;margin:12px auto 0}
+.home .language-switcher {font:20px/1.1 'VT323',monospace;margin:0!important}
+.home .main-title{width:auto;max-width:none;white-space:normal;animation:none;border:none;line-height:1.28;font-size:clamp(19px,5vw,41px);letter-spacing:.025em;margin:10px auto 7px;text-shadow:4px 4px #210407}
+.home header{margin-bottom:20px}
+.home .subtitle{font:clamp(21px,3vw,29px)/1.07 'VT323',monospace;margin:0;color:var(--text-secondary)}
+.home .ens-section{margin:0 auto 13px}
+.home .ens-identities{display:flex;flex-flow:row nowrap;justify-content:center;gap:clamp(16px,5vw,48px)}
+.home .ens-block{animation:none;margin:0;font:clamp(18px,3.8vw,23px)/1.1 'VT323',monospace}
+.home .portrait{display:block;line-height:0}
+.home .portrait img{width:clamp(76px,15vw,108px);height:auto;aspect-ratio:1;transition:transform .1s}
+.home .portrait:hover img{transform:translateY(-3px);border-color:var(--text-accent)}
+.home .description-section,.home .focus-section{margin:0 0 7px}
+.home .description{max-width:635px;font-size:23px;line-height:1.14;margin:0 auto;color:var(--text-primary)}
+.home .research-focus{font-size:22px;margin:6px auto 18px}
+.home .button-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;width:100%;max-width:720px;margin:0 auto}
+.home .button-grid .tooltip-container{display:flex;min-width:0;animation:none}
+.home .button-grid .pixel-button{display:flex;min-width:0;width:100%;max-width:none;min-height:52px;padding:12px 8px;align-items:center;justify-content:center;margin:0;font:12px/1.5 'Press Start 2P',monospace;text-transform:none;white-space:normal;letter-spacing:0}
+.home .tooltip-container:hover,.home .tooltip-container:focus-within{z-index:4}
+.home .tooltip-text{white-space:normal;box-sizing:border-box;width:min(100%,230px);font-size:17px;bottom:110%}
+.home .tooltip-container:focus-within .tooltip-text{visibility:visible;opacity:1}
+.home .sources-section{max-width:720px;padding:11px 0 0;border-top:1px dashed #bb784b;margin:22px auto 12px}
+.home .sources-text,.home .sources-text a{color:var(--text-secondary);font-size:17px;line-height:1.2}
+.home .sources-text p{margin:3px auto}
+.home .social-icons{margin:12px auto 0;gap:15px;display:flex;justify-content:center;flex-wrap:wrap}
+.home .social-icons img{width:27px;height:27px;object-fit:contain;margin:0}
+.home footer{margin-bottom:12px}
+.home .sitemap-links a{font-size:18px}
+@media(max-width:650px){
+ .home .button-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .home .button-grid .pixel-button{font-size:clamp(8px,2.52vw,11px);padding:10px 4px;min-height:46px}
+ .home .tooltip-container:last-child{grid-column:span 2}
+ .home .description{font-size:20px}
+ .home .research-focus{font-size:19px}
+ .home .sources-text,.home .sources-text a{font-size:16px}
+ .home .language-switcher{font-size:17px}
+ .home .theme-toggle{right:6px;top:8px}
+ .home header{margin-bottom:14px}
+ .home .social-icons{gap:11px}
+}
+@media(hover:none){.home .tooltip-text{display:none}}
+.home .subtitle{font-size:clamp(20px,3vw,29px)!important;line-height:1.1!important;animation:none}
+.home .button-grid .pixel-button{padding:10px 4px!important;max-width:100%!important}
+.home .button-grid .tooltip-container {min-width:0}
+.home .ens-block .asterisk-badge{right:1px;bottom:0}
+@media(max-width:500px){
+ .home .main-title {font-size:clamp(17px,5.6vw,23px)!important;padding:0!important}
+ .home .button-grid .pixel-button{font-size:clamp(8px,2.38vw,11px)!important}
+ .home .container .subtitle{font-size:21px!important}
+ .home .ens-block{font-size:18px}
+ .home .ens-block .asterisk-badge{font-size:13px;right:-5px}
+ .home .description{line-height:1.12}
+ .home .social-icons{gap:10px}
+ .home .theme-toggle{top:12px}
+ .home .language-switcher {padding:0 33px;font-size:16px}
+}
+@media(max-width:360px){.home .language-switcher a{margin:0}.home .theme-toggle span{display:none}.home .ens-identities{gap:25px}}
