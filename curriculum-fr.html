@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Curriculum - Maël Rolland</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon_32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon_16x16.png">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet"/>
+
+
+
   <link rel="stylesheet" href="style.css" />
   <style>
     body {
@@ -135,119 +134,6 @@
       transform: rotate(90deg);
     }
 
-    /* ── CV Mini Reader ── */
-    .cv-preview-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 20px auto 4px;
-    }
-
-    .cv-thumb-label {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      color: #ffcc66;
-      text-align: center;
-      margin-bottom: 10px;
-      letter-spacing: 1px;
-    }
-
-    .cv-thumb-card {
-      position: relative;
-      width: 260px;
-      height: 368px;
-      border: 3px solid #ffcc66;
-      cursor: pointer;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: 5px 5px 0 #ffaa33;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    .cv-thumb-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0 #ffaa33;
-    }
-
-    .cv-thumb-iframe {
-      width: 794px;
-      height: 1123px;
-      border: none;
-      transform: scale(0.327);
-      transform-origin: top left;
-      pointer-events: none;
-    }
-
-    .cv-thumb-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(139, 0, 0, 0.88);
-      color: #ffcc66;
-      text-align: center;
-      padding: 10px 4px;
-      font-size: 7px;
-      font-family: 'Press Start 2P', monospace;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .cv-thumb-card:hover .cv-thumb-overlay {
-      opacity: 1;
-    }
-
-    /* ── CV Modal ── */
-    .cv-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.9);
-      z-index: 1000;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 12px;
-      overflow-x: auto;
-    }
-
-    .cv-modal-inner {
-      position: relative;
-      width: 794px;
-      min-width: 794px;
-      height: 90vh;
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cv-modal-bar {
-      display: flex;
-      justify-content: flex-end;
-      background: #330000;
-      padding: 6px 8px;
-      border: 2px solid #ffcc66;
-      border-bottom: none;
-    }
-
-    .cv-modal-close {
-      background: #8b0000;
-      color: #ffcc66;
-      border: 2px solid #ffcc66;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      padding: 6px 10px;
-      cursor: pointer;
-    }
-
-    .cv-modal-close:hover {
-      background: #a30000;
-    }
-
-    .cv-modal-iframe {
-      flex: 1;
-      border: 2px solid #ffcc66;
-      width: 100%;
-    }
-
     .checksum-content {
       display: none;
       background-color: rgba(0, 0, 0, 0.3);
@@ -290,8 +176,9 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="profil.css">
 </head>
-<body>
+<body class="profile">
     <!-- Theme Toggle -->
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Basculer mode sombre/clair">
         <img id="theme-icon" src="assets/icons/Sun.jpg" alt="Soleil"> <span id="theme-text">Clair</span>
@@ -303,68 +190,35 @@
 
   <div class="container">
     <header>
-      <h1 class="main-title">Curriculum</h1>
+      <h1 class="main-title">Parcours et CV</h1>
           <img src="assets/img/avatar-closky-mael-rolland.eth.jpg" alt="Maël Rolland Avatar" class="avatar-icon">
-      <!-- CV Mini Reader -->
-      <div class="cv-preview-wrap">
-        <div>
-          <div class="cv-thumb-label">
-            <img src="assets/icons/eye-pixel.svg" alt="" style="height:1.2em;vertical-align:middle;image-rendering:pixelated;margin-right:5px;">CV court — interactif
-          </div>
-          <div class="cv-thumb-card"
-               onclick="document.getElementById('cv-modal').style.display='flex'"
-               onkeydown="if(event.key==='Enter'||event.key===' ')document.getElementById('cv-modal').style.display='flex'"
-               role="button" tabindex="0" title="Ouvrir le CV — Maël Rolland">
-            <iframe
-              src="assets/Mael_Rolland_CV_Court2026.html"
-              class="cv-thumb-iframe"
-              scrolling="no"
-              tabindex="-1"
-              aria-hidden="true">
-            </iframe>
-            <div class="cv-thumb-overlay">
-              <img src="assets/icons/eye-pixel.svg" alt="" style="height:1.4em;vertical-align:middle;image-rendering:pixelated;margin-right:4px;">Ouvrir
-            </div>
-          </div>
+      <p class="cv-date">CV en français · Décembre 2026<br>Deux versions longues préparées pour la qualification aux fonctions de maître de conférences, campagne 2027.</p>
+      <div class="cv-choices"><div class="cv-choice">
+          <a class="pixel-button" href="assets/pdf/CV_Mael_Rolland_Synthese.pdf" download>CV synthétique<span>Recherche et parcours</span><small>↓ PDF · 2 pages</small></a>
+          <details><summary>SHA-256</summary><code>76e94aecef788eaa0644f803a4e85968f779fba287d8a20f75d9db55f5cdc6a3</code></details>
         </div>
-      </div>
-
-      <!-- Téléchargement + checksum -->
-      <div class="download-item" style="text-align:center; margin-top:12px;">
-        <div class="tooltip-container" style="display:inline-block;">
-          <a href="assets/pdf/CV_Mael_Rolland.pdf" class="pixel-button large" download>
-            ⬇ CV long — PDF complet
-            <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="PDF">
-          </a>
-          <div class="tooltip-text">Curriculum vitae complet — version longue détaillée</div>
+        <div class="cv-choice">
+          <a class="pixel-button" href="assets/pdf/CV_Mael_Rolland_CNU05.pdf" download>Économie<span>CNU 05</span><small>↓ PDF · 8 pages</small></a>
+          <details><summary>SHA-256</summary><code>a9892fc12b2f3680ca99e979f7b6edc2763320863a77d2243e05c8de7cfce5bd</code></details>
         </div>
-        <div class="checksum-container" style="max-width:340px; margin:4px auto 0;">
-          <button class="checksum-toggle" onclick="toggleChecksum('checksum-cv')">Checksum (SHA-256)</button>
-          <div id="checksum-cv" class="checksum-content">c43fca07373671a0c08004d1025758a633862b3d5895cda355455bf94909f593</div>
-        </div>
-      </div>
-
-      <!-- CV Modal -->
-      <div id="cv-modal" class="cv-modal" onclick="this.style.display='none'">
-        <div class="cv-modal-inner" onclick="event.stopPropagation()">
-          <div class="cv-modal-bar">
-            <button class="cv-modal-close" onclick="document.getElementById('cv-modal').style.display='none'">✕ Fermer</button>
-          </div>
-          <iframe src="assets/Mael_Rolland_CV_Court2026.html" class="cv-modal-iframe" title="CV — Maël Rolland"></iframe>
-        </div>
-      </div>
+        <div class="cv-choice">
+          <a class="pixel-button" href="assets/pdf/CV_Mael_Rolland_CNU19.pdf" download>Sociologie<span>CNU 19</span><small>↓ PDF · 8 pages</small></a>
+          <details><summary>SHA-256</summary><code>e236d3414ca186d8327c5622b8c0c7cfefc75720ece661f4bab7b3d2d368f572</code></details>
+        </div></div>
+      <p class="cv-preview"><a href="cv-fr.html">Lire le CV court en ligne</a><a href="#diplomes">Voir les justificatifs</a></p>
     </header>
 
-    <section class="curriculum-section">
+    <section class="curriculum-section" id="diplomes">
       <h2>🎓 Formation universitaire</h2>
+      <p class="description">Les cinq justificatifs sont téléchargeables. Les données personnelles et les signatures manuscrites sont masquées sur ces copies.</p>
       <div class="download-item">
         <a href="assets/pdf/attestation-doctorat-rolland-mael.pdf" class="pixel-button chapter-button" download>
-          2018–2024 : Doctorat d’Économie et Sciences Sociales - EHESS
+          2018–2024 · Doctorat en économie et sciences sociales, EHESS
           <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="PDF icon">
         </a>
         <div class="checksum-container">
           <button class="checksum-toggle" onclick="toggleChecksum('checksum-phd')">Checksum (SHA-256)</button>
-          <div id="checksum-phd" class="checksum-content">1a6c11aa1acccc9b9b395f17e0ecf67b4df05d5a674ef0f4e2fd3b3214d1c290</div>
+          <div id="checksum-phd" class="checksum-content">e142593d7864841bef6b0f414438b5df8f9b4a5971091d9002ce4c40991d1748</div>
         </div>
       </div>
       <div class="download-item">
@@ -374,17 +228,17 @@
         </a>
         <div class="checksum-container">
           <button class="checksum-toggle" onclick="toggleChecksum('checksum-master2')">Checksum (SHA-256)</button>
-          <div id="checksum-master2" class="checksum-content">09a8476607c832d1fb9cb7920e4f034be704ca1223aaecb954f5c73f6065ca16</div>
+          <div id="checksum-master2" class="checksum-content">d3e9ffd5ae73fb96a688556ffad5ce31b84b79219e674dbc9f4ce309d3078f5f</div>
         </div>
       </div>
       <div class="download-item">
         <a href="assets/pdf/master1institution-rolland.pdf" class="pixel-button chapter-button" download>
-          2007–2008 : Master 1 « Économie des Institutions et des Organisations », Mention Bien, Université Paris X Nanterre
+          2007–2008 : Maîtrise (M1) « Économie des Institutions et des Organisations », Mention Bien, Université Paris X Nanterre
           <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="PDF icon">
         </a>
         <div class="checksum-container">
           <button class="checksum-toggle" onclick="toggleChecksum('checksum-master1')">Checksum (SHA-256)</button>
-          <div id="checksum-master1" class="checksum-content">a2a758277644ad27f2e9476f1b53426f8d74e6b724358b31a50b003765930198</div>
+          <div id="checksum-master1" class="checksum-content">8a6976c1a194206de38847a1d0a16d8d2033772ca640ed167ce6c6030d851766</div>
         </div>
       </div>
       <div class="download-item">
@@ -394,7 +248,7 @@
         </a>
         <div class="checksum-container">
           <button class="checksum-toggle" onclick="toggleChecksum('checksum-eco')">Checksum (SHA-256)</button>
-          <div id="checksum-eco" class="checksum-content">0290e5e0961490bdf5217a9859f0be336d4a9676e965bd437055a4e7586d60a4</div>
+          <div id="checksum-eco" class="checksum-content">65edbabbfdebd228b2cba2440b203a70d019750059655e134bb8e4be22c736f1</div>
         </div>
       </div>
       <div class="download-item">
@@ -404,7 +258,7 @@
         </a>
         <div class="checksum-container">
           <button class="checksum-toggle" onclick="toggleChecksum('checksum-droit')">Checksum (SHA-256)</button>
-          <div id="checksum-droit" class="checksum-content">35b4e91c237b4e285c3f92efebd7d30204cf5314fe4c32dc19e3c7c06fae98f7</div>
+          <div id="checksum-droit" class="checksum-content">664de1c8a8f279ba841bbf33838b7a50efc0322fbdb4ccb0cd54fda546c7b477</div>
         </div>
       </div>
       <div style="text-align: center; margin-top: 30px;">
@@ -417,29 +271,25 @@
           Profil ResearchGate - Statistiques &amp; Publications <img src="assets/icons/eye-pixel.svg" alt="" style="height:1.2em;vertical-align:middle;image-rendering:pixelated;margin-left:6px;">
         </a>
       </div>
-      <ul class="description" style="font-size: 1.2em; line-height: 1.6em; color: #ffcc66; margin: 20px 0;">
-        <li><strong>Article peer-review :</strong> <a href="https://journals.openedition.org/ei/6023" target="_blank" style="color: #33ff33;">"Bitcoin as institutionless institutionalization"</a>, <em>Économies et Institutions</em>, 2016</li>
-        <li><strong>Thèse de doctorat :</strong> Disponible sur <a href="https://www.researchgate.net/publication/387786227_ROLLAND_Mael_-_These_-_Au-dela_des_codes_infrastructure_et_gouvernance_polycentrique_des_cryptomonnaies_2024" target="_blank" style="color: #33ff33;">ResearchGate</a> et <a href="these-fr.html" style="color: #33ff33;">ce site</a></li>
-        <li><strong>Communications :</strong> 5+ présentations internationales depuis 2016</li>
+      <ul class="paper-links">
+        <li>Chercheur associé au Centre d’étude des mouvements sociaux (CEMS, EHESS).</li>
+        <li>Co-initiateur et co-coordinateur du GRISS-CRYPTO avec Thomas Brisson. Collaboration scientifique avec Samouraï Coop depuis novembre 2025.</li>
+        <li><a href="these-fr.html">Thèse soutenue à l’EHESS le 13 décembre 2024</a> · <em>Au-delà des codes</em></li>
+        <li>Article accepté pour publication en 2027 dans la <em>Revue de la régulation</em>. <a href="talks-fr.html#publications">Publications choisies</a></li>
       </ul>
 
       <div style="text-align: center; margin: 20px 0;">
-        <a href="talks-fr.html" style="color: #33ff33; text-decoration: none; font-family: 'VT323', monospace; font-size: 1.1em; border: 1px dashed #33ff33; padding: 8px 15px; display: inline-block;">
+        <a href="talks-fr.html" style="color: #33ff33; text-decoration: none; font-family: 'VT323', monospace; font-size: 20px; border: 1px dashed #33ff33; padding: 8px 15px; display: inline-block;">
           📋 Voir toutes les conférences détaillées →
         </a>
       </div>
 
       <h2>🧪 Expériences & engagement Web3</h2>
         <img src="assets/img/avatar-raredesigner-thedyorlab.eth.jpg" alt="TheDyorLab Avatar" class="avatar-icon">
-      <ul class="description" style="font-size: 1.3em; line-height: 1.8em; color: #ffcc66;">
-        <li>Détenteur de BTC, ETH, shitcoins et NFTs depuis 2015</li>
-        <li>Artiste Rare Pepe en 2016 (3 cartes crées)</li>
-        <li>DegenSCORE : leaderboard ~600 / 29917)</li>
-
-      </ul>
+      <p class="description">Immersion participante dans la communauté Rare Pepe sur Counterparty (2016–2017). <a href="rare-pepe-fr.html">Les trois cartes et le terrain d’enquête</a></p>
 
       <div class="back-link">
-        <a href="index.html">← Retour à l’accueil</a>
+        <a href="index-fr.html">← Retour à l’accueil</a>
       </div>
     </section>
 
@@ -457,7 +307,7 @@
             <a href="sitemap.xml" style="color: #33ff33; text-decoration: none; margin: 0 10px;">Sitemap XML</a>
         </div>
         <div class="ethereum-badge-centered">
-            <a href="https://ipfs.tech/" target="_blank" rel="noopener noreferrer" aria-label="Built on Ethereum (Swarm)">
+            <a href="these-fr.html" aria-label="Clin d’œil à Bitcoin Socialist · Voir la thèse">
                 <img src="assets/icons/builtonethereum.png" alt="Built on Ethereum" class="pixel-ethereum-badge">
             </a>
             <div class="ethereum-tooltip">
@@ -480,9 +330,7 @@
       }
     }
 
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') document.getElementById('cv-modal').style.display = 'none';
-    });
+
 
     function toggleTheme() {
         const body = document.body;

@@ -1,0 +1,41 @@
+.profile .container,.profile .cv-wrapper{max-width:910px;width:100%;margin:14px auto;box-sizing:border-box;text-align:center;padding:0}
+.profile .main-title,.profile .cv-page-title{font:clamp(19px,4.6vw,32px)/1.35 'Press Start 2P',monospace!important;border:none;animation:none;letter-spacing:0;margin:20px auto}
+.profile .avatar-icon{width:88px;height:88px;margin:10px auto}
+.profile h2{font:clamp(14px,2.4vw,18px)/1.6 'Press Start 2P',monospace;margin:30px auto 14px}
+.profile .description,.profile .cv-date,.profile .cv-preview{font:22px/1.25 'VT323',monospace;max-width:680px;margin:12px auto}
+.profile .cv-date{color:var(--text-secondary)}
+.profile .cv-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:840px;margin:18px auto 12px}
+.profile .cv-choice{min-width:0}
+.profile .cv-choice .pixel-button{height:100px;margin:0;display:flex;flex-direction:column;gap:5px;justify-content:center;align-items:center;width:100%;min-width:0;font:11px/1.55 'Press Start 2P',monospace;padding:10px 7px}
+.profile .cv-choice span{color:var(--text-accent);font:20px/1.05 'VT323',monospace}
+.profile .cv-choice small{font:18px/1 'VT323',monospace}
+.profile details{font:17px/1.2 'VT323',monospace;color:var(--text-secondary);margin:7px auto}
+.profile details summary{cursor:pointer;display:list-item;list-style-position:inside}
+.profile details code{display:block;font:12px/1.3 monospace;overflow-wrap:anywhere;padding:6px;user-select:all}
+.profile .cv-preview a,.profile .description a,.profile .paper-links a{color:var(--text-accent);text-underline-offset:3px}
+.profile .cv-preview{margin:14px auto 10px}
+.profile .cv-preview a{display:inline-block;margin:4px 12px}
+.profile .curriculum-section{max-width:790px;width:100%;margin:auto}
+.profile .download-item,.profile .checksum-container{max-width:100%;width:100%;margin:8px auto;box-sizing:border-box}
+.profile .curriculum-section .pixel-button.chapter-button{width:100%;min-width:0;margin:0 auto;max-width:100%;font:21px/1.1 'VT323',monospace;padding:12px 15px;display:flex;text-align:left;justify-content:space-between;align-items:center;gap:12px}
+.profile .chapter-button img{height:26px;width:26px;object-fit:contain;flex-shrink:0;margin:0}
+.profile .checksum-content{white-space:normal;overflow-wrap:anywhere;font:13px/1.5 monospace;max-width:100%}
+.profile .checksum-toggle{font:17px/1.3 'VT323',monospace}
+.profile .paper-links{font:22px/1.3 'VT323',monospace;text-align:left;max-width:660px;margin:16px auto;padding-left:22px}
+.profile .paper-links li{margin:10px auto}
+.profile .cv-frame-container{max-width:794px;width:100%;margin:18px auto 0;box-sizing:border-box;border:0}
+.profile .cv-frame-container iframe{display:block;width:100%;border:0;height:2380px}
+.profile .social-icon{height:29px;width:29px;object-fit:contain}
+@media(max-width:670px){
+ .profile .cv-choices{display:block}
+ .profile .cv-choice .pixel-button{height:auto;min-height:76px;font-size:12px;gap:6px}
+ .profile .cv-date,.profile .description,.profile .cv-preview,.profile .paper-links{font-size:20px}
+ .profile .cv-choice details{margin-bottom:12px}
+ .profile .cv-frame-container iframe{height:5000px}
+ .profile .curriculum-section .pixel-button.chapter-button{font-size:20px}
+}
+.profile .curriculum-section{box-sizing:border-box}
+.profile .cv-choices,.profile .cv-date,.profile .cv-preview{padding:0 10px}
+.profile .curriculum-section .pixel-button.chapter-button{font-size:20px!important}
+.profile .curriculum-section img[alt="Curriculum Illustration"]{width:min(100%,300px)}
+@media(max-width:520px){.profile .paper-links{padding:0 14px 0 24px}.profile .cv-choices{padding:0 15px}}
