@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crisis - Vulnerability Timeline | Maël Rolland</title>
-    <meta name="description" content="Interactive timeline of Bitcoin and Ethereum vulnerabilities and crises (2009-2018). A rhythmic history of crises to manage by Maël Rolland.">
+    <title>Bitcoin and Ethereum in crisis | Maël Rolland</title>
+    <meta name="description" content="Two studies of governance in times of crisis, from Bitcoin to The DAO, and a timeline of Bitcoin vulnerabilities from 2009 to 2019.">
     <meta name="keywords" content="Bitcoin vulnerabilities, Ethereum crises, crypto timeline, blockchain security, Bitcoin history">
     <meta name="author" content="Maël Rolland">
     <meta name="robots" content="index, follow">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="observatoire.css">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon_16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_32x32.png">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/vendor/chart.js"></script>
 
     <style>
         .timeline-container {
@@ -596,7 +597,7 @@
         }
     </style>
 </head>
-<body>
+<body class="crisis-page">
     <!-- Theme Toggle -->
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode">
         <img id="theme-icon" src="assets/icons/Moon.jpg" alt="Moon"> <span id="theme-text">Dark</span>
@@ -613,8 +614,30 @@
             <div class="avatar-section" style="margin: 10px 0;">
                 <img src="assets/img/avatar-closky-mael-rolland.eth.jpg" alt="Avatar mael-rolland.eth" class="avatar-icon">
             </div>
-            <p class="subtitle" style="margin-bottom: 15px;">A rhythmic history of crises to manage (2009-2018)</p>
+            <p class="subtitle" style="margin-bottom: 15px;">When the rules of Bitcoin and Ethereum are put to the test</p>
         </header>
+
+        <section class="case-studies" id="dossiers" aria-label="Two case studies from chapter III, linked to the French PDF">
+            <div class="cases">
+                <article id="bitcoin">
+                    <p class="case-byline">Bitcoin · September 2018</p>
+                    <h2>Who should hear about the flaw?</h2>
+                    <p>A Bitcoin Cash developer privately reports a flaw threatening Bitcoin’s rules of issuance. A Bitcoin Core developer sends the fix to a mining cooperative, Slush Pool, before its public release.</p>
+                    <p>Who can persuade others to update their software without revealing the full reason for the change?</p>
+                    <p><a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=225" hreflang="fr">Discovery, p. 224</a><br><a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=237" hreflang="fr">Slush Pool’s role, p. 236</a><br><a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=239" hreflang="fr">The update, pp. 238–239</a></p>
+                </article>
+                <article id="ethereum">
+                    <p class="case-byline">Ethereum · July 2016</p>
+                    <h2>Who keeps the minority chain alive?</h2>
+                    <p>In the wake of the attack on The DAO, Ethereum forks on 20 July. Some participants keep following the old rules. On 22 July, they adopt the ticker ETC. Two days later, the exchange Poloniex opens two markets for this unit.</p>
+                    <p>What difference does the ability to trade ETC make to those who keep mining on this chain?</p>
+                    <p><a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=302" hreflang="fr">The attack, p. 301</a><br><a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=323" hreflang="fr">The fork, pp. 322–323</a><br><a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=326" hreflang="fr">ETC markets, p. 325</a></p>
+                </article>
+            </div>
+            <p>Page links open the French thesis.</p>
+            <a class="pixel-button" href="observatoire.html">Explore the Observatory →</a>
+            <a class="case-skip" href="#chronologie">View the Bitcoin timeline (2009–2019) ↓</a>
+        </section>
 
         <!-- Section Théorique Interactive -->
         <section id="theoretical-framework" class="theoretical-section" style="margin-top: 2px;">
@@ -627,7 +650,7 @@
                     The state of crisis reveals what actors consider “normal” and what is not: recognition of a gap between the actions prescribed by the design (designers and users) and the actions actually carried out.
                 </p>
 
-                <h4 style="color: var(--text-accent); text-align: center; margin: 20px 0 15px 0; font-size: 1.1em;">"Code is Law" when "Code is flaw" ?</h4>
+                <h4 style="color: var(--text-accent); text-align: center; margin: 20px 0 15px 0; font-size: 1.1em;">"Code is Law" when "Code is flaw" ?</h4>
                 <p style="color: var(--text-primary); margin-bottom: 15px; text-align: center; font-size: 0.9em;">
                     A strict interpretation of the slogan “code is law” completely invalidates the very concepts of flaws, vulnerabilities, bugs, or even attacks: all results of code are, by definition, normal, indisputable, and legitimate. Hence the paradox: many self-proclaimed coiners from the radicalized camp use crisis terminology—talking about flaws, attacks, and the “honesty” expected of nodes (Nakamoto 2008)—adding to these codes an extra layer of soul, a normativity without which they have no meaning. If we are to take the slogan “Code is Law” seriously, it is in the original sense given to it by Lessig (2000): it is impossible to distinguish between code—effective and neutral because it is ‘dry’—and law—flawed and arbitrary because it is “wet” (N. Szabo 2008). If the law is conflictual because of its interpretative dimension, the same is true of “computer code and computer-readable files (insofar as: [if normally] a computer processes them in a consistent manner)” (Ibid.). In times of crisis, precisely, it processes them inconsistently.  This interpretative dimension is also inherent in codes. We find the conceptual opposition between the “letter” and the “spirit of the law”: the application of a law presupposes an interpretative activity on the part of the judge, combining the letter of the law (legislative texts and the literal interpretation they allow) and its spirit, which is supposed to capture the underlying intentions of a legislative text. Similarly, Bitcoin's canonical protocol rules go beyond their syntax and semantics (the letter of the codes), encompassing the intentions of developers, community debates, and their compromises, which will result in the inclusion/exclusion of new features, the release of new versions, or even forks.
                 </p>
@@ -734,11 +757,11 @@
         </section>
 
         <!-- Section timeline existante -->
-        <section style="margin-top: 2px;">
+        <section id="chronologie" style="margin-top: 2px;">
             <div class="intro-section" style="background-color: var(--button-bg); border: 2px solid var(--button-border); padding: 12px; margin: 3px 0; font-family: 'VT323', monospace;">
-                <h3 style="color: var(--text-accent); text-align: center; margin-bottom: 12px;">Bitcoin Historical Crisis</h3>
+                <h3 style="color: var(--text-accent); text-align: center; margin-bottom: 12px;">Bitcoin timeline · 2009–2019</h3>
                 <p style="color: var(--text-primary); margin-bottom: 15px; text-align: center; font-size: 0.9em;">
-                    This interactive timeline presents a systematic analysis of Bitcoin protocol vulnerabilities from 2009 to 2019. Each vulnerability is catalogued using an indigenous crisis taxonomy developed through empirical research into blockchain governance mechanisms. The timeline serves as both a historical record and a methodological framework for understanding cryptocurrency crisis management patterns.
+                    This archive traces vulnerabilities and changes to the Bitcoin protocol using the categories of its participants. The genesis block marks the starting point. Counts exclude it, and each record may carry several labels.
                 </p>
             </div>
 
@@ -747,7 +770,7 @@
                 <p style="color: var(--text-primary); margin-bottom: 15px; text-align: center; font-size: 0.9em;">
                     These crisis categorizations represent an indigenous vulnerability taxonomy pointing to an existing crisis governance framework, drawn through systematic protocol crisis analysis. Each label indicates specific threat vectors requiring potentially distinct crisis management approaches.
                 </p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; font-size: 0.85em;">
+                <div class="archive-labels" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; font-size: 0.85em;">
                     <div style="background-color: rgba(0,0,0,0.3); padding: 10px; border-left: 3px solid #f1c40f;">
                         <strong style="color: #f1c40f; font-size: 1em;">GENESIS:</strong> Protocol launch milestone
                     </div>
@@ -781,22 +804,25 @@
                 </p>
             </div>
 
-            <div class="stats-container" style="margin: 15px 0;">
+            <noscript><p>The interactive timeline requires JavaScript. The case studies and the Observatory remain available.</p>
+                <style>.stats-container, .charts-container, .filters, .timeline-container { display: none !important; }</style>
+            </noscript>
+            <div class="stats-container" aria-live="polite" style="margin: 15px 0;">
                 <div class="stat-box">
                     <div style="display: flex; align-items: center; gap: 8px; justify-content: center;">
                         <div style="text-align: center;">
-                            <span class="stat-number" id="total-vulns">41</span>
-                            <span class="stat-label" style="font-size: 0.8em;">Crises</span>
+                            <span class="stat-number" id="total-vulns">—</span>
+                            <span class="stat-label" style="font-size: 0.8em;">Records</span>
                         </div>
                         <div style="color: var(--text-accent); font-size: 1.2em;">/</div>
                         <div style="text-align: center;">
-                            <span class="stat-number" id="total-type-instances">42</span>
-                            <span class="stat-label" style="font-size: 0.8em;">Types</span>
+                            <span class="stat-number" id="total-type-instances">—</span>
+                            <span class="stat-label" style="font-size: 0.8em;">Labels</span>
                         </div>
                     </div>
                 </div>
                 <div class="stat-box">
-                    <span class="stat-number" id="critical-vulns">14</span>
+                    <span class="stat-number" id="critical-vulns">—</span>
                     <span class="stat-label">Critical vulnerabilities</span>
                 </div>
                 <div class="stat-box">
@@ -824,13 +850,12 @@
                 <button class="filter-btn" data-type="network-split">Network Split</button>
                 <button class="filter-btn" data-type="exposure">Exposure</button>
                 <button class="filter-btn" data-type="inflation">Inflation</button>
+                <button class="filter-btn" data-type="critical">Critical</button>
                 <button class="filter-btn" data-type="unknown">Unknown</button>
             </div>
 
             <div class="data-notice" style="margin: 5px 0; padding: 12px; border: 2px dashed #f1c40f; background-color: rgba(241, 196, 15, 0.1); color: #f1c40f; font-family: 'VT323', monospace; font-size: 1em; text-align: center; border-radius: 4px;">
-                <p><strong>⚠️ DATA UPDATE IN PROGRESS ⚠️</strong></p>
-                <p style="font-size: 0.9em; margin-top: 10px;">Timeline currently covers 2009-2019. Additional vulnerabilities from 2019-2024 are being verified and will be added soon.</p>
-                <p style="font-size: 0.8em; margin-top: 8px; opacity: 0.8;">Data validation based on Bitcoin Wiki, CVE databases, and Bitcoin Core disclosures.</p>
+                <p>The entries draw on the Bitcoin Wiki, CVE records and Bitcoin Core publications. This archive ends in 2019.</p>
             </div>
 
             <div class="timeline-container">
@@ -860,7 +885,7 @@
             <a href="sitemap.xml" style="color: #33ff33; text-decoration: none; margin: 0 10px;">XML Sitemap</a>
         </div>
         <div class="ethereum-badge-centered">
-            <a href="https://ipfs.tech/" target="_blank" rel="noopener noreferrer" aria-label="Built on Ethereum (Swarm)">
+            <a href="these.html" aria-label="A nod to Bitcoin Socialist · View the thesis">
                 <img src="assets/icons/builtonethereum.png" alt="Built on Ethereum" class="pixel-ethereum-badge">
             </a>
             <div class="ethereum-tooltip">
@@ -893,7 +918,7 @@
             { year: 2013, month: 3, cve: "CVE-2013-3219", type: "fake-conf", title: "Unenforced block protocol rule", description: "Block validation inconsistencies allowing invalid confirmations", date: "11/03/2013" },
             { year: 2013, month: 3, cve: "CVE-2013-3220", type: "network-split", additionalTypes: ["dos"], title: "Inconsistent BDB lock limit interactions", description: "Database lock limits causing blockchain fork on March 11, 2013", date: "11/03/2013" },
             { year: 2013, month: 3, cve: "BIP 0034", type: "fake-conf", title: "Softfork: Height in coinbase", description: "Block height inclusion requirement creating validation discrepancies", date: "24/03/2013" },
-            { year: 2013, month: 5, cve: "BIP 0050", type: "network-split", title: "Hard fork to remove txid limit protocol rule", description: "Emergency protocol change following March 2013 chain split", date: "15/05/2013" },
+            { year: 2013, month: 5, cve: "BIP-0050", type: "network-split", title: "Hard fork to remove txid limit protocol rule", description: "Emergency protocol change following March 2013 chain split", date: "15/05/2013" },
             { year: 2013, month: 7, cve: "CVE-2013-4165", type: "theft", title: "Timing leak in RPC authentication", description: "Password timing attack allowing credential discovery", date: "20/07/2013" },
             { year: 2013, month: 9, cve: "CVE-2013-5700", type: "dos", title: "Remote p2p crash via bloom filters", description: "Malformed bloom filter messages causing node crashes", date: "04/09/2013" },
             { year: 2014, month: 4, cve: "BIP 0042", type: "inflation", title: "Bitcoin fixed monetary supply (Inflation Bug)", description: "Undefined C++ behavior potentially causing infinite monetary supply beyond 21M BTC", date: "01/04/2014" },
@@ -929,11 +954,20 @@
             return grouped;
         }
 
-        function renderVulnerabilities() {
-            const filtered = currentFilter === 'all' 
-                ? vulnerabilities 
-                : vulnerabilities.filter(v => v.type === currentFilter || (v.additionalTypes && v.additionalTypes.includes(currentFilter)));
+        const criticalCVEs = [
+            'CVE-2010-5141', 'CVE-2010-5139', 'CVE-2011-4447',
+            'CVE-2012-1909', 'CVE-2012-1910', 'CVE-2012-2459', 'CVE-2013-3219',
+            'CVE-2013-3220', 'BIP-0050', 'CVE-2013-4165', 'CVE-2014-0160',
+            'CVE-2015-6031', 'CVE-2018-17144'
+        ];
 
+        function renderVulnerabilities() {
+            const filtered = vulnerabilities.filter(v => currentFilter === 'all' ||
+                (currentFilter === 'critical' ? criticalCVEs.includes(v.cve) :
+                v.type === currentFilter || v.additionalTypes?.includes(currentFilter)));
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.setAttribute('aria-pressed', button.dataset.type === currentFilter);
+            });
             const grouped = groupByYear(filtered);
             const years = Object.keys(grouped).sort((a, b) => parseInt(a) - parseInt(b));
 
@@ -955,17 +989,11 @@
                     vulnItem.className = 'vulnerability-item';
                     vulnItem.dataset.type = vuln.type;
 
-                    const criticalCVEs = [
-                        'CVE-2010-5141', 'CVE-2010-5139', 'CVE-2011-4447',
-                        'CVE-2012-1909', 'CVE-2012-1910', 'CVE-2012-2459', 'CVE-2013-3219',
-                        'CVE-2013-3220', 'BIP-0050', 'CVE-2013-4165', 'CVE-2014-0160',
-                        'CVE-2015-6031', 'CVE-2018-17144'
-                    ];
                     const isCritical = criticalCVEs.includes(vuln.cve);
 
                     vulnItem.innerHTML = `
                         <div class="vulnerability-card">
-                            <div class="card-front">
+                            <div class="card-front" role="button" tabindex="0" aria-haspopup="dialog">
                                 <div class="vuln-title">${vuln.title}</div>
                                 <div class="vuln-cve">${vuln.cve}</div>
                                 <div class="vuln-types-container">
@@ -977,8 +1005,8 @@
                                 ${isCritical ? '<div style="position: absolute; bottom: 8px; right: 8px; color: #ff3838; font-size: 0.6em; font-weight: bold;">CRITICAL</div>' : ''}
                                 <div class="flip-indicator">details ⟲</div>
                             </div>
-                            <div class="card-back">
-                                <div class="detailed-info">
+                            <div class="card-back" role="dialog" aria-modal="true" aria-label="${vuln.cve}" aria-hidden="true">
+                                <div class="detailed-info" tabindex="-1">
                                     <div class="card-header" style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid var(--text-accent); padding-bottom: 10px;">
                                         <div style="color: var(--text-primary); font-size: 1.1em; font-weight: bold; margin-bottom: 5px;">${vuln.title}</div>
                                         <div style="color: var(--text-accent); font-size: 0.9em; margin-bottom: 5px;">${vuln.cve}</div>
@@ -990,19 +1018,27 @@
                         </div>
                         ${vuln.cve.startsWith('CVE-') ? `
                             <div class="badge-left">
-                                <span class="badge" onclick="event.stopPropagation(); window.open('https://cve.mitre.org/cgi-bin/cvename.cgi?name=${vuln.cve}', '_blank')">
+                                <button type="button" class="badge" onclick="event.stopPropagation(); window.open('https://www.cve.org/CVERecord?id=${vuln.cve}', '_blank', 'noopener,noreferrer')">
                                     <img src="assets/icons/cvedata.jpg" alt="CVE Data">
-                                </span>
+                                </button>
                             </div>
                         ` : ''}
-                        ${vuln.cve !== "Genesis Block" ? `
+                        ${vuln.type !== 'genesis' ? `
                             <div class="badge-right">
-                                <span class="badge" onclick="event.stopPropagation(); openBitcoinWiki('${vuln.cve}', ${vuln.year})">
+                                <button type="button" class="badge" onclick="event.stopPropagation(); openBitcoinWiki('${vuln.cve}', ${vuln.year})">
                                     <img src="assets/icons/bitcoinwiki.jpg" alt="Bitcoin Wiki">
-                                </span>
+                                </button>
                             </div>
                         ` : ''}
                     `;
+
+                    const front = vulnItem.querySelector('.card-front');
+                    front.addEventListener('keydown', event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            front.click();
+                        }
+                    });
 
                     // Add click handler for card flipping
                     vulnItem.addEventListener('click', function(e) {
@@ -1016,7 +1052,7 @@
                         if (!this.classList.contains('flipped')) {
                             // Open modal
                             this.classList.add('flipped');
-                            showModal();
+                            showModal(this);
                         }
                     });
 
@@ -1027,6 +1063,7 @@
             });
 
             updateStats(filtered);
+            generateChartsFiltered(filtered.filter(v => v.type !== 'genesis'));
         }
 
         // Function to generate detailed vulnerability information
@@ -1156,41 +1193,16 @@
                     impact: "Network split potential via duplicate transactions",
                     sources: "BIP30, Bitcoin Wiki"
                 },
-                'CVE-2018-17144': {
-                    crisis: {
-                        introduction: "Missing duplicate input validation",
-                        versions: "Bitcoin Core 0.15.0 to 0.16.2",
-                        pullRequest: "PR #9049 inadvertently introduced the bug",
-                        discovery: "Discovered by Core developer practicing responsible disclosure"
-                    },
-                    resolution: {
-                        fix: "Added proper duplicate input checks",
-                        versions: "Fixed in 0.16.3, backported to 0.15.2",
-                        authors: "Matt Corallo, Pieter Wuille",
-                        pullRequest: "PR #14247, #14249"
-                    },
-                    impact: "Potential inflation + DoS vector",
-                    sources: "CVE-2018-17144 disclosure, Bitcoin Core PR history"
-                }
             };
-
-            const details = detailsMap[vuln.cve] || {
-                crisis: {
-                    introduction: "Detailed analysis pending - data compilation in progress",
-                    versions: "Version analysis ongoing - requires verification",
-                    pullRequest: "PR investigation ongoing - cross-referencing commits",
-                    discovery: "Discovery context under review - sources validation needed"
-                },
-                resolution: {
-                    fix: "Fix analysis pending - technical review in progress",
-                    versions: "Fixed versions identification ongoing - requires validation", 
-                    authors: "Author identification ongoing - contributor analysis needed",
-                    pullRequest: "Fix PR analysis pending - commit history review required"
-                },
-                impact: "Impact assessment in progress - severity analysis ongoing",
-                sources: "Source compilation ongoing - cross-referencing multiple databases"
-            };
-
+            const details = detailsMap[vuln.cve];
+            if (vuln.cve === 'CVE-2018-17144') {
+                return `<div class="phase-section">On 17 September 2018, a Bitcoin Cash developer privately reports the flaw to a small group. Slush Pool receives the fix before its public release. Updating other nodes still depends on their operators.</div>
+                    <p>Thesis, chapter III, pp. 224, 231–233 and 236–239.</p>`;
+            }
+            if (!details) {
+                return `<div class="phase-section">${vuln.description}</div>
+                    <p>This archive entry is a brief notice. The links on the card lead to the available references.</p>`;
+            }
             return `
                 <div class="phase-section">
                     <div class="info-label">0. INTRODUCTION</div>
@@ -1266,7 +1278,7 @@
                 'CVE-2013-3219': 'https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2013-3219',
                 'CVE-2013-3220': 'https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2013-3220',
                 'BIP 0034': 'https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#BIP-0034',
-                'BIP 0050': 'https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#BIP-0050',
+                'BIP-0050': 'https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#BIP-0050',
                 'CVE-2013-4165': 'https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2013-4165',
                 'CVE-2013-5700': 'https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2013-5700',
                 'BIP 0042': 'https://en.bitcoin.it/wiki/BIP_0042',
@@ -1290,17 +1302,11 @@
             };
 
             const url = wikiMap[cve] || 'https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures';
-            window.open(url, '_blank');
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
 
         function updateStats(filtered) {
             // Critical CVEs based on Bitcoin Wiki red severity classification
-            const criticalCVEs = [
-                'CVE-2010-5141', 'CVE-2010-5139', 'CVE-2011-4447',
-                'CVE-2012-1909', 'CVE-2012-1910', 'CVE-2012-2459', 'CVE-2013-3219',
-                'CVE-2013-3220', 'BIP-0050', 'CVE-2013-4165', 'CVE-2014-0160',
-                'CVE-2015-6031', 'CVE-2018-17144'
-            ];
 
             const filteredWithoutGenesis = filtered.filter(v => v.type !== 'genesis');
             const criticalCount = filteredWithoutGenesis.filter(v => 
@@ -1327,19 +1333,16 @@
                 btn.classList.add('active');
                 currentFilter = btn.dataset.type;
                 renderVulnerabilities();
-
-                // Destroy existing charts and regenerate with filtered data
-                Chart.getChart('pieChart')?.destroy();
-                Chart.getChart('barChart')?.destroy();
-                generateChartsFiltered();
             });
         });
 
-        function generateChartsFiltered() {
-            const filtered = currentFilter === 'all' 
-                ? vulnerabilities.filter(v => v.type !== 'genesis')
-                : vulnerabilities.filter(v => (v.type === currentFilter || (v.additionalTypes && v.additionalTypes.includes(currentFilter))) && v.type !== 'genesis');
-
+        function generateChartsFiltered(filtered) {
+            if (!window.Chart) {
+                document.querySelector('.charts-container').style.display = 'none';
+                return;
+            }
+            Chart.getChart('pieChart')?.destroy();
+            Chart.getChart('barChart')?.destroy();
             generatePieChartFiltered(filtered);
             generateBarChartFiltered(filtered);
         }
@@ -1356,7 +1359,7 @@
                 'unknown': 'Unknown'
             };
 
-            vulnerabilities.filter(v => v.type !== 'genesis').forEach(vuln => {
+            data.forEach(vuln => {
                 typeCounts[vuln.type] = (typeCounts[vuln.type] || 0) + 1;
                 if (vuln.additionalTypes) {
                     vuln.additionalTypes.forEach(type => {
@@ -1372,15 +1375,11 @@
                     labels: Object.keys(typeCounts).map(type => typeLabels[type] || type),
                     datasets: [{
                         data: Object.values(typeCounts),
-                        backgroundColor: [
-                            '#6a89cc',
-                            '#f1c40f',
-                            '#ff3838',
-                            '#81ecec', 
-                            '#ff7675',
-                            '#636e72',
-                            '#74b9ff'
-                        ],
+                        backgroundColor: Object.keys(typeCounts).map(type => ({
+                            dos: '#6a89cc', theft: '#f1c40f', 'fake-conf': '#74b9ff',
+                            'network-split': '#ff7675', exposure: '#81ecec',
+                            inflation: '#ff3838', unknown: '#636e72'
+                        })[type]),
                         borderColor: '#ffcc66',
                         borderWidth: 1
                     }]
@@ -1401,7 +1400,7 @@
                             position: 'bottom',
                             labels: {
                                 color: '#ffcc66',
-                                font: { family: 'VT323', size: 12 },
+                                font: { family: 'system-ui', size: 12 },
                                 padding: 8,
                                 boxWidth: 12
                             }
@@ -1413,13 +1412,13 @@
 
         function generateBarChartFiltered(data) {
             const yearCounts = {};
-            vulnerabilities.filter(v => v.type !== 'genesis').forEach(vuln => {
+            data.forEach(vuln => {
                 yearCounts[vuln.year] = (yearCounts[vuln.year] || 0) + 1;
             });
 
             const years = Object.keys(yearCounts).sort();
             const counts = years.map(year => yearCounts[year]);
-            const maxCount = Math.max(...counts);
+            const maxCount = Math.max(0, ...counts);
 
             const ctx = document.getElementById('barChart').getContext('2d');
             new Chart(ctx, {
@@ -1452,7 +1451,7 @@
                             max: maxCount + 1,
                             ticks: {
                                 color: '#ffcc66',
-                                font: { family: 'VT323', size: 11 },
+                                font: { family: 'system-ui', size: 11 },
                                 stepSize: 1
                             },
                             grid: { color: 'rgba(255, 204, 102, 0.2)' }
@@ -1460,159 +1459,9 @@
                         x: {
                             ticks: {
                                 color: '#ffcc66',
-                                font: { family: 'VT323', size: 11 }
+                                font: { family: 'system-ui', size: 11 }
                             },
                             grid: { color: 'rgba(255, 204, 102, 0.2)' }
-                        }
-                    }
-                }
-            });
-        }
-
-        renderVulnerabilities();
-        generateCharts();
-
-        function generateCharts() {
-            generatePieChart();
-            generateBarChart();
-        }
-
-        function generatePieChart() {
-            const typeCounts = {};
-            const typeLabels = {
-                'dos': 'DOS',
-                'theft': 'Theft',
-                'fake-conf': 'Fake Conf',
-                'network-split': 'Network Split',
-                'exposure': 'Exposure',
-                'inflation': 'Inflation',
-                'unknown': 'Unknown'
-            };
-
-            vulnerabilities.filter(v => v.type !== 'genesis').forEach(vuln => {
-                typeCounts[vuln.type] = (typeCounts[vuln.type] || 0) + 1;
-                if (vuln.additionalTypes) {
-                    vuln.additionalTypes.forEach(type => {
-                        typeCounts[type] = (typeCounts[type] || 0) + 1;
-                    });
-                }
-            });
-
-            const ctx = document.getElementById('pieChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'pie',
-                data: {
-                    labels: Object.keys(typeCounts).map(type => typeLabels[type] || type),
-                    datasets: [{
-                        data: Object.values(typeCounts),
-                        backgroundColor: [
-                            '#6a89cc', // dos
-                            '#f1c40f', // theft
-                            '#ff3838', // inflation
-                            '#81ecec', // exposure
-                            '#ff7675', // network-split
-                            '#636e72', // unknown
-                            '#74b9ff'  // fake-conf
-                        ],
-                        borderColor: '#ffcc66',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    layout: {
-                        padding: {
-                            top: 10,
-                            bottom: 10,
-                            left: 10,
-                            right: 10
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                color: '#ffcc66',
-                                font: {
-                                    family: 'VT323',
-                                    size: 12
-                                },
-                                padding: 8,
-                                boxWidth: 12
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function generateBarChart() {
-            const yearCounts = {};
-            vulnerabilities.filter(v => v.type !== 'genesis').forEach(vuln => {
-                yearCounts[vuln.year] = (yearCounts[vuln.year] || 0) + 1;
-            });
-
-            const years = Object.keys(yearCounts).sort();
-            const counts = years.map(year => yearCounts[year]);
-            const maxCount = Math.max(...counts);
-
-            const ctx = document.getElementById('barChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: years,
-                    datasets: [{
-                        label: 'Number of vulnerabilities',
-                        data: counts,
-                        backgroundColor: '#f1c40f',
-                        borderColor: '#ffcc66',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    layout: {
-                        padding: {
-                            top: 10,
-                            bottom: 10,
-                            left: 10,
-                            right: 10
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: maxCount + 1,
-                            ticks: {
-                                color: '#ffcc66',
-                                font: {
-                                    family: 'VT323',
-                                    size: 11
-                                },
-                                stepSize: 1
-                            },
-                            grid: {
-                                color: 'rgba(255, 204, 102, 0.2)'
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: '#ffcc66',
-                                font: {
-                                    family: 'VT323',
-                                    size: 11
-                                }
-                            },
-                            grid: {
-                                color: 'rgba(255, 204, 102, 0.2)'
-                            }
                         }
                     }
                 }
@@ -1620,13 +1469,20 @@
         }
 
         // Modal management functions
-        function showModal() {
+        function showModal(item) {
             const overlay = document.querySelector('.modal-overlay') || createOverlay();
             const closeButton = document.querySelector('.close-button') || createCloseButton();
 
             overlay.style.display = 'block';
             closeButton.style.display = 'flex';
-            // Allow scrolling in modal
+            const panel = item.querySelector('.card-back');
+            panel.removeAttribute('aria-hidden');
+            panel.prepend(closeButton);
+            const details = panel.querySelector('.detailed-info');
+            details.scrollTop = 0;
+            details.focus({preventScroll: true});
+            item.querySelector('.card-front').setAttribute('aria-hidden', 'true');
+            document.body.classList.add('showing-detail');
         }
 
         function hideModal() {
@@ -1634,11 +1490,30 @@
             const overlay = document.querySelector('.modal-overlay');
             const closeButton = document.querySelector('.close-button');
 
-            if (flippedCard) flippedCard.classList.remove('flipped');
+            if (flippedCard) {
+                const front = flippedCard.querySelector('.card-front');
+                flippedCard.classList.remove('flipped');
+                front.removeAttribute('aria-hidden');
+                front.focus({preventScroll: true});
+                flippedCard.querySelector('.card-back').setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('showing-detail');
+            }
             if (overlay) overlay.style.display = 'none';
             if (closeButton) closeButton.style.display = 'none';
             // Restore normal scrolling
         }
+
+        document.addEventListener('keydown', event => {
+            const item = document.querySelector('.vulnerability-item.flipped');
+            if (!item) return;
+            if (event.key === 'Escape') hideModal();
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                const close = item.querySelector('.close-button');
+                const details = item.querySelector('.detailed-info');
+                (document.activeElement === close ? details : close).focus({preventScroll: true});
+            }
+        });
 
         function createOverlay() {
             const overlay = document.createElement('div');
@@ -1649,10 +1524,15 @@
         }
 
         function createCloseButton() {
-            const closeButton = document.createElement('div');
+            const closeButton = document.createElement('button');
+            closeButton.type = 'button';
+            closeButton.setAttribute('aria-label', 'Close');
             closeButton.className = 'close-button';
             closeButton.innerHTML = '✕';
-            closeButton.addEventListener('click', hideModal);
+            closeButton.addEventListener('click', event => {
+                event.stopPropagation();
+                hideModal();
+            });
             document.body.appendChild(closeButton);
             return closeButton;
         }
@@ -1668,19 +1548,20 @@
                 themeIcon.src = 'assets/icons/Moon.jpg';
                 themeIcon.alt = 'Moon';
                 themeText.textContent = 'Dark';
-                localStorage.setItem('theme', 'light');
+                try { localStorage.setItem('theme', 'light'); } catch { /* Optional */ }
             } else {
                 body.dataset.theme = 'dark';
                 themeIcon.src = 'assets/icons/Sun.jpg';
                 themeIcon.alt = 'Sun';
                 themeText.textContent = 'Light';
-                localStorage.setItem('theme', 'dark');
+                try { localStorage.setItem('theme', 'dark'); } catch { /* Optional */ }
             }
         }
 
         // Load saved theme or default to light
         document.addEventListener('DOMContentLoaded', function() {
-            const savedTheme = localStorage.getItem('theme') || 'light';
+            let savedTheme = 'light';
+            try { savedTheme = localStorage.getItem('theme') || 'light'; } catch { /* Optional */ }
             const body = document.body;
             const themeIcon = document.getElementById('theme-icon');
             const themeText = document.getElementById('theme-text');
@@ -1699,7 +1580,6 @@
 
             // Initialize page with "all" filter active
             renderVulnerabilities();
-            generateChartsFiltered();
         });
 
 

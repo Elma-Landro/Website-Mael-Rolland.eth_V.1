@@ -1,0 +1,180 @@
+/* Local to the Observatory and the two case introductions. */
+.obs [hidden] { display: none !important; }
+.obs .container, .obs footer, .case-studies {
+    box-sizing: border-box;
+    font: 1rem/1.55 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+.obs .container { max-width: 820px; }
+.obs footer { padding-block: 1rem; text-align: center; }
+.obs .language-switcher { font-size: 1rem; }
+.obs .language-switcher [aria-current] { text-decoration: underline; text-underline-offset: .22em; }
+.obs .theme-toggle { min-height: 32px; font-size: .85rem; }
+.obs h1 {
+    font: clamp(1.05rem, 5vw, 2rem)/1.5 "Press Start 2P", monospace;
+    margin: 1rem auto .3rem;
+}
+.obs .obs-period, .case-studies .case-byline {
+    font: bold .94rem/1.5 monospace;
+    color: var(--text-accent);
+    margin: 0;
+}
+.obs .obs-question { font-size: 1.24rem; max-width: 38rem; margin: 1rem auto; font-weight: 650; }
+.obs header > p, .obs details { max-width: 44rem; margin: 1rem auto; }
+.obs summary { cursor: pointer; color: var(--text-accent); font: 1rem/1.5 monospace; }
+.obs a:not(.back-link a), .case-studies a:not(.pixel-button) {
+    color: var(--text-accent);
+    text-underline-offset: .22em;
+}
+.obs :is(a, button, summary):focus-visible, .case-studies a:focus-visible {
+    outline: 3px solid var(--text-accent);
+    outline-offset: 3px;
+}
+.obs-filter [role="group"] { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
+.obs-filter button {
+    border: 1px solid var(--button-border);
+    padding: .5rem .85rem;
+    color: var(--text-primary);
+    background-color: var(--button-bg);
+    font: bold 1rem/1.5 monospace;
+    min-height: 44px;
+    cursor: pointer;
+}
+.obs-filter button:hover { background-color: var(--button-hover); }
+.obs-filter button[aria-pressed="true"] { background-color: var(--text-primary); color: var(--bg-fallback); }
+.obs-count {
+    display: block;
+    font: .9rem/1.5 monospace;
+    margin-top: .5rem;
+}
+.obs-events { padding: 0; margin: 1.5rem 0 0; list-style: none; text-align: left; }
+.obs-events li {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    column-gap: 1.2rem;
+    border-top: 1px solid var(--button-border);
+    padding: 1.25rem 0;
+    scroll-margin-top: 3.75rem;
+}
+.obs-events li:target { background-color: var(--button-bg); outline: 2px solid var(--button-border); }
+.obs-date { text-align: right; padding-top: .15rem; font: bold 1rem/1.4 monospace; }
+.obs-date span { display: block; color: var(--text-secondary); font-size: .86rem; font-weight: normal; }
+.obs .obs-caption h2, .case-studies h2 {
+    margin: 0;
+    font-size: 1.18rem !important;
+    padding: 0 !important;
+    line-height: 1.3;
+}
+.obs-caption p { margin: .35rem 0; }
+.obs-caption a, .case-studies p a, .case-studies .case-skip { font: .93rem/1.6 monospace; }
+.obs .back-link a { font: bold .95rem/1.5 monospace; margin: .25rem; }
+.case-studies .cases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    text-align: left;
+}
+.case-studies article {
+    padding: 1.15rem;
+    border-top: 2px solid var(--button-border);
+    background-color: rgba(0,0,0,.2);
+    scroll-margin-top: 3.75rem;
+}
+.case-studies h2 { margin-top: .5rem; }
+.case-studies p { margin: .75rem 0; }
+.case-studies p:last-child { margin-bottom: 0; }
+.case-studies .pixel-button { margin: 1rem auto .25rem; font: bold 1rem/1.3 monospace; }
+.case-studies .case-skip { display: block; width: fit-content; margin: .5rem auto; }
+@media (max-width: 680px) {
+    .obs-events li, .case-studies .cases { grid-template-columns: 1fr; }
+    .obs-date { display: flex; gap: .5rem; justify-content: space-between; margin-bottom: .35rem; }
+    .obs-filter button { padding: .4rem; font-size: .87rem; }
+    .obs .language-switcher { margin-top: 2.2rem; }
+    .obs .obs-question { font-size: 1.05rem; }
+    .obs .container { padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.obs, .case-studies .pixel-button { transition: none; animation: none; }
+}
+
+/* The historical archive keeps the original cards and charts. */
+.crisis-page .chart-wrapper, .crisis-page .stat-box { min-width: 0; }
+.crisis-page .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.crisis-page .filter-btn { max-width: 100%; margin: 0; min-height: 44px; }
+.crisis-page .filter-btn.active { border-color: var(--text-accent); }
+.crisis-page .matrix-grid { grid-template-rows: auto 1fr 1fr !important; }
+.crisis-page .quadrant { cursor: auto !important; }
+.crisis-page .intro-section > p, .crisis-page .matrix-container > p {
+    text-align: left !important;
+    line-height: 1.55;
+}
+.crisis-page .year-section { box-sizing: border-box; }
+.crisis-page .badge { background: transparent; padding: 0; border: 0; }
+.crisis-page .vulnerability-item:not(.flipped) { height: auto; padding: 0; }
+.crisis-page .vulnerability-item:not(.flipped) .vulnerability-card { height: auto; }
+.crisis-page .card-front {
+    position: relative;
+    min-height: 210px;
+    padding: 1.5rem 5.25rem 2rem;
+    overflow-wrap: anywhere;
+}
+.crisis-page .card-back[aria-hidden] { visibility: hidden; }
+.crisis-page .flipped .card-front { visibility: hidden; }
+.crisis-page .card-back {
+    top: 0;
+    height: 100% !important;
+    padding: 3rem 1rem 1.25rem;
+    overflow-wrap: anywhere;
+}
+.crisis-page .close-button { position: absolute; inset: .3rem .3rem auto auto; width: 38px; height: 38px; }
+.crisis-page .detailed-info { font: 1rem/1.5 system-ui, sans-serif; }
+.crisis-page .flip-indicator { font-size: .82rem; opacity: 1; }
+.crisis-page .type-dos, .crisis-page .type-unknown { color: #b7dcff; }
+.crisis-page.showing-detail { overflow: hidden; }
+.crisis-page.showing-detail .crisis-grid { z-index: auto; }
+.crisis-page.showing-detail .theme-toggle { visibility: hidden; }
+.crisis-page .modal-overlay { background: rgba(0,0,0,.7); }
+.crisis-page :focus-visible { outline: 2px solid var(--text-accent); outline-offset: 3px; }
+@media (max-width: 768px) {
+    .crisis-page .card-front { padding: 2.75rem .4rem 1.75rem; min-height: 240px; }
+    .crisis-page .card-front .vuln-title { max-width: none; font-size: 1rem; }
+    .crisis-page .vuln-description { font-size: .9rem; }
+    .crisis-page .filter-btn { min-width: 0; flex: 1 1 135px; overflow-wrap: anywhere; }
+    .crisis-page .matrix-grid { display: none !important; }
+    .crisis-page .matrix-grid-mobile { display: flex !important; text-align: left; }
+    .crisis-page .quadrant-mobile { border-left: 2px solid var(--button-border); padding-left: .75rem; line-height: 1.4; }
+    .crisis-page .mobile-context { font-size: .85em; }
+    .crisis-page .quadrant-mobile .quadrant-label { font-weight: bold; color: var(--text-accent); margin-block: .2rem; }
+    .crisis-page .quadrant-mobile :is(.quadrant-label, .quadrant-example, .quadrant-action) { font-size: .95rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.crisis-page, .crisis-page :is(.typing-animation, .vulnerability-card, .vulnerability-item) {
+        animation: none; transition: none;
+    }
+}
+.crisis-page header { overflow: clip; }
+.crisis-page .subtitle, .obs-question { text-wrap: balance; }
+.crisis-page .subtitle { line-height: 1.6; }
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+    .crisis-page .subtitle { animation: none; }
+}
+.case-studies article { display: flex; flex-direction: column; }
+.case-studies article p { margin-bottom: 0; }
+.case-studies article p:last-child { margin-top: auto; padding-top: .75rem; }
+.crisis-page .intro-section > p, .crisis-page .matrix-container > p,
+.crisis-page .quadrant-mobile, .crisis-page .data-notice p,
+.crisis-page .archive-labels > div {
+    font: 1rem/1.55 system-ui, sans-serif !important;
+}
+.crisis-page .archive-labels > div { text-align: left; }
+.crisis-page .intro-section strong { color: var(--text-primary) !important; }
+.crisis-page .language-switcher { font-size: 1rem; }
+.crisis-page .theme-toggle { min-height: 32px; font-size: .85rem; }
+.crisis-page .vulnerability-item .card-front { font-family: system-ui, sans-serif; font-size: 1rem; line-height: 1.4; }
+.crisis-page .vuln-title, .crisis-page .vuln-description { hyphens: auto; }
+.crisis-page .vuln-cve, .crisis-page .vuln-type { font: bold .85rem/1.3 monospace; }
+.crisis-page .filter-count, .crisis-page .filter-subtitle { font: .9rem/1.25 monospace; }
+@media (max-width: 680px) {
+    .crisis-page .language-switcher { margin-top: 2rem; }
+    .crisis-page .theme-toggle, .obs .theme-toggle { position: absolute; }
+}
