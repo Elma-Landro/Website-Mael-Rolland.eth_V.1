@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +7,9 @@
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon_16x16.png">
-    
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+
     <link rel="stylesheet" href="style.css">
     <style>
         .language-switcher {
@@ -238,30 +236,11 @@
 }
 
         
-        @media (max-width: 768px) {
-            .chapter-button {
-                flex-basis: calc(100% - 20px);
-            }
-            .checksum-content {
-                font-size: 0.8em;
-            }
-            @media screen and (min-width: 768px) {
-            .thesis-video {
-                max-width: 480px;
-             height: auto;
-            }
-                a {
-  color: #33ff33 !important;
-  text-decoration: underline;
-}
-
-a:visited {
-  color: #33ff33 !important;
-}
-
-a:hover {
-  color: #ffaa33 !important;
-}
+        .these-intro a {color:var(--text-accent);text-underline-offset:3px}
+        @media(max-width:700px){
+            .container img.pixel-img {flex:0 1 100%;min-width:0;width:100%;max-width:100%;height:auto;box-sizing:border-box}
+            .container code{overflow-wrap:anywhere}
+        }
     </style>
 </head>
 <body>
@@ -282,11 +261,11 @@ a:hover {
                  À l’occasion de ma soutenance de thèse, j’ai réalisé une édition limitée et tokenisée sur Bitcoin
             </p>
             <div class="video-container">
-  <video controls preload="metadata" poster="assets/img/poster-thesis.jpg">
+  <video controls preload="none" poster="assets/img/soutenance-edition.jpeg">
     <source src="https://arweave.net/YD_YPW7_V_fcQ14oGXomohG4cMroz3ponWmc21zj-bQ/5j1tzd_video.mp4" type="video/mp4">
     Votre navigateur ne prend pas en charge les vidéos HTML5.
   </video>
-               
+            </div>
         </header>
         <section class="these-section">
   <div class="these-intro">
@@ -331,10 +310,7 @@ a:hover {
       <img src="assets/img/soutenance-edition8.jpeg" alt="4e de couverture de l'édition limitée" class="img-centered" />
 
     <p>
-      Écho à ma première immersion dans l’écosystème Bitcoin (2017), où j’ai découvert Counterparty et les débats sur l’<code>OP_RETURN</code> :
-      d’où une 4<sup>e</sup> de couverture incluant deux <em>Rare Pepe’conomists</em> que j’ai créés en 2017 (Keynes & Hayek réunis),
-      crypto comme arrangement socio-technique négocié.
-    </p>
+      La quatrième de couverture réunit deux cartes satiriques créées lors de mon immersion dans la communauté Rare Pepe sur Counterparty (2016–2017). Les légendes imprimées indiquent janvier 2016. Les deux cartes ont été émises en janvier 2017. <a href="rare-pepe-fr.html">Voir les cartes de Hayek et de Keynes</a>.</p>
       
     <p>
       Cette édition limitée est un <strong>manifeste théorico-pratique</strong> : la tokénisation redouble empiriquement mes affirmations théoriques :
@@ -352,7 +328,7 @@ a:hover {
 </section>
 
             <div class="back-link">
-                <a href="index.html">← retour à la page d'acceuil</a>
+                <a href="index-fr.html">← retour à la page d'accueil</a>
             </div>
         </section>
         <footer>

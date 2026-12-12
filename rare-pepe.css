@@ -1,0 +1,19 @@
+.fieldnotes .container{max-width:980px;width:100%}
+.fieldnotes .main-title{border:none;white-space:normal;max-width:none;line-height:1.35;font-size:clamp(18px,4.4vw,36px);letter-spacing:0;animation:none}
+.fieldnotes header{margin:20px auto}
+.fieldnotes .subtitle{font:25px/1.1 'VT323',monospace;color:var(--text-secondary)}
+.pp-text{max-width:760px;text-align:left;font:23px/1.24 'VT323',monospace;margin:14px auto}
+.fieldnotes main a:not(.pp-image){color:var(--text-accent);text-underline-offset:3px}
+.pp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px auto}
+.pp-cards figure{margin:0 auto;width:100%;max-width:290px}
+.pp-image,.pp-image img{display:block;width:100%}
+.pp-image img{object-fit:contain;aspect-ratio:5/7;height:auto;image-rendering:auto;box-shadow:4px 5px 0 #200000}
+.pp-image:hover{outline:2px solid var(--text-accent);outline-offset:3px}
+.pp-cards h2{margin:18px 0 10px;font:clamp(10px,1.35vw,13px)/1.4 'Press Start 2P',monospace}
+.pp-cards p{font:20px/1.1 'VT323',monospace;margin:5px 0}
+.pp-credit{font-size:19px;color:var(--text-secondary);border-top:1px dashed #aa6d3d;padding-top:10px}
+.fieldnotes footer{margin-top:30px}
+@media(max-width:680px){.pp-cards{grid-template-columns:1fr;gap:26px}.pp-text,.fieldnotes .subtitle{font-size:21px}.pp-cards h2{font-size:13px}}
+.fieldnotes .pp-cards h2{font-size:13px!important}
+.fieldnotes .subtitle{font-size:22px!important}
+@media(max-width:600px){.fieldnotes .main-title{font-size:clamp(15px,4.6vw,23px)!important;padding:0!important}}
