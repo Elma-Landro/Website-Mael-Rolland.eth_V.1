@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Graphe GRC-20 — Au-delà des codes</title>
 <link rel="stylesheet" href="style.css" id="site-css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js" crossorigin="anonymous"></script>
+<script src="assets/vendor/cytoscape.min.js" crossorigin="anonymous"></script>
+<script src="assets/vendor/dagre.min.js" crossorigin="anonymous"></script>
+<script src="assets/vendor/cytoscape-dagre.js" crossorigin="anonymous"></script>
 <script src="sections.helpers.js"></script>
 <script src="graphe.helpers.js"></script>
 <script src="graphe.event-bus.js"></script>
@@ -16,6 +16,7 @@
 <script src="graphe.validation-export.js"></script>
 <script src="graphe.modals.js"></script>
 <script src="graphe.panels.js"></script>
+<script src="graphe.citations.js"></script>
 <script src="graphe.panel-render.js"></script>
 <script src="graphe.ui-panel.js"></script>
 <script src="graphe.ui-panel-actions.js"></script>
@@ -25,7 +26,7 @@
 <script src="graphe.ui-relations-modal.js"></script>
 <style>
 /* ─── GRC-20 Graph Editor — Charte mael-rolland.eth ──────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import url("assets/vendor/fonts.css");
 :root {
   --bg:       #4d0000;
   --bg2:      #3a0000;
@@ -108,7 +109,7 @@ html, body {
 }
 .type-filter-item:hover { background: var(--bg3); }
 .type-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.type-label { font-size: 0.8em; flex: 1; }
+.type-label { font: 13px/1.35 ui-monospace, monospace; flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .type-count { font-size: 0.72em; color: var(--text2); }
 .stats-box {
   margin-top: auto; padding: 10px 6px;
@@ -508,6 +509,7 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
 }
 .grc-root.scrolly-mode .grc-sidebar,
 .grc-root.scrolly-mode .grc-panel { display: none; }
+.grc-root.scrolly-mode .grc-header { position: sticky; top: 0; z-index: 980; }
 .grc-root.scrolly-mode .story-mode-panel { display: none !important; }
 .grc-root.scrolly-mode .grc-main { overflow: visible; align-items: flex-start; }
 .grc-root.scrolly-mode .grc-canvas-wrap {
@@ -708,6 +710,7 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
   /* Scrolly text panel mobile — bottom sheet, laisse 68vh au graphe */
   .grc-root.scrolly-mode .grc-canvas-wrap { width: 100%; height: 68vh; }
   .grc-root.scrolly-mode .scrolly-text-panel {
+    width: 100%;
     display: block;
     position: fixed;
     bottom: 0; left: 0; right: 0;
@@ -844,10 +847,17 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
   text-align: right;
   opacity: 0.85;
 }
-.story-mode-step-title { font-size: 1.02em; margin: 0 0 6px; color: var(--text1); }
-.story-mode-step-body { font-size: 0.9em; line-height: 1.45; color: var(--text2); margin: 0 0 8px; }
+.story-mode-step-title { font-size: 1.02em; line-height: 1.45; margin: 0 0 6px; color: var(--text); }
+.story-mode-step-body { color: var(--text2); margin: 0 0 8px; }
+.story-mode-step-body, .panel-desc, .attr-val-inline {
+  font: 15px/1.48 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
 .story-mode-controls { display:flex; gap:6px; flex-wrap:wrap; }
-.story-mode-controls button { flex: 1 1 30%; }
+.story-mode-controls button { flex: 1 1 30%; min-height: 32px; }
+.story-mode-controls button[hidden] { display: none; }
+.anchor-section .story-tag a { color: inherit; }
+.anchor-section { overflow-wrap: anywhere; }
 .story-mode-select { width:100%; margin-bottom:8px; }
 .fp-header {
   display: flex; justify-content: space-between; align-items: center;
@@ -900,8 +910,8 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
   .story-mode-meta { font-size: 0.62em; margin: 5px 0 0; }
   .story-mode-step-title { font-size: 0.9em; margin: 0 0 4px; }
   .story-mode-step-body {
-    font-size: 0.78em;
-    line-height: 1.3;
+    font-size: 14px;
+    line-height: 1.4;
     margin: 0 0 6px;
   }
   .story-mode-controls { gap: 4px; }
@@ -919,9 +929,14 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
   border-bottom: 1px dashed rgba(255,170,51,.3);
 }
 .anchor-section .story-tag { border-color: var(--accent2); color: var(--accent2); }
+.story-section.anchor-section:last-child { min-height: calc(var(--app-vh) - 2 * var(--header-h)); }
+@media (max-width: 900px) {
+  .story-section.anchor-section:last-child { min-height: 32vh; }
+  .anchor-section { padding: 46px 0 22px; }
+}
 .anchor-section blockquote.anchor-quote {
-  font-family: 'VT323', monospace;
-  font-size: 1.18em;
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
   color: var(--text2);
   border-left: 3px solid var(--accent);
   margin: 10px 0 12px 0;
@@ -951,8 +966,8 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
 
 /* ── Story mode: citation proof block & bridge hint ─────────────── */
 .story-citation-block {
-  font-family: 'VT323', monospace;
-  font-size: 1.05em;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
   color: var(--text2);
   border-left: 2px solid var(--accent);
   margin: 4px 0 8px 0;
@@ -964,10 +979,10 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
 .story-citation-block.visible { display: block; }
 .story-citation-page {
   display: block;
-  font-size: 0.7em;
+  font-size: 0.95em;
   color: var(--text2);
   margin-top: 4px;
-  opacity: 0.65;
+  opacity: 0.95;
 }
 .story-bridge-hint {
   font-size: 0.58em;
@@ -1040,8 +1055,8 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
         <div class="tools-section">
           <span class="tools-section-label">Lecture guidée</span>
           <div class="tools-row">
-            <button class="btn-secondary btn-sm" id="btn-scrolly" title="Mode scrollytelling / éditeur">📖 Basculer récit</button>
-            <button class="btn-secondary btn-sm" id="btn-story-mode" title="Micro-récits guidés">🎬 Story mode</button>
+            <button class="btn-secondary btn-sm" id="btn-scrolly" disabled title="Mode scrollytelling / éditeur">📖 Basculer récit</button>
+            <button class="btn-secondary btn-sm" id="btn-story-mode" disabled title="Micro-récits guidés">🎬 Récits guidés</button>
           </div>
         </div>
       </div>
@@ -1102,7 +1117,7 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
   <span class="version-label" id="version-label">–</span>
   <button class="btn-secondary btn-sm" id="btn-theme" title="Basculer le thème">◐</button>
   <div class="grc-sep"></div>
-  <a href="index.html" class="btn-secondary btn-sm" style="text-decoration:none; display:inline-flex; align-items:center;">← Accueil</a>
+  <a id="graph-home" href="index-fr.html" class="btn-secondary btn-sm" style="text-decoration:none; display:inline-flex; align-items:center;">← Accueil</a>
 </header>
 
 <!-- ═══════════════════ MAIN ══════════════════════════════════════════ -->
@@ -1177,8 +1192,8 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
   <div class="story-mode-panel hidden" id="story-mode-panel">
     <div class="story-mode-head">
       <div>
-        <div class="story-mode-title">Story mode</div>
-        <div class="story-mode-subtitle">Micro-récit guidé</div>
+        <div class="story-mode-title">Récits guidés</div>
+        <div class="story-mode-subtitle">Parcours expérimentaux</div>
       </div>
       <button class="btn-secondary btn-sm story-close-btn" id="btn-story-close">✕</button>
     </div>
@@ -1187,7 +1202,7 @@ hr.panel-hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; 
     <p class="story-mode-step-body" id="story-step-body">—</p>
     <blockquote class="story-citation-block" id="story-citation">
       <span id="story-citation-text">—</span>
-      <span class="story-citation-page" id="story-citation-page"></span>
+      <a class="story-citation-page" id="story-citation-page" target="_blank" rel="noopener"></a>
     </blockquote>
     <div class="story-bridge-hint" id="story-bridge-hint"></div>
     <div class="story-mode-meta" id="story-meta">Choisissez un récit pour démarrer.</div>
@@ -2289,6 +2304,17 @@ const GrapheEventBus = window.GrapheEventBus || { on: () => {}, emit: () => fals
 // ─────────────────────────────────────────────────────────
 const CHAPTER_LABELS = ['Introduction', 'Chapitre I', 'Chapitre II', 'Chapitre III', 'Conclusion'];
 
+function getEdgeType(edge) {
+  return (
+    edge.data('relation_type') ||
+    edge.data('relationType') ||
+    edge.data('type') ||
+    edge.data('label') ||
+    edge.data('name') ||
+    ''
+  ).toString();
+}
+
 const Graph = (() => {
   let cy = null;
   let _zoomLabelNodes = null;
@@ -2621,6 +2647,13 @@ const Graph = (() => {
       {
         selector: 'node.story-primary',
         style: {
+          ...buildLabelStyle({
+            'font-size': LABEL_FONT_SIZE_ALWAYS,
+            'text-max-width': LABEL_MAX_WIDTH,
+            'text-background-color': LABEL_BG_COLOR,
+            'text-background-opacity': LABEL_BG_OPACITY,
+            'text-background-padding': LABEL_BG_PADDING
+          }),
           'opacity': 1,
           'border-width': 3,
           'border-color': '#ffcc66',
@@ -3412,7 +3445,8 @@ const Graph = (() => {
         const jx = (Math.random() - 0.5) * (isMobile ? 34 + sizeScale * 58 : 20 + sizeScale * 40);
         const jy = (Math.random() - 0.5) * (isMobile ? 24 + sizeScale * 36 : 12 + sizeScale * 24);
         n.position({ x: startX + jx, y: y + jy });
-        n.style({ opacity: 1.0 });
+        // Do not override the opacity of story-muted and story-secondary.
+        n.removeStyle('opacity');
       });
     });
 
@@ -4503,6 +4537,8 @@ const Graph = (() => {
 
     let primaryCount = 0;
     let secondaryCount = 0;
+    const nodesOnly = (runtime.phase || opts.initialState) === 'nodesOnly';
+    runtime.hasRevealableEdges = false;
     reqCy.edges().forEach(edge => {
       const addEdgeClass = (klass) => {
         if (klass === 'story-primary' && primaryCount >= opts.maxPrimaryEdges) {
@@ -4513,7 +4549,11 @@ const Graph = (() => {
           edge.addClass('story-hidden');
           return;
         }
-        edge.addClass(klass);
+        // Classify once in both phases. Never offer an empty reveal action.
+        if (!runtime.hasRevealableEdges && edge.source().visible() && edge.target().visible()) {
+          runtime.hasRevealableEdges = true;
+        }
+        edge.addClass(nodesOnly ? 'story-hidden' : klass);
         if (klass === 'story-primary') primaryCount += 1;
         if (klass === 'story-secondary' || klass === 'story-tertiary') secondaryCount += 1;
       };
@@ -4545,14 +4585,9 @@ const Graph = (() => {
         return;
       }
 
-      if ((runtime.phase || opts.initialState) === 'nodesOnly') {
-        edge.addClass('story-hidden');
-        return;
-      }
-
       if (opts.edgeMode === 'strict') {
         if ((sP && tP) || (sP && tS) || (tP && sS)) addEdgeClass('story-primary');
-        else if ((sP && tB) || (tP && sB) || (sS && tB) || (tS && sB)) edge.addClass('story-bridge');
+        else if ((sP && tB) || (tP && sB) || (sS && tB) || (tS && sB)) addEdgeClass('story-bridge');
         else if (runtime.expandedEdgeIds?.has(edge.id())) addEdgeClass('story-secondary');
         else edge.addClass('story-hidden');
         return;
@@ -4561,22 +4596,24 @@ const Graph = (() => {
       if (opts.edgeMode === 'neighbors') {
         if (sP && tP) addEdgeClass('story-primary');
         else if ((sP && tS) || (tP && sS)) addEdgeClass('story-secondary');
-        else if ((sP && tB) || (tP && sB) || (sS && tB) || (tS && sB)) edge.addClass('story-bridge');
+        else if ((sP && tB) || (tP && sB) || (sS && tB) || (tS && sB)) addEdgeClass('story-bridge');
         else edge.addClass('story-hidden');
         return;
       }
 
       if (sP && tP) addEdgeClass('story-primary');
       else if ((sP && tS) || (tP && sS)) addEdgeClass('story-secondary');
-      else if ((sP && tB) || (tP && sB) || (sS && tB) || (tS && sB)) edge.addClass('story-bridge');
+      else if ((sP && tB) || (tP && sB) || (sS && tB) || (tS && sB)) addEdgeClass('story-bridge');
       else if (runtime.expandedEdgeIds?.has(edge.id())) addEdgeClass('story-tertiary');
       else if (sS && tS) addEdgeClass('story-tertiary');
-      else edge.addClass(opts.hideBackbone ? 'story-hidden' : 'story-backbone');
+      else if (opts.hideBackbone) edge.addClass('story-hidden');
+      else addEdgeClass('story-backbone');
     });
 
     let fitEles = requestedFitEles || primaryNodes;
-    if (fitEles && fitEles.length <= 1 && primaryNodes) {
-      fitEles = fitEles.union(primaryNodes.closedNeighborhood('node'));
+    if (fitEles && fitEles.length <= 1 && secondaryNodes?.length) {
+      // Fitting the full neighbourhood of a hub buries the scene in the map.
+      fitEles = fitEles.union(secondaryNodes);
     }
     if (!fitEles || !fitEles.length) fitEles = primaryNodes;
     const paddingByPreset = { tight: 42, cluster: 68, wide: 115 };
@@ -4586,6 +4623,7 @@ const Graph = (() => {
       const maxZoom = step.maxZoom !== undefined
         ? Number(step.maxZoom)
         : (window.innerWidth <= 768 ? 1.15 : 1.75);
+      reqCy.stop(true, false);
       reqCy.animate(
         { fit: { eles: fitEles, padding } },
         {
@@ -5315,7 +5353,7 @@ function showGuidedOverlay() {
 
   overlay.innerHTML = `
     <div class="guided-wrap">
-      <div class="guided-title">◈ Concepts, acteurs, crises et infrastructures — 2 285 entités</div>
+      <div class="guided-title">◈ Concepts, acteurs, crises et infrastructures — ${State.data.entities.length.toLocaleString("fr-FR")} entités</div>
       <div class="guided-entries">
         ${SEMANTIC_ENTRIES.map(entry => `
           <button class="guided-card guided-card-semantic" data-types="${entry.types.join(',')}"
@@ -5473,17 +5511,6 @@ const StoryMode = (() => {
 
   function resolveFocusNodes(focusNodes = []) {
     return resolveStoryFocusNodes(State.data, focusNodes);
-  }
-
-  function getEdgeType(edge) {
-    return (
-      edge.data('relation_type') ||
-      edge.data('relationType') ||
-      edge.data('type') ||
-      edge.data('label') ||
-      edge.data('name') ||
-      ''
-    ).toString();
   }
 
   function buildStoryFocusOptions(step = {}) {
@@ -5787,11 +5814,15 @@ const StoryMode = (() => {
     }
     const step = story.steps[storyState.activeStoryStepIndex];
     meta.textContent = formatStoryStepMetaText(storyState.activeStoryStepIndex, story.steps.length);
-    t.textContent = step.title;
-    b.textContent = step.body;
+    const copy = window.GrapheStoryHelpers.readingCopy(step);
+    t.textContent = copy.title;
+    b.textContent = copy.body;
+    document.getElementById('btn-story-prev').disabled = storyState.activeStoryStepIndex === 0;
+    document.getElementById('btn-story-next').disabled = storyState.activeStoryStepIndex === story.steps.length - 1;
     const revealBtn = document.getElementById('btn-story-reveal');
     if (revealBtn) {
       const phase = storyState.currentStepRuntime?.phase || step.initialState || 'primaryEdges';
+      revealBtn.hidden = !storyState.currentStepRuntime?.hasRevealableEdges;
       revealBtn.textContent = getStoryRevealButtonLabel(phase);
     }
 
@@ -5805,12 +5836,13 @@ const StoryMode = (() => {
       const anchor = anchorId
         ? anchors.find(a => a.id === anchorId || a.sourceQuoteId === anchorId)
         : null;
-      if (anchor) {
-        citationTextEl.textContent = formatStoryCitationText(anchor, 210);
-        if (citationPageEl) citationPageEl.textContent = formatStoryCitationPage(anchor);
-        citationEl.classList.add('visible');
-      } else {
-        citationEl.classList.remove('visible');
+      const page = window.GrapheCitations.printedPage(anchor?.sourceQuoteId);
+      citationEl.classList.toggle('visible', !!page);
+      citationTextEl.textContent = page ? formatStoryCitationText(anchor, 210) : '';
+      if (citationPageEl) {
+        citationPageEl.textContent = page ? 'PDF · ' + formatStoryCitationPage({ page }) : '';
+        if (page) citationPageEl.href = window.GrapheCitations.pdfHref(page);
+        else citationPageEl.removeAttribute('href');
       }
     }
 
@@ -5888,8 +5920,8 @@ const StoryMode = (() => {
     const story = getStoryPresetById(storyState.activeStoryId);
     if (!story) return;
     storyState.activeStoryStepIndex = Math.max(0, Math.min(index, story.steps.length - 1));
-    updateStoryPanel();
     applyStoryStep(story.steps[storyState.activeStoryStepIndex]);
+    updateStoryPanel();
   }
 
   function nextStoryStep() { goToStoryStep(storyState.activeStoryStepIndex + 1); }
@@ -5926,8 +5958,8 @@ const StoryMode = (() => {
     storyState.activeStoryStepIndex = 0;
     storyState.storyModeEnabled = true;
     document.documentElement.dataset.activeStoryId = storyId;
-    updateStoryPanel();
     applyStoryStep(story.steps[0]);
+    updateStoryPanel();
   }
 
   function inferStoryIdFromView() {
@@ -5957,12 +5989,15 @@ const StoryMode = (() => {
     const panel = document.getElementById('story-mode-panel');
     const toggleBtn = document.getElementById('btn-story-mode');
     toggleBtn.addEventListener('click', () => {
+      document.getElementById('canvas-overlay').classList.add('hidden');
+      document.getElementById('recit-menu').classList.add('hidden');
       if (panel.classList.contains('hidden')) leaveScrollyIfNeeded();
       panel.classList.toggle('hidden');
       if (!panel.classList.contains('hidden')) {
         const select = document.getElementById('story-select');
         const inferred = inferStoryIdFromView();
-        if (inferred && select) select.value = inferred;
+        if (storyState.storyModeEnabled) select.value = storyState.activeStoryId;
+        else if (inferred && select) select.value = inferred;
         if (!storyState.storyModeEnabled && select?.value) {
           openStory(select.value);
         }
@@ -6008,10 +6043,10 @@ function onDataLoaded(data) {
   _chapterMap = buildChapterMap(data);
   _stratumMap = buildStratumMap(data);
   _displayStratumMap = buildDisplayStratumMap(data);
-  document.getElementById('version-label').textContent = `GRC-20 v${data.space && data.space.version || '?'} · ${data.entities.length} entités · ${data.relations.length} rel.`;
+  document.getElementById('version-label').textContent = `GRC-20 v${String(data.space?.version || '?').replace(/^v/i, '')} · ${data.entities.length} entités · ${data.relations.length} rel.`;
 
   // Enable buttons
-  ['btn-add-entity','btn-add-relation','btn-validate','btn-export'].forEach(id => {
+  ['btn-add-entity','btn-add-relation','btn-validate','btn-export','btn-scrolly','btn-story-mode'].forEach(id => {
     document.getElementById(id).disabled = false;
   });
 
@@ -6031,6 +6066,10 @@ function onDataLoaded(data) {
 //  EVENT LISTENERS
 // ─────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+
+  if (new URLSearchParams(location.search).get('lang') === 'en') {
+    document.getElementById('graph-home').href = 'index.html';
+  }
 
   // ── File loading ──────────────────────────────────────
   const fileInput = document.getElementById('file-input');
@@ -6417,6 +6456,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function applyScrollyFocus(visibleNodeIds) {
     const cy = Graph.cy;
     if (!cy) return;
+    StoryMode.clearStoryFocus();
     const visible = visibleNodeIds instanceof Set ? visibleNodeIds : new Set(visibleNodeIds || []);
     cy.elements().removeClass('highlighted faded scrolly-hidden scrolly-active');
     if (!visible.size) return;
@@ -6505,20 +6545,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Attach section click handlers once graph is ready ────
   // ── NarrativeAnchors : injection des sous-sections dans le scrolly ──
   function initAnchoredScrolly(anchorData) {
-    const featured = (anchorData?.anchors || []).filter(a => a.featured);
+    const targetAnchorId = new URLSearchParams(location.search).get('anchor');
+    const featured = (anchorData?.anchors || []).filter(a => a.featured || a.id === targetAnchorId);
     if (!featured.length) return;
 
     // Group featured anchors by chapterKey
     const byChapter = {};
     for (const a of featured) {
-      if (!a.chapterKey) continue;
-      if (!byChapter[a.chapterKey]) byChapter[a.chapterKey] = [];
-      byChapter[a.chapterKey].push(a);
+      const page = window.GrapheCitations.printedPage(a.sourceQuoteId);
+      // Chapter boundaries of the deposited PDF. Keep an explicit destination
+      // for front matter and for records without a chapter assignment.
+      const key = page ? (page < 15 ? 'other' : page < 52 ? 'intro' : page < 142 ? 'ch1'
+        : page < 220 ? 'ch2' : page < 332 ? 'ch3' : 'ccl') : (a.chapterKey || 'other');
+      if (!byChapter[key]) byChapter[key] = [];
+      byChapter[key].push({ ...a, page });
     }
 
     // For each chapter section, insert anchor sub-sections after it
-    document.querySelectorAll('.story-section[data-chapter-id]').forEach(chapSec => {
-      const chapterId = chapSec.dataset.chapterId;
+    const chapters = document.querySelectorAll('.story-section[data-chapter-id]');
+    [...chapters, null].forEach(chapSec => {
+      const chapterId = chapSec?.dataset.chapterId;
       // Map chapter entity IDs to chapterKey
       const CHAPTER_ID_TO_KEY = {
         'df405dcd975b406486a260da72f1ad4a': 'intro',
@@ -6527,7 +6573,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '444d654ce38c41c7a277d883c77ba41b': 'ch3',
         '6b64e26836434471917262334655952c': 'ccl',
       };
-      const chKey = CHAPTER_ID_TO_KEY[chapterId];
+      const chKey = CHAPTER_ID_TO_KEY[chapterId] || 'other';
       const anchors = byChapter[chKey] || [];
       if (!anchors.length) return;
 
@@ -6554,14 +6600,18 @@ document.addEventListener('DOMContentLoaded', () => {
           return `<span class="anchor-entity-chip"><span class="anchor-dot" style="background:${color}"></span>${escHtml(name)}</span>`;
         }).join('');
 
+        const tag = anchor.page
+          ? `<a href="${window.GrapheCitations.pdfHref(anchor.page)}" target="_blank" rel="noopener">Thèse · PDF · p. ${anchor.page}</a>`
+          : 'Repère de lecture';
         sec.innerHTML = `
-          <span class="story-tag">${anchor.chapter || ''} · p. ${anchor.page ?? '—'}</span>
+          <span class="story-tag">${tag}</span>
           <h2>${escHtml(anchor.primaryEntityName)}</h2>
-          <blockquote class="anchor-quote">${escHtml(qt)}</blockquote>
+          ${anchor.page ? `<blockquote class="anchor-quote">${escHtml(qt)}</blockquote>` : ''}
           <div class="anchor-meta">${chips}</div>
         `;
 
-        insertAfter.insertAdjacentElement('afterend', sec);
+        if (insertAfter) insertAfter.insertAdjacentElement('afterend', sec);
+        else document.getElementById('scrolly-text').appendChild(sec);
         insertAfter = sec;
       }
     });
@@ -6570,8 +6620,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollyObserver();
 
     // Handle deep-link: ?anchor=<anchorId> in URL
-    const params = new URLSearchParams(window.location.search);
-    const targetAnchorId = params.get('anchor');
     if (targetAnchorId) {
       const targetSec = document.querySelector(`.story-section[data-anchor-id="${CSS.escape(targetAnchorId)}"]`);
       if (targetSec) {
@@ -6580,7 +6628,9 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!document.querySelector('.grc-root')?.classList.contains('scrolly-mode')) {
             document.getElementById('btn-scrolly')?.click();
           }
-          setTimeout(() => targetSec.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
+          requestAnimationFrame(() => targetSec.scrollIntoView({
+            behavior: 'instant', block: window.innerWidth <= 900 ? 'start' : 'center'
+          }));
         });
       }
     }
@@ -6599,36 +6649,42 @@ document.addEventListener('DOMContentLoaded', () => {
   let scrollyObserver = null;
   function initScrollyObserver() {
     if (scrollyObserver) scrollyObserver.disconnect();
-    scrollyObserver = new IntersectionObserver((entries) => {
-      // Trouver l'entrée la plus visible
-      let best = null;
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          if (!best || entry.intersectionRatio > best.intersectionRatio) best = entry;
-        }
+    const sections = document.querySelectorAll('.story-section');
+    scrollyObserver = new IntersectionObserver(() => {
+      // Plusieurs petits extraits peuvent être entièrement visibles à la fois.
+      // Retenir celui au centre du panneau, y compris après un lien direct.
+      if (!scrollyMode) return;
+      const bounds = window.innerWidth <= 900
+        ? scrollyTextPanel.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+      const center = (bounds.top + bounds.bottom) / 2;
+      const target = Array.from(sections).find(sec => {
+        const rect = sec.getBoundingClientRect();
+        return rect.top <= center && rect.bottom > center;
       });
-      if (best) {
-        document.querySelectorAll('.story-section').forEach(s => s.classList.remove('active'));
-        best.target.classList.add('active');
-        if (best.target.dataset.anchorId) {
+      if (target && !target.classList.contains('active')) {
+        sections.forEach(s => s.classList.remove('active'));
+        target.classList.add('active');
+        if (target.dataset.anchorId) {
+          // Chapter filters must not hide the requested scene.
+          Graph.cy.elements().removeClass('scrolly-hidden scrolly-active');
           // NarrativeAnchor section: activate the graph scene
           const anchors = window._narrativeAnchors?.anchors || [];
-          const anchor  = anchors.find(a => a.id === best.target.dataset.anchorId);
+          const anchor = anchors.find(a => a.id === target.dataset.anchorId);
           if (anchor?.graphScene) {
             const resolvedIds = StoryMode.resolveFocusNodes(anchor.graphScene.focusNodes);
             StoryMode.applyStoryFocus(resolvedIds, anchor.graphScene);
           }
-        } else if (best.target.dataset.chapterId) {
-          highlightByChapter(best.target.dataset.chapterId);
+        } else if (target.dataset.chapterId) {
+          highlightByChapter(target.dataset.chapterId);
         } else {
-          const types = best.target.dataset.types
-            ? best.target.dataset.types.split(',').map(t => t.trim())
+          const types = target.dataset.types
+            ? target.dataset.types.split(',').map(t => t.trim())
             : [];
           highlightByTypes(types);
         }
       }
     }, { threshold: [0.1, 0.25, 0.5], rootMargin: '-5% 0px -5% 0px' });
-    document.querySelectorAll('.story-section').forEach(sec => scrollyObserver.observe(sec));
+    sections.forEach(sec => scrollyObserver.observe(sec));
   }
 
   // Fermer la sidebar mobile en cliquant en dehors
@@ -6678,6 +6734,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('btn-scrolly').addEventListener('click', () => {
+    closeAllMenus();
+    document.getElementById('canvas-overlay').classList.add('hidden');
     scrollyMode = !scrollyMode;
     const root = document.querySelector('.grc-root');
     const btn = document.getElementById('btn-scrolly');
@@ -6687,7 +6745,9 @@ document.addEventListener('DOMContentLoaded', () => {
       root.classList.add('scrolly-mode');
       document.documentElement.style.height = 'auto';
       document.documentElement.style.overflow = 'auto';
-      document.body.style.overflow = 'auto';
+      // Only the root must scroll. A second scroll container loses the map
+      // and the return controls as soon as the reader leaves the first page.
+      document.body.style.overflow = 'visible';
       document.body.style.height = 'auto';
       btn.textContent = '⊞ Éditeur';
       btn.classList.replace('btn-secondary', 'btn-primary');
@@ -6696,6 +6756,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => { if (Graph.cy) Graph.cy.resize(); }, 50);
       initScrollyObserver();
       // Activer la première section
+      document.querySelectorAll('.story-section.active').forEach(s => s.classList.remove('active'));
       const first = document.querySelector('.story-section');
       if (first) {
         first.classList.add('active');
@@ -6718,6 +6779,7 @@ document.addEventListener('DOMContentLoaded', () => {
       applyScrollyMobilePanelState();
       if (scrollyObserver) { scrollyObserver.disconnect(); scrollyObserver = null; }
       if (Graph.cy) {
+        StoryMode.clearStoryFocus();
         Graph.cy.elements().removeClass('highlighted faded scrolly-hidden scrolly-active');
         Graph.cy.resize();
         Graph.fit();

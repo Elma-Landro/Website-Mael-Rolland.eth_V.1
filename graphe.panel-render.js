@@ -3,24 +3,30 @@
  * Scope intentionally limited to pure/local attribute formatting helpers.
  */
 (function attachPanelRenderHelpers(globalObj) {
-  function splitPanelAttributes(attrs = {}, escHtml) {
+  function splitPanelAttributes(attrs = {}, escHtml, { quote = false, matchedPage = null } = {}) {
     const sourceLinks = [];
     const regularAttrs = [];
 
     for (const [k, v] of Object.entries(attrs)) {
-      const val = typeof v === 'object' ? (v.value || '') : String(v);
+      // Same reading policy as lecteur.html. Unchecked transcriptions and
+      // conflicting locations are still available in the original dataset.
+      if (quote && (['chapter', 'thesisLocation', 'evidenceStatus'].includes(k)
+          || (k === 'quoteText' && !matchedPage))) continue;
+      // Les propriétés GRC-20 peuvent notamment porter un nombre, 0 ou false.
+      const val = String((v !== null && typeof v === 'object' ? v.value : v) ?? '');
       if (/^(sourcePage|pdfPage|page|pageRef|pdfQuote)$/i.test(k)) {
-        const pageNum = parseInt(val, 10);
-        if (!Number.isNaN(pageNum)) {
-          sourceLinks.push(`<a class="panel-source-link" href="these-mael-rolland.pdf#page=${pageNum}" target="_blank" rel="noopener">📄 p.${pageNum}</a>`);
+        const declared = val.match(/^\s*(?:p\.\s*)?(\d+)(?:\s*[-–](\d+))?/i);
+        const pageNum = matchedPage ?? Number(declared?.[1]);
+        const href = globalObj.GrapheCitations.pdfHref(pageNum);
+        if (href) {
+          const end = declared?.[2] && pageNum === Number(declared[1]) ? '–' + declared[2] : '';
+          const hint = quote && !matchedPage ? 'Repère à vérifier · ' : '';
+          sourceLinks.push(`<a class="panel-source-link" href="${href}" target="_blank" rel="noopener">📄 ${hint}p. ${pageNum}${end}</a>`);
         } else if (val.trim()) {
           sourceLinks.push(`<span class="panel-source-link" style="cursor:default">${escHtml(val)}</span>`);
         }
       } else {
-        const isUrl = k.toLowerCase().includes('url')
-          || k.toLowerCase().includes('website')
-          || k.toLowerCase().includes('link')
-          || val.startsWith('http');
+        const isUrl = /^https?:\/\/[^\s]+$/i.test(val);
         regularAttrs.push({ k, val, isUrl });
       }
     }

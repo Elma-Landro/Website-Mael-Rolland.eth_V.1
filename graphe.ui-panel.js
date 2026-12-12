@@ -43,13 +43,19 @@
 
       const typeName = State.getEntityTypeName(entity);
       const color = TYPE_COLORS[typeName] || '#64748b';
-      const desc = State.getEntityDesc(entity);
+      const quote = typeName === 'SourceQuote' && State.data.space?.version === 'v115' && !State.dirty;
+      const matchedPage = quote ? window.GrapheCitations.printedPage(id) : null;
+      const desc = quote
+        ? (matchedPage
+          ? 'Passage retrouvé dans le PDF intégral après normalisation du texte. Vérifier le contexte dans la thèse.'
+          : 'Repère de lecture. Le texte et sa localisation restent à vérifier avant toute citation.')
+        : State.getEntityDesc(entity);
       const outgoing = State.maps.outgoing[id] || [];
       const incoming = State.maps.incoming[id] || [];
 
       // ── Separate sources from regular attributes ──────────────────────
       const attrs = entity.attributes || {};
-      const { sourceLinks, regularAttrs } = GraphePanelRender.splitPanelAttributes(attrs, escHtml);
+      const { sourceLinks, regularAttrs } = GraphePanelRender.splitPanelAttributes(attrs, escHtml, { quote, matchedPage });
 
       const sourcesHtml = sourceLinks.length
         ? `<details class="panel-details-block" open>

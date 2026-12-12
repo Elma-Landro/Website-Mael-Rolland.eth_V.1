@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Au-delà des codes — Lecteur de thèse</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+
+
+<script src="assets/vendor/cytoscape.min.js"></script>
+<script src="assets/vendor/marked.min.js"></script>
 <script src="sections.helpers.js"></script>
+<script src="graphe.citations.js"></script>
 <style>
 /* ═══════════════════════════════════════════════════════
    VARIABLES — charte mael-rolland.eth
@@ -211,6 +212,8 @@ body::before {
 /* ═══ READER COLUMN ════════════════════════════════════ */
 .reader-col {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   overflow-y: auto;
   padding: 40px 48px 80px;
   scroll-behavior: smooth;
@@ -378,6 +381,41 @@ body::before {
   opacity: 0.7;
 }
 .fn-back:hover { color: var(--gold); opacity: 1; }
+.footnotes-section li:target, sup:target { background: var(--bg3); outline: 1px solid var(--border); }
+.reader-source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin-bottom: 1.4rem;
+  font-size: .92em;
+  line-height: 1.5;
+}
+.reader-source a, .reader-content a.figure-pdf { color: var(--gold); text-underline-offset: .2em; }
+.reader-source .translation { flex-basis: 100%; }
+.reader-content a.figure-pdf {
+  display: block;
+  border-left: 2px solid currentColor;
+  background: var(--bg2);
+  margin: 1rem 0;
+  padding: .6rem .9rem;
+  text-align: left;
+}
+.reader-content .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 2rem;
+}
+.reader-content pre { max-width: 100%; overflow-x: auto; }
+.reader-content > p:first-child { font-weight: bold; color: var(--gold); }
+.reader-content table { border-collapse: collapse; line-height: 1.55; font-size: .93em; }
+.reader-content th, .reader-content td {
+  min-width: 11em;
+  border: 1px solid var(--gold-dim);
+  padding: .75em;
+  text-align: left;
+  vertical-align: top;
+}
+.reader-content th { background: var(--bg2); }
 
 /* ═══ GRAPH COLUMN ══════════════════════════════════════ */
 .graph-col {
@@ -463,8 +501,10 @@ body::before {
   position: fixed;
   top: var(--header-h);
   right: 0;
-  width: 380px;
+  width: min(380px, 100vw);
+  overflow-wrap: anywhere;
   height: calc(100vh - var(--header-h));
+  height: calc(100dvh - var(--header-h));
   background: var(--bg2);
   border-left: 2px solid var(--gold);
   transform: translateX(100%);
@@ -600,7 +640,7 @@ body::before {
 }
 .anchor-page {
   font-family: var(--pixel);
-  font-size: 0.38em;
+  font-size: 0.58em;
   color: var(--gold2);
   letter-spacing: 0.08em;
   display: block;
@@ -609,7 +649,7 @@ body::before {
 .anchor-graphe-link {
   display: inline-block;
   font-family: var(--pixel);
-  font-size: 0.38em;
+  font-size: 0.52em;
   color: #33ff33;
   letter-spacing: 0.06em;
   text-decoration: none;
@@ -897,6 +937,10 @@ body::before {
 ::-webkit-scrollbar-thumb:hover { background: var(--gold2); }
 
 /* ═══ RESPONSIVE ════════════════════════════════════════ */
+@media (max-width: 1120px) {
+  .site-subtitle { display: none; }
+  .chapter-nav { min-width: 0; overflow-x: auto; }
+}
 @media (max-width: 900px) {
   .toc-sidebar { display: none; }
   .graph-col { width: 280px; }
@@ -907,6 +951,9 @@ body::before {
 
 /* ═══ MOBILE (≤ 768px) ══════════════════════════════════ */
 @media (max-width: 768px) {
+  :root { --header-h: 92px; }
+  .ch-btn, .lang-btn, .back-link { min-height: 32px; font-size: .55em; }
+  .back-link { display: inline-flex; align-items: center; }
   /* Header : scrollable horizontalement, hauteur auto */
   .site-header {
     height: auto;
@@ -935,6 +982,7 @@ body::before {
     padding-top: 0;
     margin-top: var(--header-h);
     height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
   }
   /* Reader : padding réduit */
   .reader-col {
@@ -955,24 +1003,18 @@ body::before {
   .reader-content h3 { font-size: 0.45em; }
 }
 
-    .figure-absente {
-      /* Repli d'une figure absente du depot : lisible et discret, plutot
-         qu'un pictogramme d'image cassee. */
-      font-family: 'VT323', monospace;
-      font-size: 0.95rem;
-      opacity: 0.55;
-      border: 1px dashed currentColor;
-      padding: 0.6rem 0.9rem;
-      margin: 1rem 0;
-      text-align: center;
-    }
+@media (max-width: 360px) {
+  .site-logo { display: none; }
+  .site-header { gap: 3px; }
+}
   </style>
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
 </head>
 <body>
 
 <!-- ══ HEADER ════════════════════════════════════════════ -->
 <header class="site-header">
-  <a href="these.html" class="back-link">← Thèse</a>
+  <a href="these-fr.html" class="back-link">← Thèse</a>
   <div>
     <div class="site-logo">◈ Au-delà des codes</div>
     <div class="site-subtitle">Lecteur de thèse · Maël Rolland (EHESS, 2024)</div>
@@ -1004,8 +1046,13 @@ body::before {
 
   <!-- Reader -->
   <main class="reader-col" id="reader-col">
+    <div class="reader-source" id="reader-source">
+      <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf" target="_blank" rel="noopener">Thèse originale · PDF</a>
+      <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=342" target="_blank" rel="noopener">Bibliographie</a>
+      <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=393" target="_blank" rel="noopener">Annexes</a>
+    </div>
     <div class="reader-content" id="reader-content" lang="fr">
-      <div class="loading-msg">Chargement…</div>
+      <noscript>Le lecteur utilise JavaScript. Le texte intégral est accessible dans le PDF ci-dessus.</noscript>
     </div>
   </main>
 
@@ -1126,9 +1173,19 @@ const CHAPTERS_DEF = [
     fileFR: '03_chapitre_III.md',      fileEN: '03_chapitre_III_EN.md' },
   { id: 'ccl',      labelFR: 'Conclusion',labelEN: 'Conclusion',
     fileFR: '04_conclusion.md',        fileEN: '04_conclusion_EN.md' },
-  { id: 'glossaire',labelFR: 'Glossaire', labelEN: 'Glossary & appendices (FR)',
-    fileFR: '05_glossaire_annexes.md', fileEN: null },
+  { id: 'glossaire',labelFR: 'Glossaire', labelEN: 'Glossary (FR)',
+    fileFR: '05_glossaire_annexes.md' },
 ];
+const THESIS_PDF = 'assets/pdf/ROLLAND_Mael_These_Complete.pdf';
+// Vues du PDF de dépôt (455 pages), indépendantes des fascicules.
+const PDF_START = { intro:16, ch1:53, ch2:143, ch3:221, ccl:333, glossaire:385 };
+// Pages imprimées, par chapitre et numéro d’image issu de la conversion Word.
+const FIGURE_PAGES = {
+  intro: { 1:40 },
+  ch1: { 1:57, 2:67, 3:79, 4:83, 5:88, 6:102, 7:129 },
+  ch2: { 1:208, 3:215 },
+  ch3: { 1:227, 2:230, 4:233, 6:242, 8:246, 9:271, 10:278, 12:290, 14:295, 15:303 },
+};
 
 // ═══════════════════════════════════════════════════════
 //  STATE
@@ -1215,12 +1272,30 @@ const HIGHLIGHT_TYPES = new Set([
 async function init() {
   renderChapterNav();
   if (PANEL_LAB) panelLabInit();   // mode laboratoire : opt-in par URL uniquement
-  await loadGraph();
-  initCytoscape();
   initReadingProgress();
   loadAnnotations();
   document.getElementById('reader-col').addEventListener('mouseup', handleReaderMouseUp);
-  await loadChapter('intro');
+  const params = new URLSearchParams(location.search);
+  const chapter = CHAPTERS_DEF.find(c => c.id === params.get('chapter'));
+  state.currentChapter = chapter?.id || 'intro';
+  await setLang(params.get('lang') === 'en' ? 'en' : 'fr', location.hash);
+
+  // Le texte et le PDF restent disponibles même sans graphe.
+  if (typeof cytoscape === 'undefined') return graphUnavailable();
+  await loadGraph();
+  if (!state.graphData || !state.sectionEntitiesMap) return graphUnavailable();
+  try {
+    initCytoscape();
+    if (document.getElementById('reader-content').dataset.ready) activateChapterGraph();
+  } catch (error) {
+    console.warn('[lecteur] Graphe indisponible', error);
+    graphUnavailable();
+  }
+}
+
+function graphUnavailable() {
+  state.cy = null;
+  document.querySelector('.graph-col').style.display = 'none';
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1661,6 +1736,13 @@ function initCytoscape() {
 //  GRAPH UPDATE — uses section_entities_map.json directly
 // ═══════════════════════════════════════════════════════
 let _graphTimer = null;
+function graphStats(nodes, edges) {
+  const en = state.lang === 'en';
+  document.getElementById('stat-nodes').textContent =
+    nodes + (en ? ' node' : ' nœud') + (nodes === 1 ? '' : 's');
+  document.getElementById('stat-edges').textContent =
+    edges + (en ? ' link' : ' lien') + (edges === 1 ? '' : 's');
+}
 function debouncedUpdateGraph(sectionKey) {
   clearTimeout(_graphTimer);
   _graphTimer = setTimeout(() => updateGraph(sectionKey), 250);
@@ -1677,14 +1759,13 @@ function updateGraph(sectionKey) {
 
   if (!sectionData?.entities?.length) {
     state.cy.elements().remove();
-    document.getElementById('stat-nodes').textContent      = '0 nœuds';
-    document.getElementById('stat-edges').textContent      = '0 liens';
+    graphStats(0, 0);
     // Depuis la migration des sections, le sommaire couvre des sections dont
     // le contenu n'est pas encore rattaché au graphe : elles existent comme
     // nœuds de structure, sans entités. Un panneau vide sans explication se
     // lit comme une panne ; on dit ce qu'il en est.
     document.getElementById('graph-section-total').textContent =
-      'Contenu de cette section pas encore rattaché au graphe';
+      state.lang === 'en' ? 'Section not yet linked to the graph' : 'Contenu de cette section pas encore rattaché au graphe';
     if (PANEL_LAB) panelLabRender(sectionKey, [], new Set());
     return;
   }
@@ -1743,11 +1824,11 @@ function updateGraph(sectionKey) {
 
   smoothUpdateGraph(newNodes, newEdges);
 
-  document.getElementById('stat-nodes').textContent = `${newNodes.length} nœuds`;
-  document.getElementById('stat-edges').textContent = `${newEdges.length} liens`;
+  graphStats(newNodes.length, newEdges.length);
   const total = sectionData.entities.length;
   document.getElementById('graph-section-total').textContent =
-    total > newNodes.length ? `top ${newNodes.length}/${total} entités` : `${newNodes.length} entités`;
+    (total > newNodes.length ? `${newNodes.length}/${total}` : newNodes.length) +
+    (state.lang === 'en' ? ' entities' : ' entités');
 
   if (PANEL_LAB) panelLabRender(sectionKey, finalIds, overrideSet);
 }
@@ -1958,77 +2039,182 @@ function panelLabRender(sectionKey, finalIds, overrideSet) {
 // ═══════════════════════════════════════════════════════
 //  MARKDOWN LOADING & RENDERING
 // ═══════════════════════════════════════════════════════
-async function loadChapter(chapterId) {
-  state.currentChapter    = chapterId;
-  state.currentSectionKey = null;
-  state._introCtx         = { letter: null, num: null };
-  if (state.observer)        state.observer.disconnect();
-  if (state.headingObserver) state.headingObserver.disconnect();
-  updateChapterNav();
-
-  const def  = CHAPTERS_DEF.find(c => c.id === chapterId);
-  if (!def) return;
-
-  const file = state.lang === 'en' && def.fileEN ? def.fileEN : def.fileFR;
-  state.currentFile = file || null;
-  if (!file) {
-    document.getElementById('reader-content').innerHTML =
-      `<p style="color:var(--gold2);font-family:var(--pixel);font-size:0.6em;padding:40px">Traduction en cours…</p>`;
-    return;
-  }
-
-  document.getElementById('reader-content').innerHTML = `<div class="loading-msg">Chargement…</div>`;
-
-  try {
-    const res = await fetch(BASE + file);
-    if (!res.ok) throw new Error(res.status);
-    renderMarkdown(await res.text());
-    buildTOC();
-    setupIntersectionObserver();
-    // Trigger graph for first mapped section
-    const firstKeyed = document.querySelector('.reader-content [data-section-key]');
-    if (firstKeyed?.dataset.sectionKey) updateGraph(firstKeyed.dataset.sectionKey);
-  } catch (err) {
-    document.getElementById('reader-content').innerHTML =
-      `<p style="color:var(--danger);font-family:var(--pixel);font-size:0.6em;padding:40px">
-        Fichier non trouvé : assets/MD/${file}
-      </p>`;
-    console.error(err);
+function updateReaderSource(def) {
+  const en = state.lang === 'en';
+  const notice = en
+    ? (def.fileEN
+      ? 'Working translation. Please cite the French original. Where translations of a note conflict, a link opens the French note.'
+      : 'The glossary and appendices are available in the original French only.')
+    : '';
+  const source = document.getElementById('reader-source');
+  source.innerHTML = notice ? `<span class="translation">${notice}</span>` : '';
+  const links = [
+    [PDF_START[def.id], en ? 'French original · PDF' : 'Texte original · PDF'],
+    [342, en ? 'Bibliography' : 'Bibliographie'],
+    [393, en ? 'Appendices' : 'Annexes'],
+  ];
+  for (const [page, text] of links) {
+    const a = document.createElement('a');
+    a.href = THESIS_PDF + '#page=' + page;
+    a.textContent = text;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.hreflang = 'fr';
+    source.appendChild(a);
   }
 }
 
+let chapterRequest = 0;
+async function loadChapter(chapterId, hash = '') {
+  const def = CHAPTERS_DEF.find(c => c.id === chapterId);
+  if (!def) return;
+  const request = ++chapterRequest;
+  const en = state.lang === 'en';
+  const file = en && def.fileEN ? def.fileEN : def.fileFR;
+  const reader = document.getElementById('reader-content');
+  state.currentFile = file;
+  state.currentChapter = chapterId;
+  state.currentSectionKey = null;
+  state.observer?.disconnect();
+  state.headingObserver?.disconnect();
+  clearTimeout(_graphTimer);
+  clearTimeout(_paraTimer);
+  closePanel();
+  state.cy?.elements().remove();
+  document.getElementById('graph-section-name').textContent = '—';
+  document.getElementById('graph-section-total').textContent = '';
+  graphStats(0, 0);
+  document.getElementById('toc-content').replaceChildren();
+  document.getElementById('reader-col').scrollTo({ top: 0, behavior: 'instant' });
+  updateChapterNav();
+  updateReaderSource(def);
+  const url = new URL(location.href);
+  url.searchParams.set('lang', state.lang);
+  url.searchParams.set('chapter', chapterId);
+  url.hash = hash;
+  history.replaceState(null, '', url);
+  reader.lang = en && def.fileEN ? 'en' : 'fr';
+  delete reader.dataset.ready;
+  reader.innerHTML = `<div class="loading-msg">${en ? 'Loading…' : 'Chargement…'}</div>`;
+  try {
+    const res = await fetch(BASE + file);
+    if (!res.ok) throw new Error(res.status);
+    const md = await res.text();
+    if (request !== chapterRequest) return; // changer d'onglet pendant le chargement
+    renderMarkdown(md);
+    buildTOC();
+    reader.dataset.ready = 'true';
+  } catch (error) {
+    if (request !== chapterRequest) return;
+    reader.textContent = en ? 'This chapter could not be loaded. Open the PDF above.'
+                            : 'Impossible de charger ce texte. Ouvrir le PDF ci-dessus.';
+    console.warn('[lecteur]', file, error);
+    return;
+  }
+  if (state.cy) activateChapterGraph();
+  if (/^#fn(ref)?-\d+(-\d+)?$/.test(hash)) {
+    document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+}
+
+function activateChapterGraph() {
+  const container = document.getElementById('reader-content');
+  if (state.currentChapter === 'glossaire') {
+    document.getElementById('graph-section-name').textContent =
+      state.lang === 'en' ? 'No graph for the glossary' : 'Glossaire sans graphe associé';
+    return;
+  }
+  state._introCtx = { letter: null, num: null };
+  const resolveSectionKey = makePositionalSectionResolver(state.currentFile);
+  for (const h of container.querySelectorAll('h1,h2,h3,h4')) {
+    const tag = h.tagName.toLowerCase();
+    const text = h.textContent;
+    const key = resolveSectionKey(tag, text, headingToSectionKey(text, state.currentChapter, tag));
+    if (key) h.dataset.sectionKey = key;
+  }
+  const firstKey = container.querySelector('[data-section-key]')?.dataset.sectionKey;
+  highlightEntitiesInDOM(container, firstKey);
+  applyAllAnnotations();
+  setupIntersectionObserver();
+  if (firstKey) updateGraph(firstKey);
+}
+
+// Les tableaux Pandoc ne sont pas interprétés par Marked. Conserver les
+// colonnes et les retours à la ligne, y compris les appels de notes.
+function renderGrid(grid) {
+  const rows = [];
+  let row = [];
+  for (const line of grid.trimEnd().split('\n')) {
+    if (line.startsWith('+')) {
+      if (row.length) rows.push(row);
+      row = [];
+    } else {
+      const cells = line.trimEnd().slice(1, -1).split(/(?<!\\)\|/);
+      cells.forEach((value, i) => {
+        if (!row[i]) row[i] = [];
+        const text = value.trim().replace(/^(?:#####|>)\s+/, '');
+        if (text) row[i].push(marked.parseInline(text));
+      });
+    }
+  }
+  const tr = rows.map((cells, i) => {
+    const tag = i ? 'td' : 'th';
+    return '<tr>' + cells.map(lines => `<${tag}>${lines.join('<br><br>')}</${tag}>`).join('') + '</tr>';
+  });
+  return '\n\n<table>' + tr.join('') + '</table>\n\n';
+}
+
+// Les trois tableaux de texte à largeur fixe du chapitre III utilisent les
+// espaces comme séparateurs. Leurs cellules vides de tête comptent aussi.
+function renderSimpleTable(_, header, ruler, body) {
+  const width = ruler.trim().split(/ +/).length;
+  const rows = [header, ...body.split('\n').filter(line => line.trim())];
+  const tr = rows.map((line, i) => {
+    const empty = (ruler.slice(0, line.search(/\S/)).match(/-+/g) || []).length;
+    const cells = [...Array(empty).fill(''), ...line.trim().split(/ {2,}/)];
+    const tag = i ? 'td' : 'th';
+    const span = Math.max(1, width - cells.length + 1);
+    return '<tr>' + cells.map((cell, j) =>
+      `<${tag} colspan="${j === cells.length - 1 ? span : 1}">${marked.parseInline(cell)}</${tag}>`
+    ).join('') + '</tr>';
+  });
+  return '\n\n<table>' + tr.join('') + '</table>\n\n';
+}
+
 function renderMarkdown(md) {
+  // La conversion des annexes comporte des tableaux illisibles et des
+  // figures manquantes. Leur sommaire cliquable reste dans le PDF intégral.
+  if (state.currentChapter === 'glossaire') {
+    md = '# Glossaire\n\n' + md.split(/^Annexes\s*$|^# Table des matières\s*$/m, 1)[0].trim();
+  }
+  const en = state.lang === 'en';
   let cleaned = md
     .replace(/\{[^}]*width=[^}]*\}/g, '')
-    // Les 42 figures de la conversion Word (`media/imageN.png`) n'ont jamais
-    // ete versees : `assets/figures/` contient 16 exports aux noms
-    // descriptifs, dont 2 seulement se rapprochent d'une legende. La
-    // reecriture ci-dessous pointait donc 81 images vers le vide, et le
-    // lecteur affichait 81 icones cassees — dont toutes les chronologies.
-    // En attendant que les fichiers soient verses, on remplace la figure
-    // manquante par sa reference, lisible, plutot que par un pictogramme
-    // d'erreur. Le jour ou les images arrivent sous `assets/figures/`, la
-    // balise <img> les affiche et le repli ne se declenche plus.
-    .replace(/!\[([^\]]*)\]\(media\/(image\d+\.\w+)\)/g,
-             (m, alt, fichier) =>
-               `<img src="assets/figures/${fichier}" alt="${alt}" class="figure-these" ` +
-               `onerror="this.replaceWith(Object.assign(document.createElement('p'),` +
-               `{className:'figure-absente',textContent:'[Figure ${fichier} — non versee dans le depot]'}))">`)
+    .replace(/!\[[^\]]*\]\(media\/image(\d+)\.\w+\)/g, (_, num) => {
+      const page = FIGURE_PAGES[state.currentChapter]?.[num];
+      const view = page ? page + 1 : PDF_START[state.currentChapter];
+      const label = en ? 'View figure in French PDF' : 'Voir la figure dans le PDF';
+      return `<a class="figure-pdf" href="${THESIS_PDF}#page=${view}" target="_blank" rel="noopener">${label}${page ? ' · p. ' + page : ''}</a>`;
+    })
     .replace(/^\[.*?\]\(#.*?\)\n/gm, '');
 
-  // Extract footnote definitions
+  // Conserver les sources intactes. Deux traductions différentes d’une
+  // même note ne doivent pas s’écraser silencieusement.
   const footnoteDefs = {};
+  const conflicts = new Set();
+  const calls = {};
   cleaned = cleaned.replace(/^\[\^(\d+)\]:\s*(.+)$/gm, (_, n, text) => {
-    footnoteDefs[parseInt(n)] = text.trim();
+    if (footnoteDefs[n] && footnoteDefs[n] !== text.trim()) conflicts.add(n);
+    else footnoteDefs[n] = text.trim();
     return '';
   });
-
-  // Remove ##### sidenotes (Pandoc artifact)
   cleaned = cleaned.replace(/^#{5}\s+.+$/gm, '');
-
-  // Inline footnote refs
-  cleaned = cleaned.replace(/\[\^(\d+)\]/g,
-    '<sup id="fnref-$1"><a href="#fn-$1" class="fn-ref">[$1]</a></sup>');
+  cleaned = cleaned.replace(/\[\^(\d+)\]/g, (_, n) => {
+    const refs = calls[n] ||= [];
+    const id = 'fnref-' + n + (refs.length ? '-' + (refs.length + 1) : '');
+    refs.push(id);
+    return `<sup id="${id}"><a href="#fn-${n}" class="fn-ref">[${n}]</a></sup>`;
+  });
 
   // Zotero → Google Scholar
   const zoteroRe = /\[([^\]]+)\]\(https?:\/\/(?:www\.)?zotero\.org\/google-docs\/[^)]+\)/g;
@@ -2042,36 +2228,24 @@ function renderMarkdown(md) {
   cleaned = cleaned.replace(/\^([^^]+?)\^/g, '<sup>$1</sup>');
 
   marked.setOptions({ breaks: true, gfm: true });
+  cleaned = cleaned.replace(/^\+[-=+]+\n(?:[+|].*\n){2,}/gm, renderGrid);
+  if (state.currentChapter === 'ch3') {
+    cleaned = cleaned.replace(/^  -{8,}\n(.+)\n(  -{4,} (?:-{4,} ?)+)\n([\s\S]+?)^  -{8,}$/gm, renderSimpleTable)
+                     .replace(/^ {4,}(?=\S)/gm, '');
+  }
   let html = marked.parse(cleaned);
-
-  // Attach data-section and data-section-key to h1–h4 for IntersectionObserver
-  // h3/h4 only get data-section-key (no TOC entry), h1/h2 get both.
-  // Keys come from the POSITIONAL map (section-headings-map.json) first;
-  // headingToSectionKey is the text-based fallback. It is still called on
-  // every heading because its intro heuristics are stateful (_introCtx).
-  state._introCtx = { letter: null, num: null };
-  const resolveSectionKey = makePositionalSectionResolver(state.currentFile);
-  html = html.replace(/<(h[1-4])(.*?)>(.*?)<\/h[1-4]>/gs, (m, tag, attrs, content) => {
-    const text        = content.replace(/<[^>]+>/g, '');
-    const slug        = slugify(text);
-    const fallbackKey = headingToSectionKey(text, state.currentChapter, tag) || '';
-    const sectionKey  = resolveSectionKey(tag, text, fallbackKey) || '';
-    const keyAttr    = sectionKey ? ` data-section-key="${sectionKey}"` : '';
-    const secAttr    = (tag === 'h1' || tag === 'h2') ? ` data-section="${text}"` : '';
-    const idAttr     = (tag === 'h1' || tag === 'h2') ? ` id="section-${slug}"` : '';
-    return `<${tag}${attrs}${keyAttr}${secAttr}${idAttr}>${content}</${tag}>`;
-  });
 
   // Footnotes section
   const fnNums = Object.keys(footnoteDefs).map(Number).sort((a, b) => a - b);
   if (fnNums.length) {
     let fnHtml = '<div class="footnotes-section"><p class="fn-title">Notes</p><ol>';
     for (const n of fnNums) {
-      let txt = footnoteDefs[n].replace(zoteroRe, (_, t) => {
-        const q = encodeURIComponent(t.replace(/[()[\]]/g, '').trim());
-        return `<a href="https://scholar.google.com/scholar?q=${q}" target="_blank">${t}</a>`;
-      });
-      fnHtml += `<li id="fn-${n}" value="${n}">${txt} <a href="#fnref-${n}" class="fn-back">↩</a></li>`;
+      const txt = conflicts.has(String(n))
+        ? `<a class="note-original" href="?lang=fr&amp;chapter=${state.currentChapter}#fn-${n}" target="_blank" rel="noopener" hreflang="fr">Read note ${n} in French</a>`
+        : marked.parseInline(footnoteDefs[n].replace(zoteroRe, zoteroFn));
+      const back = (calls[n] || []).map((id, i) =>
+        `<a href="#${id}" class="fn-back" aria-label="${en ? 'Back to reference' : 'Retour à l’appel'} ${n} (${i + 1})">↩</a>`).join(' ');
+      fnHtml += `<li id="fn-${n}" value="${n}">${txt} ${back}</li>`;
     }
     fnHtml += '</ol></div>';
     html += fnHtml;
@@ -2081,12 +2255,17 @@ function renderMarkdown(md) {
   const container = document.getElementById('reader-content');
   container.innerHTML = html;
 
-  // Highlight entities using the first section's entity list
-  const firstKey = container.querySelector('[data-section-key]')?.dataset.sectionKey;
-  highlightEntitiesInDOM(container, firstKey);
-
-  // Re-apply manual annotations saved in localStorage
-  applyAllAnnotations();
+  for (const h of container.querySelectorAll('h1,h2')) {
+    h.dataset.section = h.textContent;
+    h.id = 'section-' + slugify(h.textContent);
+  }
+  for (const table of container.querySelectorAll('table')) {
+    const scroll = document.createElement('div');
+    scroll.className = 'table-scroll';
+    scroll.tabIndex = 0;
+    table.replaceWith(scroll);
+    scroll.appendChild(table);
+  }
 }
 
 // ═══════════════════════════════════════════════════════
@@ -2355,10 +2534,11 @@ function updateGraphFromEntityIds(entityIds) {
 
   smoothUpdateGraph(newNodes, newEdges);
 
-  document.getElementById('stat-nodes').textContent = `${newNodes.length} nœuds`;
-  document.getElementById('stat-edges').textContent = `${newEdges.length} liens`;
-  document.getElementById('graph-section-total').textContent =
-    seed.size > 0 ? `${seed.size} entit${seed.size > 1 ? 'és' : 'é'} dans le passage` : '';
+  graphStats(newNodes.length, newEdges.length);
+  const unit = state.lang === 'en'
+    ? (seed.size === 1 ? 'entity' : 'entities') + ' in this passage'
+    : (seed.size === 1 ? 'entité' : 'entités') + ' dans le passage';
+  document.getElementById('graph-section-total').textContent = seed.size ? seed.size + ' ' + unit : '';
 }
 
 // ═══════════════════════════════════════════════════════
@@ -2486,15 +2666,21 @@ function updateChapterNav() {
 // ═══════════════════════════════════════════════════════
 //  LANGUAGE TOGGLE
 // ═══════════════════════════════════════════════════════
-function setLang(lang) {
+function setLang(lang, hash = '') {
   state.lang = lang;
   document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
   document.getElementById('btn-en').classList.toggle('active', lang === 'en');
   document.documentElement.lang = lang;
   document.documentElement.dataset.lang = lang;
-  document.getElementById('reader-content').setAttribute('lang', lang);
-  updateChapterNav();
-  loadChapter(state.currentChapter);
+  const en = lang === 'en';
+  const back = document.querySelector('.back-link');
+  back.href = en ? 'these.html' : 'these-fr.html';
+  back.textContent = en ? '← Thesis' : '← Thèse';
+  document.title = en ? 'Au-delà des codes — Thesis reader' : 'Au-delà des codes — Lecteur de thèse';
+  document.querySelector('.site-subtitle').textContent = (en ? 'Thesis reader' : 'Lecteur de thèse') + ' · Maël Rolland (EHESS, 2024)';
+  document.querySelector('.toc-title').textContent = en ? 'CONTENTS' : 'TABLE DES MATIÈRES';
+  document.querySelector('.graph-header-title').textContent = en ? '◈ CONTEXT GRAPH' : '◈ GRAPHE CONTEXTUEL';
+  return loadChapter(state.currentChapter, hash);
 }
 
 // ═══════════════════════════════════════════════════════
@@ -2572,13 +2758,35 @@ function openEntityPanel(entityId) {
   typeEl.style.borderColor = color;
   typeEl.style.color       = color;
 
-  document.getElementById('panel-desc').textContent = e.description?.value || '—';
+  const en = state.lang === 'en';
+  const quote = typeName === 'SourceQuote';
+  const page = quote ? window.GrapheCitations?.printedPage(entityId) : null;
+  const desc = document.getElementById('panel-desc');
+  desc.textContent = e.description?.value || '—';
+  if (quote) {
+    desc.textContent = page
+      ? (en ? 'Check the context in the French original.' : 'Vérifier le contexte dans la thèse.')
+      : (en ? 'Passage and page not confirmed.' : 'Texte et page à vérifier avant toute citation.');
+    if (page) {
+      const link = document.createElement('a');
+      link.className = 'anchor-page';
+      link.href = window.GrapheCitations.pdfHref(page);
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'PDF · p. ' + page;
+      desc.appendChild(link);
+    }
+  }
 
   // Key attributes
   const attrsEl    = document.getElementById('panel-attrs');
   attrsEl.innerHTML = '';
   const SKIP_ATTRS  = new Set(['titleFr','titleEn','titleOriginal','sourceFile',
     'sourcePage','pdfPage','page','pageRef','pdfQuote']);
+  if (quote) {
+    for (const key of ['chapter','thesisLocation','evidenceStatus']) SKIP_ATTRS.add(key);
+    if (!page) SKIP_ATTRS.add('quoteText');
+  }
   const attrs = Object.entries(e.attributes || {})
     .filter(([k]) => !SKIP_ATTRS.has(k))
     .filter(([, v]) => { const t = typeof v === 'object' ? v?.value : v; return t && String(t).length > 0; });
@@ -2589,7 +2797,7 @@ function openEntityPanel(entityId) {
       if (!text) continue;
       const block = document.createElement('div');
       block.className = 'panel-attr-block';
-      block.innerHTML = `<span class="panel-attr-key">${key.replace(/_/g,' ')}</span>${text}`;
+      block.innerHTML = `<span class="panel-attr-key">${escHtml(key.replace(/_/g,' '))}</span>${escHtml(text)}`;
       attrsEl.appendChild(block);
     }
   }
@@ -2605,8 +2813,8 @@ function openEntityPanel(entityId) {
     div.className = 'panel-relation';
     div.innerHTML = `
       <span class="rel-arrow">${dir === 'out' ? '→' : '←'}</span>
-      <span class="rel-type">${relName}</span>
-      <span class="rel-target">${ne.name}</span>
+      <span class="rel-type">${escHtml(relName)}</span>
+      <span class="rel-target">${escHtml(ne.name)}</span>
     `;
     div.onclick = () => openEntityPanel(nid);
     relsEl.appendChild(div);
@@ -2614,7 +2822,7 @@ function openEntityPanel(entityId) {
   if (neighbors.length > 30) {
     const more = document.createElement('p');
     more.style.cssText  = 'font-size:0.75em;color:var(--text2);padding-top:8px;';
-    more.textContent    = `+ ${neighbors.length - 30} autres relations`;
+    more.textContent = '+ ' + (neighbors.length - 30) + (en ? ' more connections' : ' autres relations');
     relsEl.appendChild(more);
   }
 
@@ -2626,17 +2834,19 @@ function openEntityPanel(entityId) {
     anchorsEl.style.display = '';
     const section = document.createElement('div');
     section.className = 'panel-anchor-section';
-    section.innerHTML = `<div class="panel-anchor-title">CITATIONS (${entityAnchors.length})</div>`;
+    section.innerHTML = `<div class="panel-anchor-title">${en ? 'READING GUIDE' : 'REPÈRES'} (${entityAnchors.length})</div>`;
     for (const anchor of entityAnchors.slice(0, 3)) {
-      const qt = anchor.quoteText.length > 260
-        ? anchor.quoteText.slice(0, 257) + '…'
-        : anchor.quoteText;
+      const page = window.GrapheCitations?.printedPage(anchor.sourceQuoteId);
+      const qt = anchor.quoteText || '';
       const div = document.createElement('div');
       div.className = 'panel-anchor-quote';
+      const source = page
+        ? `<a class="anchor-page" href="${window.GrapheCitations.pdfHref(page)}" target="_blank" rel="noopener">PDF · p. ${page}</a>
+           <p class="anchor-quote-text" lang="fr">${escHtml(truncate(qt, 260))}</p>`
+        : `<span class="anchor-page">${en ? 'Page not confirmed' : 'Page à vérifier'}</span>`;
       div.innerHTML = `
-        <span class="anchor-page">p. ${anchor.page ?? '—'} · ${escHtml(anchor.chapter || '')}</span>
-        <p class="anchor-quote-text">${escHtml(qt)}</p>
-        <a class="anchor-graphe-link" href="graphe.html?anchor=${encodeURIComponent(anchor.id)}" target="_blank">↗ Scène du graphe</a>
+        ${source}
+        <a class="anchor-graphe-link" href="graphe.html?anchor=${encodeURIComponent(anchor.id)}" target="_blank" rel="noopener">↗ ${en ? 'View in graph' : 'Voir dans le graphe'}</a>
       `;
       section.appendChild(div);
     }
