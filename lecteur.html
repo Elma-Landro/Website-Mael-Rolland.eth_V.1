@@ -2846,7 +2846,7 @@ function openEntityPanel(entityId) {
         : `<span class="anchor-page">${en ? 'Page not confirmed' : 'Page à vérifier'}</span>`;
       div.innerHTML = `
         ${source}
-        <a class="anchor-graphe-link" href="graphe.html?anchor=${encodeURIComponent(anchor.id)}" target="_blank" rel="noopener">↗ ${en ? 'View in graph' : 'Voir dans le graphe'}</a>
+        <a class="anchor-graphe-link" href="graphe.html?anchor=${encodeURIComponent(anchor.id)}${en ? '&amp;lang=en' : ''}" target="_blank" rel="noopener">↗ ${en ? 'View in graph' : 'Voir dans le graphe'}</a>
       `;
       section.appendChild(div);
     }

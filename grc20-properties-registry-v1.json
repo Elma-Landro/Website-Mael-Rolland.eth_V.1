@@ -76,7 +76,7 @@
       "readBy": [
         "curriculum-fr.html",
         "curriculum.html",
-        "graphe.html",
+        "graphe-atelier.html",
         "graphe.panel-render.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
@@ -184,7 +184,7 @@
       "count": 332,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "lecteur.html"
       ],
       "vocabulary": null,
@@ -286,7 +286,7 @@
       "readBy": [
         "crisis-fr.html",
         "crisis.html",
-        "graphe.html",
+        "graphe-atelier.html",
         "graphe.panels.js",
         "lecteur.html",
         "scripts/audit_section_page_start.py",
@@ -327,7 +327,7 @@
         "cv-fr.html",
         "cv.html",
         "graph-worker.mjs",
-        "graphe.html",
+        "graphe-atelier.html",
         "graphe.state.js",
         "graphe.ui-entity-forms.js",
         "grc20-publish.mjs",
@@ -399,11 +399,13 @@
       "count": 236,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
+        "graphe.lecture.js",
         "graphe.panel-render.js",
         "graphe.story-helpers.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
+        "scripts/build_vitrine.py",
         "scripts/check_citation_pages.py",
         "scripts/check_graph_panels.mjs",
         "scripts/sourcequote-migration/apply.mjs",
@@ -425,7 +427,7 @@
       "count": 233,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "graphe.story-helpers.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
@@ -560,7 +562,7 @@
       "count": 144,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "scripts/add_statut_ligne.py",
         "scripts/decode_chronologie.py",
         "scripts/make_v100_section_migration.py",
@@ -719,7 +721,7 @@
         "crisis-fr.html",
         "crisis.html",
         "graph-worker.mjs",
-        "graphe.html",
+        "graphe-atelier.html",
         "graphe.ui-filters.js",
         "graphe.ui-panel-actions.js",
         "graphe.ui-panel.js",
@@ -861,7 +863,7 @@
       "count": 84,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "lecteur.html",
         "scripts/audit_section_page_start.py",
         "scripts/build_anchor_weights.py",
@@ -1926,7 +1928,7 @@
       "status": "structural",
       "readBy": [
         "export/scripts/export-workshop-to-public.mjs",
-        "graphe.html",
+        "graphe-atelier.html",
         "grc20-publish.mjs",
         "lecteur.html",
         "scripts/apply-sourcequote-phases.mjs",
@@ -2170,7 +2172,7 @@
       "count": 8,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "lecteur.html",
         "scripts/make_v102_restore_domain_ii.py"
       ],
@@ -2427,7 +2429,7 @@
       "count": 6,
       "status": "structural",
       "readBy": [
-        "graphe.html"
+        "graphe-atelier.html"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -3116,7 +3118,7 @@
         "crisis.html",
         "curriculum-fr.html",
         "curriculum.html",
-        "graphe.html",
+        "graphe-atelier.html",
         "lecteur.html",
         "soutenance-edition-fr.html",
         "soutenance-edition.html",
@@ -3243,7 +3245,7 @@
       "count": 2,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "scripts/apply-sourcequote-phases.mjs",
         "scripts/sourcequote-migration/apply.mjs",
         "scripts/sourcequote-migration/report.mjs",
@@ -3515,7 +3517,7 @@
       "readBy": [
         "crisis-fr.html",
         "crisis.html",
-        "graphe.html",
+        "graphe-atelier.html",
         "scripts/add_statut_ligne.py",
         "scripts/apply-sourcequote-phases.mjs",
         "scripts/match_chronology_events.py"
@@ -5217,7 +5219,7 @@
       "count": 1,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "lecteur.html"
       ],
       "vocabulary": null,
@@ -5595,7 +5597,7 @@
       "count": 1,
       "status": "structural",
       "readBy": [
-        "graphe.html"
+        "graphe-atelier.html"
       ],
       "vocabulary": null,
       "derivedFrom": null,

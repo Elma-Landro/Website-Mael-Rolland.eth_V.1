@@ -255,6 +255,20 @@ EXCLUSIONS_READ_BY.setdefault('critical', set()).add('crisis.html')
 EXCLUSIONS_READ_BY.setdefault('title', set()).add('graphe.story-helpers.js')
 EXCLUSIONS_READ_BY.setdefault('url', set()).add('scripts/check_graph_panels.mjs')
 
+# Consultation V2. Les identifiants HTML, les noms de predicats et les
+# membres de la projection locale ne consultent pas attributes.<cle>.
+# Conserver la vraie lecture de attributes.quoteText dans les deux chemins.
+for _fichier, _cles in {
+    'graphe.html': ('description', 'language'),
+    'graphe.lecture.js': ('title', 'description', 'page', 'language', 'source',
+                          'type', 'protocol', 'note', 'created', 'nodes',
+                          'result', 'sources', 'governance'),
+    'scripts/build_vitrine.py': ('description', 'type', 'count', 'nodes'),
+    'scripts/check_graph_reader.mjs': ('nodes', 'page', 'source'),
+}.items():
+    for _cle in _cles:
+        EXCLUSIONS_READ_BY.setdefault(_cle, set()).add(_fichier)
+
 SCRIPTS_ENUMERANTS = frozenset({
     'scripts/audit_chronology_dates.py',
 })

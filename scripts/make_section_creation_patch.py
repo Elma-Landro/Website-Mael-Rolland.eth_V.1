@@ -4,7 +4,7 @@
 
 Cree les `ThesisSection` canoniques que le graphe n'a jamais eues. Elles se
 reperent a ce qu'aucun noeud ne les porte APRES la renumerotation de
-patch_13 — et a ce que le sommaire de `graphe.html` les annonce deja, page
+patch_13 — et a ce que le sommaire de `graphe-atelier.html` les annonce deja, page
 comprise. Sans elles, la renumerotation troque une erreur silencieuse (une
 entree du sommaire qui surligne le mauvais noeud) contre un trou visible
 (une entree qui n'en surligne aucun).
@@ -66,7 +66,7 @@ def identifiant(*parts):
 
 
 def pages_du_sommaire(chemin_html):
-    """-> {section_key: page} lu dans le sommaire de graphe.html.
+    """-> {section_key: page} lu dans le sommaire de graphe-atelier.html.
 
     Le sommaire est la seule source de pagination du depot pour ces
     sections ; il porte deja l'arborescence canonique.
@@ -161,7 +161,7 @@ def main(argv=None):
     _, _, lignes_fr = arbre_md()
     _, _, lignes_en = arbre_md('_EN')
     en_par_cle = {l['cle']: l for l in lignes_en if l['niveau'] <= 2 and l['cle']}
-    pages = pages_du_sommaire(os.path.join(REPO, 'graphe.html'))
+    pages = pages_du_sommaire(os.path.join(REPO, 'graphe-atelier.html'))
 
     manquantes = []
     for l in lignes_fr:
@@ -216,7 +216,7 @@ def main(argv=None):
             },
             'types': [TYPE_THESIS_SECTION],
             'attributes': attrs,
-            '_comment': f"absente du graphe ; annoncee par le sommaire de graphe.html",
+            '_comment': f"absente du graphe ; annoncee par le sommaire de graphe-atelier.html",
         })
 
     # ---------- place dans l'arborescence ----------
@@ -319,7 +319,7 @@ def main(argv=None):
             'id_derivation': f"md5('{SEL}|' + '|'.join(parts)) -> 32 hex minuscules. "
                              "parts = ('section', chapitre, cle_canonique). Deterministe.",
             'contenu': "Titre FR/EN depuis les markdown, page depuis le sommaire de "
-                       "graphe.html, position dans l'arborescence. Ni summary ni "
+                       "graphe-atelier.html, position dans l'arborescence. Ni summary ni "
                        "central_argument : les rediger serait ecrire a la place de l'auteur.",
         },
         'new_entities': nouvelles,

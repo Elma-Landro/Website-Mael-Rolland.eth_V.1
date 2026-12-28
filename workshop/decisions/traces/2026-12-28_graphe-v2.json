@@ -1,0 +1,353 @@
+{
+  "id": "decision-2026-12-28-graphe-v2",
+  "decisionText": "Proposer une vue de consultation de la v115, séparer les renvois textuels des relations de travail et réserver 41 qualifications à la relecture. Le lien sans origine résolue est absent du dessin et de la liste de consultation.",
+  "decisionType": "presentation",
+  "author": "Codex · coordination Hermès",
+  "date": "2026-12-28",
+  "rationale": "La présence dans une section, l’attribution d’une parole et le rôle dans une crise appellent des vérifications distinctes. Les critères et les objections sont documentés dans la note de livraison. Aucun arbitrage scientifique enregistré.",
+  "affectedFiles": [
+    "graphe.html",
+    "graphe-atelier.html",
+    "graphe.lecture.js",
+    "graphe.lecture.css",
+    "scripts/build_vitrine.py",
+    "scripts/check_graph_reader.mjs",
+    "docs/release/graphe-v2.md",
+    "docs/agents/genealogie-grc20-v2.md"
+  ],
+  "status": "needs_review",
+  "sourceCommit": "dc9fb2065aa0a09c8161eae8e64e9e510de474b2",
+  "sourceGraph": "grc20-these-mael-rolland-v115.json",
+  "sourceSha256": "eac0d62a7c0b0ced2672b20c83317335a1d0670dd9295e1dac53a88d1fd4de43",
+  "affectedRelations": [],
+  "affectedEntities": [],
+  "displayReview": [
+    {
+      "id": "hNzygJHuwh1vYfX5Ewmmd8",
+      "from": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "fromLabel": "Ethereum",
+      "predicate": "inspired by",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "toLabel": "Bitcoin"
+    },
+    {
+      "id": "1ZqnAVxGEe8epPFtJBmPVA",
+      "from": "ed7b68eeb3114b32a7ab0baabd62cc5a",
+      "fromLabel": "The DAO",
+      "predicate": "caused crisis",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "toLabel": "Ethereum Hard Fork (juillet 2016)"
+    },
+    {
+      "id": "sHYE4Dc8mb8HxZJPzymAuw",
+      "from": "e3742113c4674c52930e54ff203f0ac6",
+      "fromLabel": "Bitcoin Scaling Debate",
+      "predicate": "caused crisis",
+      "to": "a4553092b4a94a52a56858474c8da2c9",
+      "toLabel": "Bitcoin Cash"
+    },
+    {
+      "id": "npFRgf2dZiaj3sciG7uWja",
+      "from": "933ea1ffffba4a38ac567d3c55cd8e73",
+      "fromLabel": "Litecoin",
+      "predicate": "inspired by",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "toLabel": "Bitcoin"
+    },
+    {
+      "id": "UxbgtjFnwq2hUYpKcsBUwn",
+      "from": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "fromLabel": "Ethereum",
+      "predicate": "inspired by",
+      "to": "f4b9aff00c1976c266295ed020e3c8e2",
+      "toLabel": "Mastercoin / Omni Layer"
+    },
+    {
+      "id": "8jJHf5LdCanM5HV6XmUfwf",
+      "from": "c4eab4f4b3f54162b2404b3da684b840",
+      "fromLabel": "Attaque de The DAO",
+      "predicate": "caused crisis",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "toLabel": "Ethereum Hard Fork (juillet 2016)"
+    },
+    {
+      "id": "1ytZBk6ba4NJ7txYDvPB1t",
+      "from": "e2cdb978bbdd4119aa946a271051a753",
+      "fromLabel": "Ethereum Hard Fork (juillet 2016)",
+      "predicate": "caused crisis",
+      "to": "4d915f21188945fbb8c5b856f1362640",
+      "toLabel": "Secession Ethereum Classic"
+    },
+    {
+      "id": "C6yj6BpkDJzM9dBoXu3KR1",
+      "from": "2cc2e87266524c59bfd887bd0280661a",
+      "fromLabel": "Awemany",
+      "predicate": "created",
+      "to": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "toLabel": "Bitcoin CVE 2018-17144"
+    },
+    {
+      "id": "gz9Zur9cTA5F3mNQfkkYUC",
+      "from": "49ce14952768472a9fe4c0c8f712e2e9",
+      "fromLabel": "Jeffrey Wilcke",
+      "predicate": "created",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "toLabel": "Ethereum Hard Fork (juillet 2016)"
+    },
+    {
+      "from": "9784ca2f71354c4f86e70e540ce64ea3",
+      "fromLabel": "Dash / Darkcoin",
+      "predicate": "inspired by",
+      "to": "5fd4d8dcdc404c1998aa8015ff944ecb",
+      "toLabel": "Peercoin"
+    },
+    {
+      "from": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "fromLabel": "Bitcoin",
+      "predicate": "inspired by",
+      "to": "933ea1ffffba4a38ac567d3c55cd8e73",
+      "toLabel": "Litecoin"
+    },
+    {
+      "from": "5fd4d8dcdc404c1998aa8015ff944ecb",
+      "fromLabel": "Peercoin",
+      "predicate": "inspired by",
+      "to": "9784ca2f71354c4f86e70e540ce64ea3",
+      "toLabel": "Dash / Darkcoin"
+    },
+    {
+      "from": "f4b9aff00c1976c266295ed020e3c8e2",
+      "fromLabel": "Mastercoin / Omni Layer",
+      "predicate": "inspired by",
+      "to": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "toLabel": "Ethereum"
+    },
+    {
+      "from": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "fromLabel": "Bitcoin",
+      "predicate": "inspired by",
+      "to": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "toLabel": "Ethereum"
+    },
+    {
+      "from": "09fcce1d9ae8400bbe50931845ded369",
+      "fromLabel": "Bitmain",
+      "predicate": "affiliated with",
+      "to": "fe98ae72d33a49208a2d301d9a46e156",
+      "toLabel": "Fabricant de matériel dédié (ASIC)"
+    },
+    {
+      "from": "ad19591afb62496e90aba4dd1d65d1ef",
+      "fromLabel": "MtGox",
+      "predicate": "affiliated with",
+      "to": "ab4096771e454ece84ae3a904dad36ea",
+      "toLabel": "Bourse d'échange avec passerelle fiat"
+    },
+    {
+      "id": "r93c245092e0a48b0a6621f",
+      "from": "f266d482c99043ce809e7106960c93e0",
+      "fromLabel": "Mike Hearn",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "toLabel": "Big Blockers"
+    },
+    {
+      "id": "r64a5a4b9e4ab4194a33707",
+      "from": "09fcce1d9ae8400bbe50931845ded369",
+      "fromLabel": "Bitmain",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "toLabel": "Big Blockers"
+    },
+    {
+      "id": "r8fd684ef573b4890bbef3b",
+      "from": "7b29b0d2d8404396bbaa5742e07d8f21",
+      "fromLabel": "Core Developers (Bitcoin)",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "toLabel": "Gouvernance polycentrique"
+    },
+    {
+      "id": "rc2e6c11b3f654809916dc2",
+      "from": "d642ff3e0fd04625ac7d6c6a95aca5d2",
+      "fromLabel": "Mineurs Bitcoin",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "toLabel": "Gouvernance polycentrique"
+    },
+    {
+      "id": "rc0add4cbbe394b3fbf184e",
+      "from": "5479509f9ca84a06a2aa3a9a2e63f1f8",
+      "fromLabel": "Bourses d'échange (exchanges)",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "toLabel": "Gouvernance polycentrique"
+    },
+    {
+      "id": "rab6862e8e5af4f12a0b501",
+      "from": "4c741e8749314b5e888f93ee5c76677e",
+      "fromLabel": "Opérateurs de nœuds complets (full nodes)",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "toLabel": "Gouvernance polycentrique"
+    },
+    {
+      "id": "r2ed77eafb3764674a05339",
+      "from": "6507ded1532f40d89dfe61550b5bd7cb",
+      "fromLabel": "Régulateurs nationaux et internationaux",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "toLabel": "Gouvernance polycentrique"
+    },
+    {
+      "id": "r7126afa631614dd5a2de7c",
+      "from": "ed7476ec5a5040a281789a0b83cd4b90",
+      "fromLabel": "Gavin Andresen",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "toLabel": "Big Blockers"
+    },
+    {
+      "id": "r6fc60114d1b2452a8556af",
+      "from": "2cc2e87266524c59bfd887bd0280661a",
+      "fromLabel": "Awemany",
+      "predicate": "caused crisis",
+      "to": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "toLabel": "Bitcoin CVE 2018-17144"
+    },
+    {
+      "id": "ra8120c568cb6468da643ff",
+      "from": "7b29b0d2d8404396bbaa5742e07d8f21",
+      "fromLabel": "Core Developers (Bitcoin)",
+      "predicate": "affiliated with",
+      "to": "a22f20aea49d4f86ab927e9c71d0a850",
+      "toLabel": "Gouvernance de huis clos"
+    },
+    {
+      "id": "r9c246e6b4de043be99416c",
+      "from": "ed7476ec5a5040a281789a0b83cd4b90",
+      "fromLabel": "Gavin Andresen",
+      "predicate": "affiliated with",
+      "to": "a22f20aea49d4f86ab927e9c71d0a850",
+      "toLabel": "Gouvernance de huis clos"
+    },
+    {
+      "id": "r70098b43187144f687f357",
+      "from": "4399f9aaf36a48db9bed14aff8f3b109",
+      "fromLabel": "Wladimir van der Laan",
+      "predicate": "affiliated with",
+      "to": "a22f20aea49d4f86ab927e9c71d0a850",
+      "toLabel": "Gouvernance de huis clos"
+    },
+    {
+      "id": "r769427302b4740abbbb8cd",
+      "from": "fb0eeba9b7474ed286cdb934791d022d",
+      "fromLabel": "Guerre des blocs (Blocksize War)",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "toLabel": "Big Blockers"
+    },
+    {
+      "id": "ra1985a445d8144d1b93d6a",
+      "from": "d70884e543e042b3b958af33d880b619",
+      "fromLabel": "Roger Ver",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "toLabel": "Big Blockers"
+    },
+    {
+      "id": "r53a3f9397a6849e08c0493",
+      "from": "13989b28210b4313a20754a322f64cdb",
+      "fromLabel": "Vision 'système de paiement' de Bitcoin (peer-to-peer cash)",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "toLabel": "Big Blockers"
+    },
+    {
+      "id": "r0774ce26d3af4221b93aee",
+      "from": "5906a40da0324b92a5178f6aac6e7184",
+      "fromLabel": "Bitcoiners maximalistes",
+      "predicate": "affiliated with",
+      "to": "ed76fa7b8f0f4bff8201cb8223c1e09d",
+      "toLabel": "Shitcoin / Scamcoin (appellation indigène)"
+    },
+    {
+      "id": "rd2fc7f6f3b3c4ea6b308ec",
+      "from": "ed76fa7b8f0f4bff8201cb8223c1e09d",
+      "fromLabel": "Shitcoin / Scamcoin (appellation indigène)",
+      "predicate": "affiliated with",
+      "to": "5906a40da0324b92a5178f6aac6e7184",
+      "toLabel": "Bitcoiners maximalistes"
+    },
+    {
+      "id": "r97c29096b3db477896229a",
+      "from": "5995286495544a848363ce1964e72887",
+      "fromLabel": "Small Blockers / Bitcoin Core",
+      "predicate": "affiliated with",
+      "to": "3a486f75b5d449c1a903e3019afb82e5",
+      "toLabel": "Vision 'or numérique' de Bitcoin (store of value)"
+    },
+    {
+      "id": "r1078769db5b5474996f3d5",
+      "from": "c157790787f842a385fe46a62f07fd43",
+      "fromLabel": "Bitcoin Unlimited",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "toLabel": "Big Blockers"
+    },
+    {
+      "id": "97c9d2ab44b14be5b01554",
+      "from": "5cf3c3e7fefd424280ef88908b0add9b",
+      "fromLabel": "Crise d'évolution",
+      "predicate": "caused crisis",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "toLabel": "Ethereum Hard Fork (juillet 2016)"
+    },
+    {
+      "id": "e122fba8085ba01af05f1dbb262f9491",
+      "from": "7e848d1ec0cc48b99712469d666395bf",
+      "fromLabel": "Quote — black hat / white hat (typologie)",
+      "predicate": "appears in section",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "toLabel": "Ethereum Hard Fork (juillet 2016)"
+    },
+    {
+      "id": "39a16de6d3777c3b67fc6169cc9dddfa",
+      "from": "bb935455a9754ce290e4ac350239978e",
+      "fromLabel": "Moratorium (DAO 2016)",
+      "predicate": "appears in section",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "toLabel": "Ethereum Hard Fork (juillet 2016)"
+    },
+    {
+      "id": "8d523be17c832b347c43b96d4d0ae12a",
+      "from": "eccebadfbfc24deb8c5e160e9289f3fa",
+      "fromLabel": "Logique de consensus distribué",
+      "predicate": "appears in section",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "toLabel": "Bitcoin"
+    },
+    {
+      "id": "ecb835810020c0e72bc4794fd10efb50",
+      "from": "764a775ae8c74db990354cf0a7e8d0db",
+      "fromLabel": "Bcoin",
+      "predicate": "appears in section",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "toLabel": "Bitcoin"
+    },
+    {
+      "id": "f6e933ae6a75b78fbd911317f0b802fe",
+      "from": "53e16cb611ff4dd6997b42194419652d",
+      "fromLabel": "Controverse Taproot activation (2021)",
+      "predicate": "appears in section",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "toLabel": "Bitcoin"
+    },
+    {
+      "id": "9dee2daa2afa4212f6369b059e0cf78c",
+      "from": "72d182705407492c",
+      "to": "e3b7d91585004ef7a392934a0b37292f",
+      "reason": "missing_from"
+    }
+  ]
+}

@@ -14,10 +14,13 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("404 collaborate contact crisis curriculum cv index observatoire "
          "rare-pepe soutenance soutenance-edition talks these").split()
-ONE = "atelier graphe lecteur plan-du-site sitemap workshop".split()
-FILES = """style.css profil.css accueil.css rare-pepe.css observatoire.css
+ONE = "atelier graphe graphe-atelier lecteur plan-du-site sitemap workshop".split()
+GRAPH = "grc20-these-mael-rolland-v115.json"
+ANCHORS = "narrative-anchors.json"
+INDEX = "graphe-index.js"
+INDEX_MARKER = "<!-- index-graphe -->"
+FILES = [GRAPH, ANCHORS] + """style.css profil.css accueil.css rare-pepe.css observatoire.css graphe.lecture.css
 observatoire.js sections.helpers.js story-presets.mjs sitemap.xml
-grc20-these-mael-rolland-v115.json narrative-anchors.json
 section-headings-map.json section_entities_map.json section_overrides.json
 favicon_16x16.png favicon_32x32.png assets/Mael_Rolland_CV_Court2026.html
 assets/MD/lecture.md assets/MD/05_glossaire_annexes.md assets/MD/06_resume.md
@@ -29,6 +32,42 @@ PDF = "assets/pdf/ROLLAND_Mael_These_Complete.pdf"
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def reading_index(graph, anchors):
+    """Project the canonical files into ordered rows for the public reader."""
+    types = {t["id"]: t["name"] for t in graph["types"]}
+    relations = {t["id"]: t["name"] for t in graph["relation_types"]}
+    display = (ROOT / "graphe.citations.js").read_text(encoding="utf-8")
+    located = json.loads(re.search(r"const pages = (\{.*?\});", display, re.S)[1])
+    nodes, positions = [], {}
+    for entity in graph["entities"]:
+        kind = types[entity["types"][0]]
+        desc = (entity.get("attributes", {}).get("quoteText")
+                if kind == "SourceQuote" else entity.get("description"))
+        if isinstance(desc, dict):
+            desc = desc.get("value")
+        positions[entity["id"]] = len(nodes)
+        name = entity["name"]
+        if kind == "SourceQuote" and entity["id"] not in located:
+            name, desc = "Repère à vérifier · " + entity["id"][:8], ""
+        if kind == "Person" or (kind == "PrimarySource" and name.startswith("Entretien")):
+            desc = ""
+        if entity["id"] == "49bcf847515141afaaf951f9aa88ca2f":
+            name = "J. de Tychet · prénom à vérifier"
+        extra = [types[t] for t in entity["types"][1:]]
+        nodes.append([entity["id"], kind, name, desc or "", extra])
+    links = [
+        [positions[r["from"]], positions[r["to"]], relations[r["type"]]]
+        for r in graph["relations"]
+        if r["from"] in positions and r["to"] in positions
+    ]
+    return {
+        "version": graph["space"]["version"],
+        "nodes": nodes,
+        "links": links,
+        "anchors": [[a["id"], a["primaryEntityId"], a["sourceQuoteId"]]
+                    for a in anchors["anchors"]],
+    }
 
 class Assets(HTMLParser):
     def __init__(self):
@@ -48,9 +87,8 @@ class Assets(HTMLParser):
 
 def offline_reader(target, paths):
     """Provide local GETs and story presets on file://, without a server."""
-    graph = "grc20-these-mael-rolland-v115.json"
     chapters = {name for name in paths if name.startswith('assets/MD/') and name.endswith('.md')}
-    shared = {graph, "narrative-anchors.json"}
+    shared = {GRAPH, ANCHORS}
     for kind, data in [("graph", shared), ("reader", (chapters | {n for n in paths if n.endswith(".json")}) - shared)]:
         path = f"offline-{kind}.js"
         text = {n:(target/n).read_text() for n in sorted(data)}
@@ -64,7 +102,7 @@ def offline_reader(target, paths):
     helper=target/"graphe.story-helpers.js"
     helper.write_text(helper.read_text().replace("const mod = await import(importPath);",
         "if (window.vitrineStories) return window.vitrineStories; const mod = await import(importPath);"))
-    for name in ["graphe.html","lecteur.html"]:
+    for name in ["graphe-atelier.html","lecteur.html"]:
         page = target/name
         text = page.read_text().replace(' crossorigin="anonymous"','')
         init = """<script>
@@ -119,6 +157,8 @@ def build(target, base, compress, offline):
         source = (ROOT / filename).read_text()
         if any(f in source for f in FORBIDDEN):
             raise ValueError(f"Stale link in {filename}")
+        if filename == "graphe.html" and source.count(INDEX_MARKER) != 1:
+            raise ValueError(f"Expected exactly one {INDEX_MARKER} in {filename}")
         doc = Assets()
         doc.feed(source)
         docs[filename] = doc
@@ -143,8 +183,9 @@ def build(target, base, compress, offline):
         raise ValueError("Check official thesis PDF")
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
     urls = {e.text.removeprefix(BASE+"/") for e in sitemap.findall("{*}url/{*}loc")}
-    if urls != pages - {"404.html","404-fr.html"}:
-        raise ValueError(f"Review sitemap: {urls ^ pages}")
+    listed = pages - {"404.html", "404-fr.html", "graphe-atelier.html"}
+    if urls != listed:
+        raise ValueError(f"Review sitemap: {urls ^ listed}")
     # Public document hashes must agree with the files actually linked.
     for name in ("curriculum", "cv", "these", "soutenance"):
         for suffix in ("", "-fr"):
@@ -160,13 +201,21 @@ def build(target, base, compress, offline):
         source, dest = ROOT / path, target / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         if path in pages or path=="sitemap.xml":
-            dest.write_text(source.read_text().replace(BASE, base))
+            text = source.read_text().replace(BASE, base)
+            if path == "graphe.html":
+                text = text.replace(INDEX_MARKER, f'<script src="{INDEX}" defer></script>')
+            dest.write_text(text)
         elif compress and path.startswith("assets/icons/") and source.suffix.lower() in {".png",".jpg"}:
             subprocess.run(["magick",str(source),"-thumbnail","192x192>","-strip",str(dest)],check=True)
             if dest.stat().st_size>source.stat().st_size:
                 shutil.copyfile(source,dest)
         else:
             shutil.copyfile(source,dest)
+    index = reading_index(json.loads((target / GRAPH).read_bytes()),
+                          json.loads((target / ANCHORS).read_bytes()))
+    payload = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
+    (target / INDEX).write_text(f"window.grapheIndex = {payload};\n", encoding="utf-8")
+    paths.add(INDEX)
     if offline:
         offline_reader(target, paths)
     (target / "SHA256SUMS").write_text("".join(
