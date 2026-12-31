@@ -352,6 +352,20 @@
             }
         }
 
+        .download-complete .pixel-button.large { box-sizing: border-box; max-width: 100%; white-space: normal; line-height: 1.55; }
+        .download-complete .tooltip-container { max-width: 100%; }
+        .download-complete .edition-note { max-width: 38em; line-height: 1.35; margin: .4em auto 1.5em; font-size: 20px; }
+        .download-complete .checksum-content { overflow-wrap: anywhere; }
+        @media (max-width: 600px) {
+            .download-complete .pixel-button.large { font-size: .82em; padding: 14px; }
+        }
+        .download-complete .pixel-button {
+            max-width: 100%;
+            box-sizing: border-box;
+            white-space: normal;
+            line-height: 1.45;
+        }
+        .download-complete .pixel-icon { flex-shrink: 0; }
     </style>
 
 </head>
@@ -376,7 +390,7 @@
         <header>
             <h1 class="main-title">Thesis</h1>
             <p class="subtitle">
-                Beyond the Codes : Discreet and Polycentric Infrastructure and Governance of Cryptocurrencies Bitcoin and Ethereum Unveiled by Their Crises
+                Beyond the Codes — Infrastructure and the Discreet, Polycentric Governance of Cryptocurrencies<br>Bitcoin and Ethereum as Revealed by Their Crises
             </p>
             <div class="video-hero-wrap">
                 <iframe
@@ -397,7 +411,7 @@
             <!-- ── Interactive Reader Card ── -->
             <div class="reader-card">
                 <div class="reader-card-title">◈ INTERACTIVE READER</div>
-                <p class="reader-card-desc">Full thesis text — structured, exportable,<br>machine-readable. 564 pages.</p>
+                <p class="reader-card-desc">Read in English or French. The English edition includes figures, tables and linked notes.<br>For citations, use the French original deposited with EHESS.</p>
                 <div class="reader-tags">
                     <span class="reader-tag">MARKDOWN</span>
                     <span class="reader-tag">JSON</span>
@@ -405,19 +419,33 @@
                     <span class="reader-tag">AGENT-READABLE</span>
                 </div>
                 <div class="soutenance-button">
-                    <a href="lecteur.html"><img src="assets/icons/eye-pixel.svg" class="pixel-icon" alt="" style="height:1.1em;vertical-align:middle;margin-right:6px;image-rendering:pixelated;">READ THE THESIS</a>
+                    <a href="lecteur.html?lang=en"><img src="assets/icons/eye-pixel.svg" class="pixel-icon" alt="" style="height:1.1em;vertical-align:middle;margin-right:6px;image-rendering:pixelated;">READ THE THESIS</a>
                 </div>
             </div>
 
             <!-- ── Downloads ── -->
             <div class="section-divider">DOWNLOAD</div>
 
+            <div class="download-complete download-item" id="english-edition">
+                <div class="tooltip-container">
+                    <a href="assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf" download hreflang="en" type="application/pdf" class="pixel-button large">English translation · Full PDF
+                        <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="">
+                    </a>
+                    <div class="tooltip-text">Revised English reading edition · 455 pages · 11.7 MB</div>
+                </div>
+                <div class="checksum-container">
+                    <button class="checksum-toggle" onclick="toggleChecksum('checksum-english')">SHA-256</button>
+                    <div id="checksum-english" class="checksum-content">3e97b7f6b6edeec45f5d65c4a26de9b813a5ce618d8bcf99f5955cfdf74ff1b1</div>
+                </div>
+                <p class="edition-note">Revised English translation · December 2026 · 455 pages, including the bibliography, glossary and appendices.</p>
+            </div>
+
             <div class="download-complete download-item">
                 <div class="tooltip-container">
-                    <a href="https://www.researchgate.net/profile/Mael-Rolland/publication/387786227_ROLLAND_Mael_-_These_-_Au-dela_des_codes_infrastructure_et_gouvernance_polycentrique_des_cryptomonnaies_2024/links/677d00a7e74ca64e1f52b385/ROLLAND-Mael-These-Au-dela-des-codes-infrastructure-et-gouvernance-polycentrique-des-cryptomonnaies-2024.pdf" class="pixel-button large" target="_blank" rel="noopener noreferrer">Download complete thesis
+                    <a href="https://www.researchgate.net/profile/Mael-Rolland/publication/387786227_ROLLAND_Mael_-_These_-_Au-dela_des_codes_infrastructure_et_gouvernance_polycentrique_des_cryptomonnaies_2024/links/677d00a7e74ca64e1f52b385/ROLLAND-Mael-These-Au-dela-des-codes-infrastructure-et-gouvernance-polycentrique-des-cryptomonnaies-2024.pdf" class="pixel-button large" target="_blank" rel="noopener noreferrer">French original · Full PDF
                     <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="PDF">
                     </a>
-                    <div class="tooltip-text">Complete PhD dissertation (564 pages) - all chapters included</div>
+                    <div class="tooltip-text">Complete PhD dissertation (455 pages) - all chapters included</div>
                 </div>
                 <div class="checksum-container">
                     <button class="checksum-toggle" onclick="toggleChecksum('checksum-complete')">Checksum (SHA-256)</button>
@@ -427,7 +455,7 @@
                 </div>
             </div>
 
-            <h2 style="color: #33ff33; font-size: 1em; margin-top: 30px; text-align: center;">Download by chapters</h2>
+            <h2 style="color: #33ff33; font-size: 1em; margin-top: 30px; text-align: center;">Individual chapters in French</h2>
             <div class="chapters-grid">
                 <div class="download-item">
                     <a href="assets/pdf/1_Premi%C3%A8res_pages.pdf" class="pixel-button chapter-button" download>1. First pages
