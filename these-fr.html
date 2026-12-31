@@ -333,7 +333,21 @@
             }
         }
         
-        </style>    
+            .download-complete .pixel-button.large { box-sizing: border-box; max-width: 100%; white-space: normal; line-height: 1.55; }
+        .download-complete .tooltip-container { max-width: 100%; }
+        .download-complete .description { max-width: 38em; line-height: 1.35; margin: .4em auto 1.5em; font-size: 20px; }
+        .download-complete .checksum-content { overflow-wrap: anywhere; }
+        @media (max-width: 600px) {
+            .download-complete .pixel-button.large { font-size: .82em; padding: 14px; }
+        }
+        .download-complete .pixel-button {
+            max-width: 100%;
+            box-sizing: border-box;
+            white-space: normal;
+            line-height: 1.45;
+        }
+        .download-complete .pixel-icon { flex-shrink: 0; }
+    </style>    
 </head>
 <body class="thesis-front">
     <!-- Theme Toggle -->
@@ -373,7 +387,7 @@
             <!-- ── Lecteur interactif ── -->
             <div class="reader-card">
                 <div class="reader-card-title">◈ LECTEUR INTERACTIF</div>
-                <p class="reader-card-desc">Texte français et traduction de travail en anglais.<br>Pour citer la thèse, consulter le PDF original de 455 pages.</p>
+                <p class="reader-card-desc">Lecture en français ou en anglais. La version anglaise comprend les figures, les tableaux et les notes.<br>Pour citer la thèse, se reporter au texte français déposé à l’EHESS.</p>
                 <div class="reader-tags">
                     <span class="reader-tag">MARKDOWN</span>
                     <span class="reader-tag">JSON</span>
@@ -390,7 +404,7 @@
 
             <div class="download-complete download-item">
                 <div class="tooltip-container">
-                    <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf" download class="pixel-button large" target="_blank" rel="noopener noreferrer">Télécharger la thèse complète
+                    <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf" download class="pixel-button large" target="_blank" rel="noopener noreferrer">Original français · PDF intégral
                     <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="PDF">
                     </a>
                     <div class="tooltip-text">Thèse de doctorat complète (455 pages) - tous chapitres inclus</div>
@@ -401,6 +415,20 @@
                         563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652
                     </div>
                 </div>
+            </div>
+
+            <div class="download-complete download-item" id="english-edition">
+                <div class="tooltip-container">
+                    <a href="assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf" download hreflang="en" type="application/pdf" class="pixel-button large">Traduction anglaise · PDF intégral
+                        <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="">
+                    </a>
+                    <div class="tooltip-text">Édition anglaise révisée · 455 pages · 11,7 Mo</div>
+                </div>
+                <div class="checksum-container">
+                    <button class="checksum-toggle" onclick="toggleChecksum('checksum-english')">SHA-256</button>
+                    <div id="checksum-english" class="checksum-content">3e97b7f6b6edeec45f5d65c4a26de9b813a5ce618d8bcf99f5955cfdf74ff1b1</div>
+                </div>
+                <p class="description">Édition anglaise révisée · Décembre 2026 · 455 pages, bibliographie, glossaire et annexes compris.</p>
             </div>
 
             <h2 style="color: #33ff33; font-size: 1em; margin-top: 30px; text-align: center;">Télécharger la thèse chapitre par chapitre</h2>

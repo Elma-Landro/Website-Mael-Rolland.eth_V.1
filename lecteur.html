@@ -1007,7 +1007,13 @@ body::before {
   .site-logo { display: none; }
   .site-header { gap: 3px; }
 }
-  </style>
+  .reader-content[lang="en"] { overflow-wrap: anywhere; }
+.reader-content[lang="en"] p { text-align: left; }
+.reader-content[lang="en"] :is(td, th) { overflow-wrap: normal; word-break: normal; }
+.reader-content[lang="en"] img { background: white; image-rendering: auto; cursor: zoom-in; box-sizing: border-box; }
+.reader-content[lang="en"] a.fn-ref { white-space: nowrap; }
+.reader-content[lang="en"] .footnotes-section li { scroll-margin-block: 4rem; }
+</style>
   <link rel="stylesheet" href="assets/vendor/fonts.css">
 </head>
 <body>
@@ -1047,6 +1053,7 @@ body::before {
   <!-- Reader -->
   <main class="reader-col" id="reader-col">
     <div class="reader-source" id="reader-source">
+      <a href="assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf" hreflang="en" target="_blank" rel="noopener">English translation · PDF</a>
       <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf" target="_blank" rel="noopener">Thèse originale · PDF</a>
       <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=342" target="_blank" rel="noopener">Bibliographie</a>
       <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=393" target="_blank" rel="noopener">Annexes</a>
@@ -1173,8 +1180,8 @@ const CHAPTERS_DEF = [
     fileFR: '03_chapitre_III.md',      fileEN: '03_chapitre_III_EN.md' },
   { id: 'ccl',      labelFR: 'Conclusion',labelEN: 'Conclusion',
     fileFR: '04_conclusion.md',        fileEN: '04_conclusion_EN.md' },
-  { id: 'glossaire',labelFR: 'Glossaire', labelEN: 'Glossary (FR)',
-    fileFR: '05_glossaire_annexes.md' },
+  { id: 'glossaire',labelFR: 'Glossaire', labelEN: 'Glossary',
+    fileFR: '05_glossaire_annexes.md', fileEN: '05_glossary_EN.md' },
 ];
 const THESIS_PDF = 'assets/pdf/ROLLAND_Mael_These_Complete.pdf';
 // Vues du PDF de dépôt (455 pages), indépendantes des fascicules.
@@ -2039,28 +2046,37 @@ function panelLabRender(sectionKey, finalIds, overrideSet) {
 // ═══════════════════════════════════════════════════════
 //  MARKDOWN LOADING & RENDERING
 // ═══════════════════════════════════════════════════════
+const ENGLISH_PDF = 'assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf';
 function updateReaderSource(def) {
   const en = state.lang === 'en';
-  const notice = en
-    ? (def.fileEN
-      ? 'Working translation. Please cite the French original. Where translations of a note conflict, a link opens the French note.'
-      : 'The glossary and appendices are available in the original French only.')
-    : '';
   const source = document.getElementById('reader-source');
-  source.innerHTML = notice ? `<span class="translation">${notice}</span>` : '';
-  const links = [
-    [PDF_START[def.id], en ? 'French original · PDF' : 'Texte original · PDF'],
-    [342, en ? 'Bibliography' : 'Bibliographie'],
-    [393, en ? 'Appendices' : 'Annexes'],
-  ];
-  for (const [page, text] of links) {
+  source.replaceChildren();
+  const add = (href, text, lang) => {
     const a = document.createElement('a');
-    a.href = THESIS_PDF + '#page=' + page;
+    a.href = href;
     a.textContent = text;
+    a.hreflang = lang;
     a.target = '_blank';
     a.rel = 'noopener';
-    a.hreflang = 'fr';
     source.appendChild(a);
+  };
+  if (en) {
+    const notice = document.createElement('span');
+    notice.className = 'translation';
+    notice.textContent = 'Revised English translation · December 2026 · With a contribution from Subterranean. Please cite the French original.';
+    source.appendChild(notice);
+    add(ENGLISH_PDF + '#page=' + PDF_START[def.id], 'This section · PDF', 'en');
+    add(BASE + def.fileEN, 'Markdown', 'en');
+    add(ENGLISH_PDF + '#page=332', 'Editorial note', 'en');
+    add(ENGLISH_PDF + '#page=342', 'Bibliography', 'en');
+    add(ENGLISH_PDF + '#page=393', 'Appendices', 'en');
+  } else {
+    add(ENGLISH_PDF + '#page=' + PDF_START[def.id], 'Traduction anglaise · PDF', 'en');
+  }
+  add(THESIS_PDF + '#page=' + PDF_START[def.id], en ? 'French original · PDF' : 'Texte original · PDF', 'fr');
+  if (!en) {
+    add(THESIS_PDF + '#page=342', 'Bibliographie', 'fr');
+    add(THESIS_PDF + '#page=393', 'Annexes', 'fr');
   }
 }
 
@@ -2184,10 +2200,15 @@ function renderSimpleTable(_, header, ruler, body) {
 function renderMarkdown(md) {
   // La conversion des annexes comporte des tableaux illisibles et des
   // figures manquantes. Leur sommaire cliquable reste dans le PDF intégral.
-  if (state.currentChapter === 'glossaire') {
+  if (state.currentChapter === 'glossaire' && state.lang !== 'en') {
     md = '# Glossaire\n\n' + md.split(/^Annexes\s*$|^# Table des matières\s*$/m, 1)[0].trim();
   }
   const en = state.lang === 'en';
+  // The files also work as standalone Markdown. Resolve their two asset
+  // directories relative to assets/MD when reading from the site root.
+  if (state.lang === 'en') {
+    md = md.replace(/\(\.\.\/(pdf|img\/these-en)\//g, '(assets/$1/');
+  }
   let cleaned = md
     .replace(/\{[^}]*width=[^}]*\}/g, '')
     .replace(/!\[[^\]]*\]\(media\/image(\d+)\.\w+\)/g, (_, num) => {
@@ -2254,6 +2275,16 @@ function renderMarkdown(md) {
   // Inject HTML first — then walk DOM safely for entity highlighting
   const container = document.getElementById('reader-content');
   container.innerHTML = html;
+  if (state.lang === 'en') {
+    for (const a of container.querySelectorAll('a[href^="assets/pdf/"], a[href^="assets/img/these-en/"]')) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    for (const img of container.querySelectorAll('img[src^="assets/img/these-en/"]')) {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    }
+  }
 
   for (const h of container.querySelectorAll('h1,h2')) {
     h.dataset.section = h.textContent;
@@ -2616,7 +2647,15 @@ function setupIntersectionObserver() {
 //  TOC
 // ═══════════════════════════════════════════════════════
 function buildTOC() {
-  const headings = document.querySelectorAll('.reader-content h1, .reader-content h2');
+  let headings = document.querySelectorAll('.reader-content h1, .reader-content h2');
+  // The six subheadings of the conclusion start at level three.
+  if (!headings.length && state.currentChapter === 'ccl') {
+    headings = document.querySelectorAll('.reader-content h3');
+    for (const h of headings) {
+      h.dataset.section = h.textContent;
+      h.id = 'section-' + slugify(h.textContent);
+    }
+  }
   const toc = document.getElementById('toc-content');
   toc.innerHTML = '';
   for (const h of headings) {
@@ -2676,7 +2715,7 @@ function setLang(lang, hash = '') {
   const back = document.querySelector('.back-link');
   back.href = en ? 'these.html' : 'these-fr.html';
   back.textContent = en ? '← Thesis' : '← Thèse';
-  document.title = en ? 'Au-delà des codes — Thesis reader' : 'Au-delà des codes — Lecteur de thèse';
+  document.title = en ? 'Beyond the Codes — Thesis reader' : 'Au-delà des codes — Lecteur de thèse';
   document.querySelector('.site-subtitle').textContent = (en ? 'Thesis reader' : 'Lecteur de thèse') + ' · Maël Rolland (EHESS, 2024)';
   document.querySelector('.toc-title').textContent = en ? 'CONTENTS' : 'TABLE DES MATIÈRES';
   document.querySelector('.graph-header-title').textContent = en ? '◈ CONTEXT GRAPH' : '◈ GRAPHE CONTEXTUEL';

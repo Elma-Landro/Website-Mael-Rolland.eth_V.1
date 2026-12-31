@@ -9,6 +9,12 @@
 
 ---
 
+## English reading edition · December 2026
+
+[Complete PDF](../pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf) · [Reader](../../lecteur.html?lang=en) · [Markdown index](lecture.md)
+
+The revised translation retains the pagination of the 455-page French dissertation. Cite the [French original](https://theses.fr/2024EHES0127).
+
 ## À propos de cette ressource
 
 Cette thèse étudie la gouvernance des crypto-monnaies Bitcoin et Ethereum à travers leurs crises.  

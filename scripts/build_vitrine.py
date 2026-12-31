@@ -20,7 +20,7 @@ observatoire.js sections.helpers.js story-presets.mjs sitemap.xml
 grc20-these-mael-rolland-v115.json narrative-anchors.json
 section-headings-map.json section_entities_map.json section_overrides.json
 favicon_16x16.png favicon_32x32.png assets/Mael_Rolland_CV_Court2026.html
-assets/MD/lecture.md assets/MD/05_glossaire_annexes.md assets/MD/06_resume.md
+assets/MD/lecture.md assets/MD/05_glossary_EN.md assets/MD/05_glossaire_annexes.md assets/MD/06_resume.md
 assets/MD/07_bibliographie.md assets/MD/style.css LICENSE""".split()
 CHAPTERS = "00_introduction 01_chapitre_I 02_chapitre_II 03_chapitre_III 04_conclusion".split()
 BASE = "https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1"
@@ -126,6 +126,12 @@ def build(target, base, compress, offline):
             if path.startswith(("assets/icons/", "assets/img/", "assets/pdf/")):
                 paths.add(path)
     paths.add(PDF)
+    # The reader loads its illustration links from Markdown, outside Assets.
+    for chapter in CHAPTERS:
+        md = (ROOT / f"assets/MD/{chapter}_EN.md").read_text()
+        paths.update("assets/" + m for m in re.findall(r"\(\.\./(img/these-en/p[0-9]{3}\.png)\)", md))
+    if sum(name.startswith("assets/img/these-en/") for name in paths) != 20:
+        raise ValueError("Check the 14 English figures and six timelines")
     for name in ("Moon.jpg", "Sun.jpg", "bitcoinwiki.jpg", "cvedata.jpg"):
         paths.add(f"assets/icons/{name}")
     for filename, doc in docs.items():

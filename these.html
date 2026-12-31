@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PhD Thesis: Beyond the Code — Infrastructure and Polycentric Governance of Cryptocurrencies | Maël Rolland</title>
+    <title>PhD Thesis: Beyond the Codes — Infrastructure and Polycentric Governance of Cryptocurrencies | Maël Rolland</title>
     <meta name="description" content="Complete PhD thesis by Maël Rolland on cryptocurrency infrastructure and polycentric governance. Download full dissertation and defense presentation on Bitcoin, Ethereum, and Web3 governance.">
     <meta name="keywords" content="PhD thesis cryptocurrencies, Bitcoin governance, Ethereum infrastructure, polycentric governance, blockchain research, Maël Rolland dissertation">
     <meta name="author" content="Maël Rolland">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="PhD Thesis: Beyond the Code — Infrastructure and Polycentric Governance of Cryptocurrencies">
+    <meta property="og:title" content="PhD Thesis: Beyond the Codes — Infrastructure and Polycentric Governance of Cryptocurrencies">
     <meta property="og:description" content="Complete PhD thesis by Maël Rolland on cryptocurrency infrastructure and polycentric governance. Download full dissertation and defense presentation.">
     <meta property="og:image" content="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/img/avatar-closky-mael-rolland.eth.jpg">
     <meta property="og:url" content="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html">
 
     <!-- Twitter -->
-    <meta property="twitter:title" content="PhD Thesis: Beyond the Code — Infrastructure and Polycentric Governance of Cryptocurrencies">
+    <meta property="twitter:title" content="PhD Thesis: Beyond the Codes — Infrastructure and Polycentric Governance of Cryptocurrencies">
     <meta property="twitter:description" content="Complete PhD thesis by Maël Rolland on cryptocurrency infrastructure and polycentric governance. Download full dissertation and defense presentation.">
     <meta property="twitter:image" content="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/img/avatar-closky-mael-rolland.eth.jpg">
 
@@ -354,6 +354,20 @@
             }
         }
 
+        .download-complete .pixel-button.large { box-sizing: border-box; max-width: 100%; white-space: normal; line-height: 1.55; }
+        .download-complete .tooltip-container { max-width: 100%; }
+        .download-complete .description { max-width: 38em; line-height: 1.35; margin: .4em auto 1.5em; font-size: 20px; }
+        .download-complete .checksum-content { overflow-wrap: anywhere; }
+        @media (max-width: 600px) {
+            .download-complete .pixel-button.large { font-size: .82em; padding: 14px; }
+        }
+        .download-complete .pixel-button {
+            max-width: 100%;
+            box-sizing: border-box;
+            white-space: normal;
+            line-height: 1.45;
+        }
+        .download-complete .pixel-icon { flex-shrink: 0; }
     </style>
 
 </head>
@@ -378,7 +392,7 @@
         <header>
             <h1 class="main-title">Thesis</h1>
             <p class="subtitle">
-                Beyond the Code: The Infrastructure and Discreet, Polycentric Governance of Bitcoin and Ethereum Revealed Through Their Crises
+                Beyond the Codes — Infrastructure and the Discreet, Polycentric Governance of Cryptocurrencies<br>Bitcoin and Ethereum as Revealed by Their Crises
             </p>
             <div class="video-hero-wrap">
                 <details class="thesis-media">
@@ -397,7 +411,7 @@
             <!-- ── Interactive Reader Card ── -->
             <div class="reader-card">
                 <div class="reader-card-title">◈ INTERACTIVE READER</div>
-                <p class="reader-card-desc">French text and working English translation.<br>For citations, use the original 455-page French PDF.</p>
+                <p class="reader-card-desc">Read in English or French. The English edition includes figures, tables and linked notes.<br>For citations, use the French original deposited with EHESS.</p>
                 <div class="reader-tags">
                     <span class="reader-tag">MARKDOWN</span>
                     <span class="reader-tag">JSON</span>
@@ -412,9 +426,23 @@
             <!-- ── Downloads ── -->
             <div class="section-divider">DOWNLOAD</div>
 
+            <div class="download-complete download-item" id="english-edition">
+                <div class="tooltip-container">
+                    <a href="assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf" download hreflang="en" type="application/pdf" class="pixel-button large">English translation · Full PDF
+                        <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="">
+                    </a>
+                    <div class="tooltip-text">Revised English reading edition · 455 pages · 11.7 MB</div>
+                </div>
+                <div class="checksum-container">
+                    <button class="checksum-toggle" onclick="toggleChecksum('checksum-english')">SHA-256</button>
+                    <div id="checksum-english" class="checksum-content">3e97b7f6b6edeec45f5d65c4a26de9b813a5ce618d8bcf99f5955cfdf74ff1b1</div>
+                </div>
+                <p class="description">Revised English translation · December 2026 · 455 pages, including the bibliography, glossary and appendices.</p>
+            </div>
+
             <div class="download-complete download-item">
                 <div class="tooltip-container">
-                    <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf" download class="pixel-button large" target="_blank" rel="noopener noreferrer">Download complete thesis
+                    <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf" download class="pixel-button large" target="_blank" rel="noopener noreferrer">French original · Full PDF
                     <img src="assets/icons/pdf-icon.png" class="pixel-icon" alt="PDF">
                     </a>
                     <div class="tooltip-text">Complete PhD dissertation (455 pages) - all chapters included</div>
@@ -427,7 +455,7 @@
                 </div>
             </div>
 
-            <h2 style="color: #33ff33; font-size: 1em; margin-top: 30px; text-align: center;">Download by chapters</h2>
+            <h2 style="color: #33ff33; font-size: 1em; margin-top: 30px; text-align: center;">Individual chapters in French</h2>
             <p class="description" style="font-size:20px">Chapter files may differ from the deposited version. The reference text is available on <a style="color:var(--text-accent)" href="https://theses.fr/2024EHES0127">theses.fr</a>.</p>
             <div class="chapters-grid">
                 <div class="download-item">
