@@ -966,7 +966,47 @@ body::before {
       margin: 1rem 0;
       text-align: center;
     }
-  </style>
+  .reader-source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin-bottom: 1.4rem;
+  font-size: .92em;
+  line-height: 1.5;
+}
+.reader-source a, .reader-content a.figure-pdf { color: var(--gold); text-underline-offset: .2em; }
+.reader-source .translation { flex-basis: 100%; }
+.reader-content a.figure-pdf {
+  display: block;
+  border-left: 2px solid currentColor;
+  background: var(--bg2);
+  margin: 1rem 0;
+  padding: .6rem .9rem;
+  text-align: left;
+}
+.reader-content .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 2rem;
+}
+.reader-content pre { max-width: 100%; overflow-x: auto; }
+.reader-content > p:first-child { font-weight: bold; color: var(--gold); }
+.reader-content table { border-collapse: collapse; line-height: 1.55; font-size: .93em; }
+.reader-content th, .reader-content td {
+  min-width: 11em;
+  border: 1px solid var(--gold-dim);
+  padding: .75em;
+  text-align: left;
+  vertical-align: top;
+}
+.reader-content th { background: var(--bg2); }
+.reader-content[lang="en"] { overflow-wrap: anywhere; }
+.reader-content[lang="en"] p { text-align: left; }
+.reader-content[lang="en"] :is(td, th) { overflow-wrap: normal; word-break: normal; }
+.reader-content[lang="en"] img { background: white; image-rendering: auto; cursor: zoom-in; box-sizing: border-box; }
+.reader-content[lang="en"] a.fn-ref { white-space: nowrap; }
+.reader-content[lang="en"] .footnotes-section li { scroll-margin-block: 4rem; }
+</style>
 </head>
 <body>
 
@@ -1004,6 +1044,9 @@ body::before {
 
   <!-- Reader -->
   <main class="reader-col" id="reader-col">
+    <div class="reader-source" id="reader-source">
+      <a href="assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf">English translation · PDF</a>
+    </div>
     <div class="reader-content" id="reader-content" lang="fr">
       <div class="loading-msg">Chargement…</div>
     </div>
@@ -1126,8 +1169,8 @@ const CHAPTERS_DEF = [
     fileFR: '03_chapitre_III.md',      fileEN: '03_chapitre_III_EN.md' },
   { id: 'ccl',      labelFR: 'Conclusion',labelEN: 'Conclusion',
     fileFR: '04_conclusion.md',        fileEN: '04_conclusion_EN.md' },
-  { id: 'glossaire',labelFR: 'Glossaire', labelEN: 'Glossary & appendices (FR)',
-    fileFR: '05_glossaire_annexes.md', fileEN: null },
+  { id: 'glossaire',labelFR: 'Glossaire', labelEN: 'Glossary',
+    fileFR: '05_glossaire_annexes.md', fileEN: '05_glossary_EN.md' },
 ];
 
 // ═══════════════════════════════════════════════════════
@@ -1215,12 +1258,24 @@ const HIGHLIGHT_TYPES = new Set([
 async function init() {
   renderChapterNav();
   if (PANEL_LAB) panelLabInit();   // mode laboratoire : opt-in par URL uniquement
-  await loadGraph();
-  initCytoscape();
+  // A missing graph dependency must not block reading the dissertation.
+  try {
+    if (typeof cytoscape !== 'undefined') {
+      await loadGraph();
+      if (state.graphData && state.sectionEntitiesMap) initCytoscape();
+    }
+  } catch (error) {
+    console.warn('[lecteur]', error);
+    state.cy = null;
+  }
+  if (!state.cy) document.querySelector('.graph-col').style.display = 'none';
   initReadingProgress();
   loadAnnotations();
   document.getElementById('reader-col').addEventListener('mouseup', handleReaderMouseUp);
-  await loadChapter('intro');
+  const params = new URLSearchParams(location.search);
+  const chapter = params.get('chapter');
+  if (CHAPTERS_DEF.some(def => def.id === chapter)) state.currentChapter = chapter;
+  await setLang(params.get('lang') === 'en' ? 'en' : 'fr', location.hash);
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1958,7 +2013,41 @@ function panelLabRender(sectionKey, finalIds, overrideSet) {
 // ═══════════════════════════════════════════════════════
 //  MARKDOWN LOADING & RENDERING
 // ═══════════════════════════════════════════════════════
-async function loadChapter(chapterId) {
+const PDF_START = { intro:16, ch1:53, ch2:143, ch3:221, ccl:333, glossaire:385 };
+const ENGLISH_PDF = 'assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf';
+function updateReaderSource(def) {
+  const en = state.lang === 'en';
+  const source = document.getElementById('reader-source');
+  source.replaceChildren();
+  const add = (href, text, lang) => {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = text;
+    a.hreflang = lang;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    source.appendChild(a);
+  };
+  if (en) {
+    const notice = document.createElement('span');
+    notice.className = 'translation';
+    notice.textContent = 'Revised English translation · December 2026 · With a contribution from Subterranean. Please cite the French original.';
+    source.appendChild(notice);
+    add(ENGLISH_PDF + '#page=' + PDF_START[def.id], 'This section · PDF', 'en');
+    add(BASE + def.fileEN, 'Markdown', 'en');
+    add(ENGLISH_PDF + '#page=332', 'Editorial note', 'en');
+    add(ENGLISH_PDF + '#page=342', 'Bibliography', 'en');
+    add(ENGLISH_PDF + '#page=393', 'Appendices', 'en');
+  } else {
+    add(ENGLISH_PDF + '#page=' + PDF_START[def.id], 'Traduction anglaise · PDF', 'en');
+  }
+  if (en) add('https://theses.fr/2024EHES0127', 'French original', 'fr');
+  else add('https://theses.fr/2024EHES0127', 'Texte original', 'fr');
+}
+
+let chapterRequest = 0;
+async function loadChapter(chapterId, hash = '') {
+  const request = ++chapterRequest;
   state.currentChapter    = chapterId;
   state.currentSectionKey = null;
   state._introCtx         = { letter: null, num: null };
@@ -1971,33 +2060,62 @@ async function loadChapter(chapterId) {
 
   const file = state.lang === 'en' && def.fileEN ? def.fileEN : def.fileFR;
   state.currentFile = file || null;
+  clearTimeout(_graphTimer);
+  clearTimeout(_paraTimer);
+  state.cy?.elements().remove();
+  document.getElementById('graph-section-name').textContent = chapterId === 'glossaire'
+    ? (state.lang === 'en' ? 'No graph for the glossary' : 'Glossaire sans graphe associé') : '—';
+  document.getElementById('graph-section-total').textContent = '';
+  document.getElementById('stat-nodes').textContent = state.lang === 'en' ? '0 nodes' : '0 nœuds';
+  document.getElementById('stat-edges').textContent = state.lang === 'en' ? '0 edges' : '0 liens';
+  document.getElementById('reader-col').scrollTop = 0;
+  document.getElementById('toc-content').replaceChildren();
+  updateReaderSource(def);
+  const url = new URL(location.href);
+  url.searchParams.set('lang', state.lang);
+  url.searchParams.set('chapter', chapterId);
+  url.hash = hash;
+  history.replaceState(null, '', url);
   if (!file) {
     document.getElementById('reader-content').innerHTML =
       `<p style="color:var(--gold2);font-family:var(--pixel);font-size:0.6em;padding:40px">Traduction en cours…</p>`;
     return;
   }
 
-  document.getElementById('reader-content').innerHTML = `<div class="loading-msg">Chargement…</div>`;
+  document.getElementById('reader-content').innerHTML = `<div class="loading-msg">${state.lang === 'en' ? 'Loading…' : 'Chargement…'}</div>`;
 
   try {
     const res = await fetch(BASE + file);
     if (!res.ok) throw new Error(res.status);
-    renderMarkdown(await res.text());
+    const md = await res.text();
+    if (request !== chapterRequest) return;
+    renderMarkdown(md);
+    if (/^#fn(ref)?-\d+$/.test(hash)) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'center' });
+    }
     buildTOC();
+    if (state.currentChapter === 'glossaire' || !state.cy) return;
     setupIntersectionObserver();
     // Trigger graph for first mapped section
     const firstKeyed = document.querySelector('.reader-content [data-section-key]');
     if (firstKeyed?.dataset.sectionKey) updateGraph(firstKeyed.dataset.sectionKey);
   } catch (err) {
+    if (request !== chapterRequest) return;
     document.getElementById('reader-content').innerHTML =
       `<p style="color:var(--danger);font-family:var(--pixel);font-size:0.6em;padding:40px">
-        Fichier non trouvé : assets/MD/${file}
+        ${state.lang === 'en' ? 'This chapter could not be loaded. Open the PDF above.'
+                            : 'Impossible de charger ce texte. Ouvrir le PDF ci-dessus.'}
       </p>`;
     console.error(err);
   }
 }
 
 function renderMarkdown(md) {
+  // The files also work as standalone Markdown. Resolve their two asset
+  // directories relative to assets/MD when reading from the site root.
+  if (state.lang === 'en') {
+    md = md.replace(/\(\.\.\/(pdf|img\/these-en)\//g, '(assets/$1/');
+  }
   let cleaned = md
     .replace(/\{[^}]*width=[^}]*\}/g, '')
     // Les 42 figures de la conversion Word (`media/imageN.png`) n'ont jamais
@@ -2057,7 +2175,7 @@ function renderMarkdown(md) {
     const fallbackKey = headingToSectionKey(text, state.currentChapter, tag) || '';
     const sectionKey  = resolveSectionKey(tag, text, fallbackKey) || '';
     const keyAttr    = sectionKey ? ` data-section-key="${sectionKey}"` : '';
-    const secAttr    = (tag === 'h1' || tag === 'h2') ? ` data-section="${text}"` : '';
+    const secAttr    = (tag === 'h1' || tag === 'h2') ? ` data-section="${text.replace(/"/g, '&quot;')}"` : '';
     const idAttr     = (tag === 'h1' || tag === 'h2') ? ` id="section-${slug}"` : '';
     return `<${tag}${attrs}${keyAttr}${secAttr}${idAttr}>${content}</${tag}>`;
   });
@@ -2067,11 +2185,11 @@ function renderMarkdown(md) {
   if (fnNums.length) {
     let fnHtml = '<div class="footnotes-section"><p class="fn-title">Notes</p><ol>';
     for (const n of fnNums) {
-      let txt = footnoteDefs[n].replace(zoteroRe, (_, t) => {
+      let txt = state.lang === 'en' ? marked.parseInline(footnoteDefs[n]) : footnoteDefs[n].replace(zoteroRe, (_, t) => {
         const q = encodeURIComponent(t.replace(/[()[\]]/g, '').trim());
         return `<a href="https://scholar.google.com/scholar?q=${q}" target="_blank">${t}</a>`;
       });
-      fnHtml += `<li id="fn-${n}" value="${n}">${txt} <a href="#fnref-${n}" class="fn-back">↩</a></li>`;
+      fnHtml += `<li id="fn-${n}" value="${n}">${txt} <a href="#fnref-${n}" class="fn-back" aria-label="${state.lang === 'en' ? 'Back to reference' : 'Retour à l’appel'} ${n}">↩</a></li>`;
     }
     fnHtml += '</ol></div>';
     html += fnHtml;
@@ -2080,10 +2198,27 @@ function renderMarkdown(md) {
   // Inject HTML first — then walk DOM safely for entity highlighting
   const container = document.getElementById('reader-content');
   container.innerHTML = html;
+  if (state.lang === 'en') {
+    for (const a of container.querySelectorAll('a[href^="assets/pdf/"], a[href^="assets/img/these-en/"]')) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    for (const img of container.querySelectorAll('img[src^="assets/img/these-en/"]')) {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    }
+  }
+  for (const table of container.querySelectorAll('table')) {
+    const scroll = document.createElement('div');
+    scroll.className = 'table-scroll';
+    scroll.tabIndex = 0;
+    table.replaceWith(scroll);
+    scroll.appendChild(table);
+  }
 
   // Highlight entities using the first section's entity list
   const firstKey = container.querySelector('[data-section-key]')?.dataset.sectionKey;
-  highlightEntitiesInDOM(container, firstKey);
+  if (state.currentChapter !== 'glossaire') highlightEntitiesInDOM(container, firstKey);
 
   // Re-apply manual annotations saved in localStorage
   applyAllAnnotations();
@@ -2436,7 +2571,15 @@ function setupIntersectionObserver() {
 //  TOC
 // ═══════════════════════════════════════════════════════
 function buildTOC() {
-  const headings = document.querySelectorAll('.reader-content h1, .reader-content h2');
+  let headings = document.querySelectorAll('.reader-content h1, .reader-content h2');
+  // The six subheadings of the conclusion start at level three.
+  if (!headings.length && state.currentChapter === 'ccl') {
+    headings = document.querySelectorAll('.reader-content h3');
+    for (const h of headings) {
+      h.dataset.section = h.textContent;
+      h.id = 'section-' + slugify(h.textContent);
+    }
+  }
   const toc = document.getElementById('toc-content');
   toc.innerHTML = '';
   for (const h of headings) {
@@ -2486,15 +2629,23 @@ function updateChapterNav() {
 // ═══════════════════════════════════════════════════════
 //  LANGUAGE TOGGLE
 // ═══════════════════════════════════════════════════════
-function setLang(lang) {
+function setLang(lang, hash = '') {
   state.lang = lang;
   document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
   document.getElementById('btn-en').classList.toggle('active', lang === 'en');
   document.documentElement.lang = lang;
   document.documentElement.dataset.lang = lang;
+  const en = lang === 'en';
+  const back = document.querySelector('.back-link');
+  back.href = en ? 'these.html' : 'these-fr.html';
+  back.textContent = en ? '← Thesis' : '← Thèse';
+  document.title = en ? 'Beyond the Codes — Thesis reader' : 'Au-delà des codes — Lecteur de thèse';
+  document.querySelector('.site-subtitle').textContent = (en ? 'Thesis reader' : 'Lecteur de thèse') + ' · Maël Rolland (EHESS, 2024)';
+  document.querySelector('.toc-title').textContent = en ? 'CONTENTS' : 'TABLE DES MATIÈRES';
+  document.querySelector('.graph-header-title').textContent = en ? '◈ CONTEXT GRAPH' : '◈ GRAPHE CONTEXTUEL';
   document.getElementById('reader-content').setAttribute('lang', lang);
   updateChapterNav();
-  loadChapter(state.currentChapter);
+  return loadChapter(state.currentChapter, hash);
 }
 
 // ═══════════════════════════════════════════════════════
