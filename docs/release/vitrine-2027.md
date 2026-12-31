@@ -12,7 +12,9 @@ La version publique a fait l’objet d’une seule intervention, le retrait de l
 
 ## Lecture, graphe et preuves
 
-Le PDF de référence de 455 pages est identique à la version récupérée sur [theses.fr](https://theses.fr/2024EHES0127). La conversion Markdown, les fascicules et la traduction de travail ne se substituent pas au texte déposé. Les figures du corps du texte donnent accès à la page correspondante. Les 101 renvois de notes anglaises ambigus s’appuient sur les notes françaises.
+Le PDF de référence de 455 pages est identique à la version récupérée sur [theses.fr](https://theses.fr/2024EHES0127). La conversion Markdown, les fascicules et la traduction de travail ne se substituent pas au texte déposé. Les figures du corps du texte donnent accès à la page correspondante. La révision anglaise du 31 décembre 2026 porte sur le lecteur. Elle s’appuie sur les deux versions françaises (le dépôt et la conversion Markdown) et sur une seconde traduction de travail. Elle rétablit notamment le sens de CM, UCN et IMF, les catégories de Polanyi, la distinction entre immersion et observation et les effectifs du tableau 1. Elle conserve le texte français et ses annexes.
+
+Les cinq fichiers anglais comportaient 102 définitions de notes en double, dont deux vides. Le lecteur de préparation affichait alors 101 renvois vers le français. Après rapprochement avec les notes du Markdown français, les 482 notes anglaises ont chacune un appel et un retour. Cette numérotation locale diffère de celle du manuscrit. Le dispositif de repli vers le français reste actif en cas de nouveau conflit. Ces contrôles ne tiennent pas lieu de relecture linguistique intégrale.
 
 Ni le graphe v115 ni les fichiers d’ancrage, de rattachement et de scénarios n’ont été réécrits. La table de consultation rapproche 99 extraits sur 245 après normalisation du texte du PDF. Ces correspondances, dont 52 sur 120 repères narratifs, localisent du texte. Leur attribution et leur interprétation demandent une relecture. Le lecteur et le graphe écartent les transcriptions non retrouvées dans les fiches. Le jeu de données brut reste un matériau de recherche.
 
