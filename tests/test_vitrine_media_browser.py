@@ -69,9 +69,10 @@ def run(root, executable):
         for filename in ("legal-fr.html","legal.html","contact-fr.html","contact.html"):
             page.goto("https://vitrine.test/"+filename)
             if filename.startswith("legal"):
-                assert page.get_by_text("FormSubmit", exact=False).first.is_visible()
+                assert page.locator("a[href^=mailto]").first.is_visible()
             else:
-                assert page.locator("form a[href^='legal']").first.is_visible()
+                assert page.locator("a[href^=mailto]").first.is_visible()
+                assert page.locator("form").count() == 0
         assert not errors, errors
         browser.close()
         print("PASS: no page errors, no network to providers before consent, withdrawal and immediate reopen")

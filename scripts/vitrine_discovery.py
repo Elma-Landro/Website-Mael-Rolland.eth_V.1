@@ -15,7 +15,7 @@ PAIRS = [
     ("index.html", "index-fr.html"), ("curriculum.html", "curriculum-fr.html"),
     ("cv.html", "cv-fr.html"), ("these.html", "these-fr.html"),
     ("talks.html", "talks-fr.html"), ("collaborate.html", "collaborate-fr.html"),
-    ("workshop.html", "atelier.html"), ("contact.html", "contact-fr.html"),
+    ("contact.html", "contact-fr.html"),
     ("crisis.html", "crisis-fr.html"), ("observatoire.html", "observatoire-fr.html"),
     ("rare-pepe.html", "rare-pepe-fr.html"), ("soutenance.html", "soutenance-fr.html"),
     ("soutenance-edition.html", "soutenance-edition-fr.html"),
@@ -38,8 +38,6 @@ TEXT_FILES = [
 
 # Defaults supplement pages with no description; existing copy is retained.
 DESCRIPTIONS = {
-    "atelier.html": "Atelier d’initiation aux cryptomonnaies et aux usages monétaires.",
-    "workshop.html": "Workshop introducing cryptocurrencies and monetary uses.",
     "collaborate-fr.html": "Collaborations scientifiques et recherches appliquées de Maël Rolland.",
     "collaborate.html": "Maël Rolland’s research collaborations and applied research.",
     "contact-fr.html": "Coordonnées professionnelles et liens de Maël Rolland.",
