@@ -1,0 +1,152 @@
+name: Vitrine 2027 - publication Pages manuelle
+
+# Ce fichier est à relire et ajouter à la branche par défaut séparément.
+# Ne publie jamais sur push/merge, PR, schedule ou workflow_run.
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: 'SHA complet (40 hex) du commit relu, dans preparation/vitrine-2027'
+        required: true
+        type: string
+      manifest_sha256:
+        description: 'SHA256 de SHA256SUMS (64 hex) relu pour cette URL ; facultatif en recette seule'
+        required: false
+        type: string
+      publish:
+        description: 'Publier réellement (après approbation github-pages)'
+        required: true
+        type: boolean
+        default: false
+
+# Branch and environment policy must also be set in GitHub Settings.
+# No unrestricted contents:write, PAT, pinning, ENS, or Pages enablement.
+permissions: {}
+concurrency:
+  group: vitrine-github-pages
+  cancel-in-progress: false
+
+env:
+  PUBLIC_BASE: https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1
+  RELEASE_SHA: ${{ inputs.release_sha }}
+  EXPECTED_MANIFEST_SHA: ${{ inputs.manifest_sha256 }}
+  PUBLISH: ${{ inputs.publish }}
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'Elma-Landro/Website-Mael-Rolland.eth_V.1' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Validate release coordinates
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'Full commit SHA required'; exit 1; }
+          if [[ "$PUBLISH" == 'true' || -n "$EXPECTED_MANIFEST_SHA" ]]; then
+            [[ "$EXPECTED_MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]] || { echo 'Exact reviewed manifest SHA256 required'; exit 1; }
+          fi
+      - name: Checkout reviewed staging history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: preparation/vitrine-2027
+          fetch-depth: 0
+          persist-credentials: false
+          path: release-source
+      - name: Select exact reviewed revision
+        shell: bash
+        working-directory: release-source
+        run: |
+          set -euo pipefail
+          STAGING_HEAD="$(git rev-parse HEAD)"
+          [[ "$(git cat-file -t "$RELEASE_SHA")" == 'commit' ]]
+          git merge-base --is-ancestor "$RELEASE_SHA" "$STAGING_HEAD"
+          git checkout --detach "$RELEASE_SHA"
+          [[ "$(git rev-parse HEAD)" == "$RELEASE_SHA" ]]
+          git diff --quiet && git diff --cached --quiet
+      - name: Gate regression tests, build and independent validation
+        shell: bash
+        working-directory: release-source
+        run: |
+          set -euo pipefail
+          test ! -e "$RUNNER_TEMP/vitrine-public"
+          python3 -B tests/test_release_vitrine.py
+          python3 -B scripts/build_vitrine.py "$RUNNER_TEMP/vitrine-public" --base-url "$PUBLIC_BASE"
+          python3 -B scripts/release_vitrine.py "$RUNNER_TEMP/vitrine-public" --base-url "$PUBLIC_BASE"
+          python3 -B scripts/test_vitrine_legal.py
+          node tests/test_vitrine_media_runtime.cjs
+          node tests/check_french_reader.cjs "$RUNNER_TEMP/vitrine-public"
+          node scripts/check_graph_consultation.mjs "$RUNNER_TEMP/vitrine-public"
+          (cd "$RUNNER_TEMP/vitrine-public" && sha256sum -c SHA256SUMS --quiet)
+          ACTUAL="$(sha256sum "$RUNNER_TEMP/vitrine-public/SHA256SUMS" | cut -d' ' -f1)"
+          if [[ -n "$EXPECTED_MANIFEST_SHA" && "$EXPECTED_MANIFEST_SHA" != "$ACTUAL" ]]; then
+            echo 'Build differs from reviewed manifest; do not publish.'
+            exit 1
+          fi
+          printf '## Recette vitrine\n- Source: `%s`\n- URL: `%s`\n- SHA256SUMS SHA256: `%s`\n- Requested publish: `%s`\n' \
+            "$RELEASE_SHA" "$PUBLIC_BASE" "$ACTUAL" "$PUBLISH" >> "$GITHUB_STEP_SUMMARY"
+      - name: Require existing Actions-based Pages publication source
+        if: inputs.publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Read only; never enable or modify Pages from a workflow.
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')" == 'workflow' ]] || {
+            echo 'Maël must select GitHub Actions in Settings / Pages before publishing.'
+            exit 1
+          }
+      - name: Package exact checked distribution (including .nojekyll)
+        if: inputs.publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The stock upload-pages-artifact v4 excludes dotfiles. Prepare its
+          # single artifact.tar payload explicitly so the manifest stays exact.
+          tar -cf "$RUNNER_TEMP/artifact.tar" -C "$RUNNER_TEMP/vitrine-public" .
+          python3 -B - "$RUNNER_TEMP/vitrine-public" "$RUNNER_TEMP/artifact.tar" <<'PY'
+          import hashlib, pathlib, sys, tarfile
+          root=pathlib.Path(sys.argv[1])
+          expected={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).digest()
+                    for p in root.rglob('*') if p.is_file()}
+          with tarfile.open(sys.argv[2], 'r:') as tar:
+              actual={}
+              for member in tar:
+                  if member.isdir(): continue
+                  name=member.name.removeprefix('./')
+                  assert member.isfile() and name not in actual and name in expected, name
+                  actual[name]=hashlib.sha256(tar.extractfile(member).read()).digest()
+          assert actual == expected and '.nojekyll' in actual, 'Pages archive differs from gated dist'
+          print(f'{len(actual)} exact validated files in artifact.tar')
+          PY
+      - name: Upload single validated Pages tar
+        if: inputs.publish
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2: used by official Pages uploader v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    # No release on dry run, skipped build, failed checks or wrong branch.
+    if: inputs.publish && needs.build.result == 'success' && github.event_name == 'workflow_dispatch' && github.repository == 'Elma-Landro/Website-Mael-Rolland.eth_V.1' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - name: Publish the verified Pages artifact
+        id: publication
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: github-pages
