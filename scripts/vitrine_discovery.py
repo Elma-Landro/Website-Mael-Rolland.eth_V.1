@@ -144,7 +144,7 @@ def update_head(html, page, pages, base, private):
         # home pages are kept; add it elsewhere on actual public pages.
         if not re.search(r'<link\b[^>]*rel="describedby"', head, re.I):
             head += '  <link rel="describedby" href="llms.txt" type="text/plain">\n'
-        if page in DESCRIPTIONS and not re.search(r'<meta\b[^>]*name=\x22description\x22', head, re.I):
+        if page in DESCRIPTIONS and not any(attrs(tag).get('name') == 'description' for tag in re.findall(r'<meta\b[^>]*>', head, re.I)):
             head += f'  <meta name=description content="{escape(DESCRIPTIONS[page], quote=True)}">\n'
         head = strip_meta(head, {"og:url", "twitter:url"})
         head += f'  <meta property="og:url" content="{url}">\n  <meta name="twitter:url" content="{url}">\n'
@@ -189,7 +189,11 @@ def apply_discovery(target, pages, paths, base, private):
         person.update(jobTitle="Chercheur en économie politique des cryptomonnaies",
                       description="Chercheur associé au CEMS (EHESS) étudiant les monnaies numériques, les infrastructures, les institutions et la gouvernance polycentrique.")
         snippet = '<script type="application/ld+json">\n' + json.dumps(person, ensure_ascii=False, indent=2) + '\n</script>\n'
-        fr.write_text(fr.read_text().replace("</head>", snippet + "</head>", 1))
+        def prior_person(match):
+            data = json.loads(match.group(2))
+            return "" if isinstance(data, dict) and data.get("@type") == "Person" else match.group(0)
+        french = re.sub(pattern, prior_person, fr.read_text(), flags=re.S)
+        fr.write_text(french.replace("</head>", snippet + "</head>", 1))
 
     (target / "sitemap.xml").write_text(sitemap_text(base, pages, extra))
     (target / "robots.txt").write_text(
@@ -197,7 +201,10 @@ def apply_discovery(target, pages, paths, base, private):
         "Sitemap: " + base + "/sitemap.xml\n")
     llms = target / "llms.txt"
     if {"legal.html", "legal-fr.html"} <= set(pages):
-        llms.write_text(llms.read_text() +
-                        "\n- [Mentions légales FR](legal-fr.html): informations légales et confidentialité.\n"
-                        "- [Legal information EN](legal.html): legal information and privacy.\n")
+        legal_lines = ("- [Mentions légales FR](legal-fr.html): informations légales et confidentialité.",
+                       "- [Legal information EN](legal.html): legal information and privacy.")
+        original = llms.read_text()
+        missing = [line for line in legal_lines if line not in original.splitlines()]
+        if missing:
+            llms.write_text(original.rstrip() + "\n\n" + "\n".join(missing) + "\n")
     paths.update({"sitemap.xml", "robots.txt", "llms.txt"})

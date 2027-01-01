@@ -8,10 +8,17 @@ import json
 from pathlib import Path
 import re
 import tempfile
+import sys
+from unittest.mock import patch
 from threading import Thread
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from build_vitrine import build, BASE
+from vitrine_discovery import apply_discovery, TEXT_FILES
 
 
 class Page(HTMLParser):
@@ -67,12 +74,15 @@ def check_public(root, base):
     internal = [x for x in re.findall(r"\]\(([^)]+)\)", llms)
                 if not urlsplit(x).scheme]
     assert all((root / urlsplit(x).path).exists() for x in internal)
+    assert len(internal) == len(set(internal))
+    assert all(base + "/" + name in urls for name in TEXT_FILES)
     for name in ("index.html", "index-fr.html"):
         page = Page(root / name)
         assert any(link.get("href") == "llms.txt" for _, link in page.links)
         raw = (root / name).read_text()
         person = json.loads(re.search(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', raw, re.S).group(1))
         assert person["@id"] == base + "/#mael-rolland"
+        assert raw.count('"@type": "Person"') == 1
     reader = Page(root / "lecteur.html")
     assert any(link.get("href") == "assets/MD/lecture.md" for _, link in reader.links)
     return internal, urls
@@ -122,6 +132,53 @@ def local_http(root, internal, urls, canonical):
                 thread.join()
 
 
+def check_regressions():
+    # Simulate interruption after staging starts, without touching an existing
+    # package or relying on a particular OS error.
+    with tempfile.TemporaryDirectory() as temp:
+        target = Path(temp) / "release"
+        def fail(staged, *_):
+            staged.mkdir()
+            (staged / "partial").touch()
+            raise OSError("test failure")
+        with patch("build_vitrine.assemble", side_effect=fail):
+            try:
+                build(target, BASE, False, False)
+            except OSError:
+                pass
+            else:
+                raise AssertionError("Expected simulated failure")
+        assert not target.exists() and not list(Path(temp).iterdir())
+        def succeed(staged, base, compress, offline, private):
+            assert private
+            staged.mkdir()
+            (staged / "complete").touch()
+        with patch("build_vitrine.assemble", side_effect=succeed):
+            build(target, BASE, False, False, preview_url="https://review.chatgpt.site")
+        assert (target / "complete").exists()
+
+    # Repeat discovery with legal pages present and ensure index/structured
+    # data have exactly one copy, even when rerunning within an assembly.
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        for name in TEXT_FILES:
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        pages = {"index.html", "index-fr.html", "legal.html", "legal-fr.html"}
+        for name in pages:
+            html = '<html><head></head><body></body></html>'
+            if name == "index.html":
+                html = html.replace("</head>", '<script type="application/ld+json">{"@type":"Person"}</script></head>')
+            (root / name).write_text(html)
+        (root / "llms.txt").write_text("# Maël Rolland\n")
+        for _ in range(2):
+            apply_discovery(root, pages, set(), BASE, False)
+        assert (root / "llms.txt").read_text().count("](legal.html)") == 1
+        assert (root / "llms.txt").read_text().count("](legal-fr.html)") == 1
+        assert (root / "index-fr.html").read_text().count('"@type": "Person"') == 1
+
+
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("public", type=Path)
@@ -129,6 +186,7 @@ if __name__ == "__main__":
     cli.add_argument("--base-url", default="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1")
     cli.add_argument("--http", action="store_true", help="Also test nested-path local HTTP")
     args = cli.parse_args()
+    check_regressions()
     internal, urls = check_public(args.public, args.base_url.rstrip("/"))
     check_private(args.private)
     if args.http:

@@ -8,9 +8,10 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
-from vitrine_discovery import apply_discovery, private_site
+from vitrine_discovery import apply_discovery, private_site, TEXT_FILES
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("404 collaborate contact crisis curriculum cv index observatoire "
@@ -95,14 +96,29 @@ if (location.protocol === 'file:') {
         init += '<script src="offline-'+('reader' if name == 'lecteur.html' else 'stories')+'.js"></script>'
         page.write_text(text.replace('<script src=',init+'<script src=',1))
 
-def build(target, base, compress, offline, private_preview=False):
+def build(target, base, compress, offline, private_preview=False, preview_url=None):
     if target.exists():
         raise SystemExit("Choose a new output directory. Nothing overwritten.")
     if not re.fullmatch(r"https://[a-zA-Z0-9._/-]+", base):
         raise SystemExit("Use an HTTPS site URL without query or fragment.")
     if compress and not shutil.which("magick"):
         raise SystemExit("Install ImageMagick or omit --small-icons.")
-    private_preview = private_site(base, private_preview)
+    # A separate review-host URL always denotes a private build, even
+    # when the canonical public base remains unchanged.
+    if preview_url and not urlsplit(preview_url).hostname:
+        raise SystemExit("Use a complete preview URL.")
+    private_preview = private_site(base, private_preview or bool(preview_url))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f".{target.name}-", dir=target.parent) as temp:
+        staged = Path(temp) / "release"
+        assemble(staged, base, compress, offline, private_preview)
+        if target.exists():
+            raise SystemExit("Choose a new output directory. Nothing overwritten.")
+        staged.rename(target)
+    print(f"Completed package: {target}")
+
+
+def assemble(target, base, compress, offline, private_preview):
     paths = set(FILES)
     pages = {f"{p}{suffix}.html" for p in PAGES for suffix in ("", "-fr")}
     pages.update(f"{p}.html" for p in ONE)
@@ -151,8 +167,9 @@ def build(target, base, compress, offline, private_preview=False):
         raise ValueError("Check official thesis PDF")
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
     urls = {e.text.removeprefix(BASE+"/") for e in sitemap.findall("{*}url/{*}loc")}
-    if urls != pages - {"404.html","404-fr.html"}:
-        raise ValueError(f"Review sitemap: {urls ^ pages}")
+    expected = (pages - {"404.html","404-fr.html"}) | set(TEXT_FILES)
+    if urls != expected:
+        raise ValueError(f"Review sitemap: {urls ^ expected}")
     # Public document hashes must agree with the files actually linked.
     for name in ("curriculum", "cv", "these", "soutenance"):
         for suffix in ("", "-fr"):
@@ -191,5 +208,6 @@ if __name__ == "__main__":
     cli.add_argument("--offline",action="store_true",help="Include the file:// preview data adapter")
     cli.add_argument("--private-preview", action="store_true",
                      help="Exclude machine indexes and set noindex + robots disallow for private review")
+    cli.add_argument("--preview-url", help="Actual review hosting URL; automatically enables private preview")
     args=cli.parse_args()
-    build(args.output.resolve(),args.base_url.rstrip("/"),args.small_icons,args.offline,args.private_preview)
+    build(args.output.resolve(),args.base_url.rstrip("/"),args.small_icons,args.offline,args.private_preview,args.preview_url)

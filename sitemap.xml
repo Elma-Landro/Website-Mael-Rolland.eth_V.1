@@ -1,6 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/00_introduction.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/00_introduction_EN.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/01_chapitre_I.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/01_chapitre_I_EN.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/02_chapitre_II.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/02_chapitre_II_EN.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/03_chapitre_III.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/03_chapitre_III_EN.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/04_conclusion.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/04_conclusion_EN.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/05_glossaire_annexes.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/05_glossary_EN.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/06_resume.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/07_bibliographie.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/MD/lecture.md</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf</loc>
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/pdf/ROLLAND_Mael_These_Complete.pdf</loc>
+  </url>
+  <url>
     <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/atelier.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/workshop.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/atelier.html" />

@@ -138,6 +138,14 @@ jobs:
       - name: Cycle de vie des patchs candidats = mesure du graphe
         run: python3 scripts/build_patch_lifecycle_status.py --check
 
+      - name: Assemblage et découverte de la vitrine
+        run: |
+          python3 scripts/build_vitrine.py "$RUNNER_TEMP/vitrine-public"
+          python3 scripts/build_vitrine.py "$RUNNER_TEMP/vitrine-prive" --preview-url https://review.chatgpt.site
+          python3 tests/check_vitrine_discovery.py "$RUNNER_TEMP/vitrine-public" "$RUNNER_TEMP/vitrine-prive" --http
+          (cd "$RUNNER_TEMP/vitrine-public" && sha256sum -c SHA256SUMS --quiet)
+          (cd "$RUNNER_TEMP/vitrine-prive" && sha256sum -c SHA256SUMS --quiet)
+
       - name: Recapitulatif
         if: always()
         run: |
