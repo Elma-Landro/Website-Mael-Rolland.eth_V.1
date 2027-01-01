@@ -26,10 +26,9 @@ les PDF et leurs aperçus ne sont pas modifiés par cette étape.
 ## Validation humaine indispensable avant toute diffusion
 
 - Examiner les documents publics, y compris les justificatifs et leurs
-  métadonnées, ainsi que les liens et contenus incorporés. Corriger la
-  mention de la soutenance du 21 décembre 2026 dans les deux CV CNU publics
-  à partir de leurs sources éditables, sans altérer les pièces déposées.
-  Regénérer les aperçus et les empreintes des copies publiques.
+  métadonnées, ainsi que les liens et contenus incorporés. Les deux CV CNU publics indiquent désormais la participation effective et
+  la soutenance tenue le 21 décembre 2026. Vérifier les copies publiques et
+  leurs aperçus actualisés ; les pièces déposées ne sont pas modifiées.
 - Arbitrer les données et citations du graphe, les extraits vérifiables et
   le périmètre de consultation. Le JSON complet v115 est encore nécessaire
   au lecteur et figure dans le candidat. Ne pas publier ce candidat tant
