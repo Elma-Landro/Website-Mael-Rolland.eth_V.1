@@ -1,209 +1,151 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
-  <!-- Main Pages -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index-fr.html" />
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/atelier.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/workshop.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/atelier.html" />
   </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index.html" />
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- Academic & Professional -->
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum-fr.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv-fr.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these-fr.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/lecteur.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/graphe.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Publications & Research -->
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks-fr.html" />
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks.html" />
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Collaboration & Workshops -->
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate-fr.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <url>
     <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate-fr.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate-fr.html" />
   </url>
-
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/atelier.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate-fr.html" />
   </url>
-
-  <!-- Contact & Lab -->
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/contact.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/contact-fr.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <url>
     <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/contact-fr.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/contact.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/contact-fr.html" />
   </url>
-
-  <!-- Analysis & Tools -->
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/crisis.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/crisis-fr.html" />
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/contact.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/contact-fr.html" />
   </url>
-
   <url>
     <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/crisis-fr.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/crisis.html" />
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-
-  <!-- Technical -->
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/sitemap.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/plan-du-site.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/plan-du-site.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/sitemap.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-
-  <!-- Pages ajoutees : presentes dans le depot, absentes du sitemap -->
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-fr.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/crisis-fr.html" />
   </url>
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/crisis.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/crisis.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/crisis-fr.html" />
   </url>
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition-fr.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum-fr.html" />
   </url>
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/curriculum-fr.html" />
   </url>
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe-fr.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv-fr.html" />
   </url>
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe.html" />
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/cv-fr.html" />
   </url>
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/workshop.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/graphe.html</loc>
   </url>
-
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/observatoire.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/observatoire-fr.html" />
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/index.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/lecteur.html</loc>
   </url>
   <url>
     <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/observatoire-fr.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/observatoire.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/observatoire-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/observatoire.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/observatoire.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/observatoire-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/plan-du-site.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/sitemap.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/plan-du-site.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/rare-pepe-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/sitemap.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/sitemap.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/plan-du-site.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-edition-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/soutenance-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/talks-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these-fr.html" />
+  </url>
+  <url>
+    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/workshop.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/workshop.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/atelier.html" />
   </url>
 </urlset>

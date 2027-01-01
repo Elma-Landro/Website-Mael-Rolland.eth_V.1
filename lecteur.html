@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Au-delà des codes — Lecteur de thèse</title>
+<link rel="alternate" type="text/markdown" href="assets/MD/lecture.md" title="Index Markdown FR/EN">
 
 
 <script src="assets/vendor/cytoscape.min.js"></script>
@@ -1053,13 +1054,14 @@ body::before {
   <!-- Reader -->
   <main class="reader-col" id="reader-col">
     <div class="reader-source" id="reader-source">
+      <a href="assets/MD/lecture.md">Textes Markdown FR/EN</a>
       <a href="assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf" hreflang="en" target="_blank" rel="noopener">English translation · PDF</a>
       <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf" target="_blank" rel="noopener">Thèse originale · PDF</a>
       <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=342" target="_blank" rel="noopener">Bibliographie</a>
       <a href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=393" target="_blank" rel="noopener">Annexes</a>
     </div>
     <div class="reader-content" id="reader-content" lang="fr">
-      <noscript>Le lecteur utilise JavaScript. Le texte intégral est accessible dans le PDF ci-dessus.</noscript>
+      <noscript>Le lecteur utilise JavaScript. Les textes français et anglais restent accessibles directement depuis l’index Markdown ou les PDF ci-dessus.</noscript>
     </div>
   </main>
 
@@ -2060,6 +2062,7 @@ function updateReaderSource(def) {
     a.rel = 'noopener';
     source.appendChild(a);
   };
+  add("assets/MD/lecture.md", "Index Markdown FR/EN", "fr");
   if (en) {
     const notice = document.createElement('span');
     notice.className = 'translation';

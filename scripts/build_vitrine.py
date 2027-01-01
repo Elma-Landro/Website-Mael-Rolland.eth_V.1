@@ -10,6 +10,7 @@ import shutil
 import subprocess
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
+from vitrine_discovery import apply_discovery, private_site
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("404 collaborate contact crisis curriculum cv index observatoire "
@@ -21,7 +22,7 @@ grc20-these-mael-rolland-v115.json narrative-anchors.json
 section-headings-map.json section_entities_map.json section_overrides.json
 favicon_16x16.png favicon_32x32.png assets/Mael_Rolland_CV_Court2026.html
 assets/MD/lecture.md assets/MD/05_glossary_EN.md assets/MD/05_glossaire_annexes.md assets/MD/06_resume.md
-assets/MD/07_bibliographie.md assets/MD/style.css LICENSE""".split()
+assets/MD/07_bibliographie.md assets/MD/style.css LICENSE robots.txt llms.txt""".split()
 CHAPTERS = "00_introduction 01_chapitre_I 02_chapitre_II 03_chapitre_III 04_conclusion".split()
 BASE = "https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1"
 FORBIDDEN = ("05_glossary_appendix_en.md", "CV_Mael_Rolland.pdf")
@@ -94,13 +95,14 @@ if (location.protocol === 'file:') {
         init += '<script src="offline-'+('reader' if name == 'lecteur.html' else 'stories')+'.js"></script>'
         page.write_text(text.replace('<script src=',init+'<script src=',1))
 
-def build(target, base, compress, offline):
+def build(target, base, compress, offline, private_preview=False):
     if target.exists():
         raise SystemExit("Choose a new output directory. Nothing overwritten.")
     if not re.fullmatch(r"https://[a-zA-Z0-9._/-]+", base):
         raise SystemExit("Use an HTTPS site URL without query or fragment.")
     if compress and not shutil.which("magick"):
         raise SystemExit("Install ImageMagick or omit --small-icons.")
+    private_preview = private_site(base, private_preview)
     paths = set(FILES)
     pages = {f"{p}{suffix}.html" for p in PAGES for suffix in ("", "-fr")}
     pages.update(f"{p}.html" for p in ONE)
@@ -166,13 +168,14 @@ def build(target, base, compress, offline):
         source, dest = ROOT / path, target / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         if path in pages or path=="sitemap.xml":
-            dest.write_text(source.read_text().replace(BASE, base))
+            dest.write_text(source.read_text().replace(BASE, BASE if private_preview else base))
         elif compress and path.startswith("assets/icons/") and source.suffix.lower() in {".png",".jpg"}:
             subprocess.run(["magick",str(source),"-thumbnail","192x192>","-strip",str(dest)],check=True)
             if dest.stat().st_size>source.stat().st_size:
                 shutil.copyfile(source,dest)
         else:
             shutil.copyfile(source,dest)
+    apply_discovery(target, pages, paths, base, private_preview)
     if offline:
         offline_reader(target, paths)
     (target / "SHA256SUMS").write_text("".join(
@@ -186,5 +189,7 @@ if __name__ == "__main__":
     cli.add_argument("--base-url",default=BASE)
     cli.add_argument("--small-icons",action="store_true",help="Resize UI icons in the output only (ImageMagick)")
     cli.add_argument("--offline",action="store_true",help="Include the file:// preview data adapter")
+    cli.add_argument("--private-preview", action="store_true",
+                     help="Exclude machine indexes and set noindex + robots disallow for private review")
     args=cli.parse_args()
-    build(args.output.resolve(),args.base_url.rstrip("/"),args.small_icons,args.offline)
+    build(args.output.resolve(),args.base_url.rstrip("/"),args.small_icons,args.offline,args.private_preview)
