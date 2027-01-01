@@ -1,0 +1,1468 @@
+{
+  "pdf_sha256": "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652",
+  "headings": [
+    {
+      "chapter": "00_introduction",
+      "printed_page": 15,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 1,
+      "reader_key": "",
+      "title": "I N T R O D U C T I O N  G É N É R A L E",
+      "tracked_title": true
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 17,
+      "first_line": 33,
+      "last_line": 33,
+      "level": 1,
+      "reader_key": "intro_A",
+      "title": "A. LA GOUVERNANCE DES CM : CONSTRUCTION DE NOTRE OBJET DE RECHERCHE"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 18,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 2,
+      "reader_key": "intro_A_1",
+      "title": "1) Un intérêt pour la monnaie et les « Objets Monétaires Non Identifiés »"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 19,
+      "first_line": 23,
+      "last_line": 23,
+      "level": 2,
+      "reader_key": "intro_A_2",
+      "title": "2) La controverse sur le caractère monétaire des cryptomonnaies"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 21,
+      "first_line": 14,
+      "last_line": 15,
+      "level": 2,
+      "reader_key": "intro_A_3",
+      "title": "3) Révéler l’« indicible » gouvernance des CM contre les prétentions libérales technicistes"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 24,
+      "first_line": 15,
+      "last_line": 16,
+      "level": 1,
+      "reader_key": "intro_B",
+      "title": "B. LA GOUVERNANCE DES CM DÉVOILÉE PAR LEURS CRISES : UN INSTITUTIONNALISME ARTICULÉ À UNE SOCIOLOGIE DES SCIENCES ET TECHNIQUES"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 24,
+      "first_line": 25,
+      "last_line": 25,
+      "level": 2,
+      "reader_key": "intro_B_1",
+      "title": "1) L’institutionnalisme monétaire pour caractériser les CM comme monnaies"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 25,
+      "first_line": 11,
+      "last_line": 11,
+      "level": 3,
+      "reader_key": "intro_B_1a",
+      "title": "Notre insatisfaction vis-à-vis de la théorie monétaire dominante"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 27,
+      "first_line": 6,
+      "last_line": 6,
+      "level": 3,
+      "reader_key": "intro_B_1b",
+      "title": "Analyser le phénomène monétaire sans l’amputer : un institutionnalisme premier"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 28,
+      "first_line": 28,
+      "last_line": 28,
+      "level": 2,
+      "reader_key": "intro_B_2",
+      "title": "2) Gouvernance des CM : perspectives sociologiques"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 29,
+      "first_line": 2,
+      "last_line": 2,
+      "level": 3,
+      "reader_key": "intro_B_2a",
+      "title": "Anthropologie, ethnographie et sociologie de la monnaie : l’empirie des usages"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 30,
+      "first_line": 12,
+      "last_line": 12,
+      "level": 3,
+      "reader_key": "intro_B_2b",
+      "title": "Au-delà des « boîtes noires » : les CM, des infrastructures « sans coutures »"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 32,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 2,
+      "reader_key": "intro_B_3",
+      "title": "3) La gouvernance de Bitcoin et d’Ethereum dévoilée par leurs crises"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 32,
+      "first_line": 5,
+      "last_line": 5,
+      "level": 3,
+      "reader_key": "intro_B_3a",
+      "title": "Les fonctions heuristiques et herméneutiques des « crises »"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 33,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "intro_B_3b",
+      "title": "Du périmètre de nos terrains : deux crises différenciées touchant Bitcoin et Ethereum"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 34,
+      "first_line": 11,
+      "last_line": 11,
+      "level": 1,
+      "reader_key": "intro_C",
+      "title": "C. UNE DÉMARCHE ETHNOGRAPHIQUE, POUR UN TERRAIN D'ENQUÊTE MULTI-NIVEAU"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 34,
+      "first_line": 21,
+      "last_line": 21,
+      "level": 2,
+      "reader_key": "intro_C_1",
+      "title": "1) Enquêter sur la gouvernance des CM : contraintes et enjeux"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 34,
+      "first_line": 28,
+      "last_line": 28,
+      "level": 3,
+      "reader_key": "intro_C_1a",
+      "title": "Enjeux méthodologiques"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 36,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "intro_C_1b",
+      "title": "La relation enquêteur-enquêtés"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 39,
+      "first_line": 31,
+      "last_line": 31,
+      "level": 2,
+      "reader_key": "intro_C_2",
+      "title": "2) Stratégie d’accès et matériaux de terrain récoltés"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 43,
+      "first_line": 0,
+      "last_line": 1,
+      "level": 3,
+      "reader_key": "intro_C_2a",
+      "title": "La face « en ligne » des CM : d’une entrée par voie de recherche documentaire au saut de l’« immersion participante »"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 43,
+      "first_line": 2,
+      "last_line": 3,
+      "level": 4,
+      "reader_key": "intro_C_2b",
+      "title": "« Creuser au fond du terrier » : les recherches documentaires, une source essentielle de connaissance de ce champ"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 44,
+      "first_line": 8,
+      "last_line": 8,
+      "level": 4,
+      "reader_key": "intro_C_2c",
+      "title": "S’approcher des acteurs non humains : des immersions participantes nombreuses et « fructueuses »"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 46,
+      "first_line": 2,
+      "last_line": 2,
+      "level": 3,
+      "reader_key": "intro_C_2d",
+      "title": "L’envers « hors ligne » : au contact des acteurs par observations et entretiens"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 46,
+      "first_line": 3,
+      "last_line": 4,
+      "level": 4,
+      "reader_key": "intro_C_2e",
+      "title": "Observations participantes d’évènement hors ligne : premiers contacts en présence d’acteurs humains"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 46,
+      "first_line": 29,
+      "last_line": 29,
+      "level": 4,
+      "reader_key": "intro_C_2f",
+      "title": "Entretiens"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 47,
+      "first_line": 21,
+      "last_line": 21,
+      "level": 1,
+      "reader_key": "intro_D",
+      "title": "D. OBJECTIFS, APPORTS ET ORGANISATION GÉNÉRALE DE LA THÈSE"
+    },
+    {
+      "chapter": "00_introduction",
+      "printed_page": 51,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 1,
+      "reader_key": "intro_E",
+      "title": "E. DÉCLARATION D’INTÉRÊTS"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 52,
+      "first_line": 0,
+      "last_line": 2,
+      "level": 1,
+      "reader_key": "",
+      "title": "C H A P I T R E  I  -  L ’ É M E R G E N C E  D U  P H É N O M È N E  D E S C R Y P T O M O N N A I E S  ( C M )  :  B I T C O I N  E T  E T H E R E U M C O M M E  I N F R A S T R U C T U R E S  S O C I O T E C H N I Q U E S",
+      "tracked_title": true
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 55,
+      "first_line": 38,
+      "last_line": 38,
+      "level": 1,
+      "reader_key": "I.1",
+      "title": "I.1 QUAND BITCOIN DÉFINIT SON MONDE… : L’ALOI POLITIQUE D’UNE CM PIONNIÈRE"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 58,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 2,
+      "reader_key": "I.1.1",
+      "title": "I.1.1 Du terreau matériel et idéel aux racines de Bitcoin"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 59,
+      "first_line": 9,
+      "last_line": 9,
+      "level": 3,
+      "reader_key": "",
+      "title": "Une monnaie frappée au coin de philosophies politiques et d’expériences pratiques"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 65,
+      "first_line": 12,
+      "last_line": 12,
+      "level": 3,
+      "reader_key": "",
+      "title": "Une création hétérodoxe, entre recherche académique et recherche appliquée"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 68,
+      "first_line": 28,
+      "last_line": 28,
+      "level": 2,
+      "reader_key": "I.1.2",
+      "title": "I.1.2 Bitcoin : une chimère théorico-pratique très politique"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 69,
+      "first_line": 2,
+      "last_line": 2,
+      "level": 3,
+      "reader_key": "",
+      "title": "Des composants sociotechniques anciens singulièrement recomposés"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 73,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "L’usage de la PoW : un « jeu » d’incitations très politique"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 78,
+      "first_line": 18,
+      "last_line": 18,
+      "level": 2,
+      "reader_key": "I.1.3",
+      "title": "I.1.3 Le fonctionnement de Bitcoin suivant le script original de Nakamoto"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 80,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "Production individuelle d’une transaction* Bitcoin"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 80,
+      "first_line": 6,
+      "last_line": 6,
+      "level": 4,
+      "reader_key": "",
+      "title": "(0) Les Préalables : disposer d’un portefeuille et d’UCN"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 80,
+      "first_line": 29,
+      "last_line": 29,
+      "level": 4,
+      "reader_key": "",
+      "title": "(1) Créer et diffuser une transaction* Bitcoin"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 81,
+      "first_line": 15,
+      "last_line": 15,
+      "level": 3,
+      "reader_key": "",
+      "title": "Production collective d’un consensus sur un registre transactionnel commun"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 82,
+      "first_line": 0,
+      "last_line": 1,
+      "level": 4,
+      "reader_key": "",
+      "title": "(2)  Le traitement distribué des transactions* par « minage » : vérification, ordonnancement, production et diffusion d’un enregistrement candidat* valide"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 82,
+      "first_line": 22,
+      "last_line": 22,
+      "level": 4,
+      "reader_key": "",
+      "title": "(3)  Vérification et intégration d’un bloc candidat valide dans le registre canonique commun"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 83,
+      "first_line": 13,
+      "last_line": 13,
+      "level": 4,
+      "reader_key": "",
+      "title": "(3 bis) Réorganisation de l’historique, Fork de chain et bloc orphelin"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 84,
+      "first_line": 17,
+      "last_line": 17,
+      "level": 1,
+      "reader_key": "I.2",
+      "title": "I.2 QUAND LE « MONDE REDÉFINIT » BITCOIN DE MANIÈRE CARNAVALESQUE"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 89,
+      "first_line": 18,
+      "last_line": 18,
+      "level": 2,
+      "reader_key": "I.2.1",
+      "title": "I.2.1 Un développement infrastructurel au-delà du protocole Bitcoin"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 89,
+      "first_line": 24,
+      "last_line": 24,
+      "level": 3,
+      "reader_key": "",
+      "title": "La phase de « preuve de concept » (de juillet 2008 à mars 2012)"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 93,
+      "first_line": 2,
+      "last_line": 2,
+      "level": 3,
+      "reader_key": "",
+      "title": "La phase de « péché » (d’avril 2012 à octobre 2013)"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 96,
+      "first_line": 14,
+      "last_line": 14,
+      "level": 3,
+      "reader_key": "",
+      "title": "La phase de « maturation » (de novembre de 2013 à aujourd’hui)"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 100,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 2,
+      "reader_key": "I.2.2",
+      "title": "I.2.1 Un protocole débordé de « carnavalesques » improvisations d’acteurs"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 100,
+      "first_line": 24,
+      "last_line": 25,
+      "level": 3,
+      "reader_key": "",
+      "title": "Des renégociations pratiques : réintermédiation de l’accès à Bitcoin et de l’activité de traitement des transactions…"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 106,
+      "first_line": 12,
+      "last_line": 12,
+      "level": 3,
+      "reader_key": "",
+      "title": "Un protocole Bitcoin qui s’adapte : des régulations transactionnelles très politiques"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 109,
+      "first_line": 23,
+      "last_line": 24,
+      "level": 1,
+      "reader_key": "I.3",
+      "title": "I.3 ETHEREUM : UNE RUPTURE ASSUMÉE D’AVEC BITCOIN ET LES PREMIERS ALTCOINS"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 111,
+      "first_line": 10,
+      "last_line": 10,
+      "level": 2,
+      "reader_key": "I.3.1",
+      "title": "I.3.1 De la constellation des Altcoins : construire « sur » ou « à côté » de Bitcoin"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 111,
+      "first_line": 24,
+      "last_line": 24,
+      "level": 3,
+      "reader_key": "",
+      "title": "« Namecoin », entre complémentarité et indépendance vis-à-vis de Bitcoin"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 114,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "Des CM qui s’émancipent de plus en plus de l’architecture Bitcoin"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 118,
+      "first_line": 21,
+      "last_line": 21,
+      "level": 3,
+      "reader_key": "",
+      "title": "Guerre des « métaprotocoles » : modifier Bitcoin pour en interdire certains usages"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 123,
+      "first_line": 7,
+      "last_line": 7,
+      "level": 2,
+      "reader_key": "I.3.2",
+      "title": "I.3.2 Ethereum : continuité et rupture d'avec Bitcoin et les expériences passées"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 123,
+      "first_line": 29,
+      "last_line": 29,
+      "level": 3,
+      "reader_key": "",
+      "title": "Ethereum : une conception par des insiders reconnus de l’écosystème des CM"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 125,
+      "first_line": 18,
+      "last_line": 18,
+      "level": 3,
+      "reader_key": "",
+      "title": "Ethereum : une synthèse matérielle et idéelle critique des expériences passées"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 128,
+      "first_line": 17,
+      "last_line": 17,
+      "level": 2,
+      "reader_key": "I.3.3",
+      "title": "I.3.3 Ethereum, des recompositions d’alliances contre les rigidités de Bitcoin"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 128,
+      "first_line": 25,
+      "last_line": 25,
+      "level": 3,
+      "reader_key": "",
+      "title": "Ethereum : des arbitrages sociotechniques différenciés"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 131,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "Ethereum contre Bitcoin ? Emprunts et différences de fonctionnement"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 134,
+      "first_line": 29,
+      "last_line": 29,
+      "level": 3,
+      "reader_key": "",
+      "title": "Ethereum : des réformes du consensus et du monnayage en forme de révolution"
+    },
+    {
+      "chapter": "01_chapitre_I",
+      "printed_page": 140,
+      "first_line": 4,
+      "last_line": 4,
+      "level": 2,
+      "reader_key": "I.4",
+      "title": "I.4 CONCLUSION DU CHAPITRE I"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 142,
+      "first_line": 0,
+      "last_line": 2,
+      "level": 1,
+      "reader_key": "",
+      "title": "C H A P I T R E  I I  -  D É P A S S E R  L A  C O N T R O V E R S E D U  S T A T U T  M O N É T A I R E  D E S  C M  P A R  U N I N S T I T U T I O N N A L I S M E  I N T É R E S S É  A U X  U S A G E S",
+      "tracked_title": true
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 147,
+      "first_line": 2,
+      "last_line": 3,
+      "level": 1,
+      "reader_key": "II.1",
+      "title": "II.1 « LES CM NE SONT PAS MONNAIE ! » : ARGUMENTS CONTRE LE CARACTÈRE MONÉTAIRE DES CM"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 148,
+      "first_line": 12,
+      "last_line": 12,
+      "level": 2,
+      "reader_key": "II.1.1",
+      "title": "II.1.1 La critique des CM depuis les grands courants de théorie monétaire"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 148,
+      "first_line": 24,
+      "last_line": 24,
+      "level": 3,
+      "reader_key": "",
+      "title": "Les critiques instrumentales fondées sur des fonctions monétaires canoniques"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 151,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "Une monnaie « créature de l’État » : les critiques nominalistes et chartalistes"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 154,
+      "first_line": 17,
+      "last_line": 18,
+      "level": 2,
+      "reader_key": "II.1.2",
+      "title": "II.1.2 Les CM comme épreuve d’explicitation de l’argent : des « monstres monétaires » difficilement qualifiables"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 154,
+      "first_line": 43,
+      "last_line": 43,
+      "level": 3,
+      "reader_key": "",
+      "title": "Des objets non couverts par les catégories juridiques et empiriques de la monnaie"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 156,
+      "first_line": 11,
+      "last_line": 11,
+      "level": 3,
+      "reader_key": "",
+      "title": "Statut règlementaire des CM : non-qualification, disqualification et requalification"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 160,
+      "first_line": 12,
+      "last_line": 13,
+      "level": 1,
+      "reader_key": "II.2",
+      "title": "II.2 « POURTANT, ELLES FONT MONNAIE » ! À L’AUNE D’UN NOMINALISME « NON ÉTATISTE » ATTENTIF AUX USAGES"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 161,
+      "first_line": 30,
+      "last_line": 30,
+      "level": 2,
+      "reader_key": "II.2.1",
+      "title": "II.2.1 Des chimères monétaires inédites, reléguées à des usages spéculatifs"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 162,
+      "first_line": 2,
+      "last_line": 2,
+      "level": 3,
+      "reader_key": "",
+      "title": "Les CM : des chimères monétaires inédites… de mauvais aloi"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 163,
+      "first_line": 5,
+      "last_line": 5,
+      "level": 3,
+      "reader_key": "",
+      "title": "Des critiques paradoxales et syncrétiques, confinant les CM au rôle d’actif financier"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 165,
+      "first_line": 28,
+      "last_line": 29,
+      "level": 2,
+      "reader_key": "II.2.2",
+      "title": "II.2.2 L’Institutionnalisme Monétaire Francophone : un nominalisme non étatique, apte à contenir les CM"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 167,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "Au-delà de la monnaie, l’argent : questionner la monétisation à l’aune des usages"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 168,
+      "first_line": 24,
+      "last_line": 25,
+      "level": 3,
+      "reader_key": "",
+      "title": "La monnaie comme système de paiement : monétisation et liquidité de dettes hétérogènes"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 170,
+      "first_line": 8,
+      "last_line": 8,
+      "level": 3,
+      "reader_key": "",
+      "title": "La monnaie à l’épreuve : quand dettes, confiance et souveraineté se confrontent"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 173,
+      "first_line": 2,
+      "last_line": 3,
+      "level": 2,
+      "reader_key": "II.2.3",
+      "title": "II.2.3 Au-delà des critiques instrumentales et chartalistes : des CM ni unitaires, ni exclusives"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 173,
+      "first_line": 41,
+      "last_line": 41,
+      "level": 3,
+      "reader_key": "",
+      "title": "L’irréductible hétérogénéité des monnaies d’hier et d’aujourd’hui"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 175,
+      "first_line": 26,
+      "last_line": 26,
+      "level": 3,
+      "reader_key": "",
+      "title": "Monnaies nationales et monnaies parallèles, un espace monétaire toujours contesté"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 177,
+      "first_line": 11,
+      "last_line": 11,
+      "level": 3,
+      "reader_key": "",
+      "title": "Des cryptomonnaies parallèles : usages monétaires des UCN BTC et ETH"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 177,
+      "first_line": 29,
+      "last_line": 29,
+      "level": 4,
+      "reader_key": "",
+      "title": "L’impérieuse mise en forme des UCN BTC et ETH"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 179,
+      "first_line": 31,
+      "last_line": 31,
+      "level": 4,
+      "reader_key": "",
+      "title": "Usage en compte et en paiement"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 182,
+      "first_line": 27,
+      "last_line": 27,
+      "level": 4,
+      "reader_key": "",
+      "title": "De l’usage - non monétaire - en réserve de valeur"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 185,
+      "first_line": 28,
+      "last_line": 28,
+      "level": 1,
+      "reader_key": "II.3",
+      "title": "II.3 AU-DELÀ DE LA REVENDICATION D’UNE ABSENCE DE GOUVERNANCE !"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 186,
+      "first_line": 28,
+      "last_line": 29,
+      "level": 2,
+      "reader_key": "II.3.1",
+      "title": "II.3.1 D’un concept de gouvernance problématique à la problématique de la gouvernance des CM"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 187,
+      "first_line": 3,
+      "last_line": 3,
+      "level": 3,
+      "reader_key": "",
+      "title": "Du concept de gouvernance et de sa polysémie : un concept normatif premier"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 188,
+      "first_line": 35,
+      "last_line": 35,
+      "level": 3,
+      "reader_key": "",
+      "title": "Retournement positif du concept : réintégrer le pouvoir et la politique"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 190,
+      "first_line": 42,
+      "last_line": 43,
+      "level": 2,
+      "reader_key": "II.3.2",
+      "title": "II.3.2 Quand les CM réactivent un débat monétaire ancien : conflit symbolique et matériel autour de la « bonne » gouvernance des CM"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 191,
+      "first_line": 28,
+      "last_line": 29,
+      "level": 3,
+      "reader_key": "",
+      "title": "De la bonne monnaie à la bonne gouvernance : une approche normative partagée par les coiners et leurs détracteurs"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 192,
+      "first_line": 4,
+      "last_line": 4,
+      "level": 4,
+      "reader_key": "",
+      "title": "De la « règle contre la discrétion » à la « discrétion-contrainte »"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 194,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 4,
+      "reader_key": "",
+      "title": "Les CM : une radicalisation théorique et pratique de la règle ?"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 195,
+      "first_line": 23,
+      "last_line": 23,
+      "level": 3,
+      "reader_key": "",
+      "title": "Une opposition quant à la « bonne » gouvernance des CM"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 196,
+      "first_line": 8,
+      "last_line": 8,
+      "level": 4,
+      "reader_key": "",
+      "title": "Pour les coiners : une absence de gouvernance, marque d’une monnaie absolument « bonne »"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 197,
+      "first_line": 17,
+      "last_line": 18,
+      "level": 4,
+      "reader_key": "",
+      "title": "Pour les professionnels de l’argent : une absence de gouvernance, marque d’une monnaie absolument « mauvaise »"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 199,
+      "first_line": 24,
+      "last_line": 24,
+      "level": 3,
+      "reader_key": "",
+      "title": "Les autorités monétaires et leurs capacités de régulation en péril ?"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 202,
+      "first_line": 19,
+      "last_line": 20,
+      "level": 2,
+      "reader_key": "II.3.3",
+      "title": "II.3.3 Caractériser la gouvernance des CM hors normativité en surplomb : enjeu théorique et pratique d’un éclaircissement catégoriel primordial"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 203,
+      "first_line": 32,
+      "last_line": 32,
+      "level": 3,
+      "reader_key": "",
+      "title": "Communautés hétérogènes, controverses, gouvernance duale et polycentrique"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 210,
+      "first_line": 38,
+      "last_line": 38,
+      "level": 3,
+      "reader_key": "",
+      "title": "Une anarchie catégorielle problématique"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 212,
+      "first_line": 34,
+      "last_line": 34,
+      "level": 3,
+      "reader_key": "",
+      "title": "Caractériser la gouvernance des CM : une voie de remise en ordre ?"
+    },
+    {
+      "chapter": "02_chapitre_II",
+      "printed_page": 216,
+      "first_line": 28,
+      "last_line": 28,
+      "level": 1,
+      "reader_key": "II.4",
+      "title": "II.4 CONCLUSION DU CHAPITRE II"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 220,
+      "first_line": 0,
+      "last_line": 2,
+      "level": 1,
+      "reader_key": "",
+      "title": "C H A P I T R E  I I I  -  A U - D E L À  D E S  C O D E S  :  L A G O U V E R N A N C E  D I S C R È T E  D E S  C M ,  D É V O I L É E P A R  L E U R S  C R I S E S",
+      "tracked_title": true
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 224,
+      "first_line": 22,
+      "last_line": 23,
+      "level": 1,
+      "reader_key": "III.1",
+      "title": "III.1 CRISE BITCOIN CVE 2018 17144 : D’UNE CRISE À DE NOMBREUSES AUTRES…"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 225,
+      "first_line": 29,
+      "last_line": 29,
+      "level": 2,
+      "reader_key": "III.1.1",
+      "title": "III.1.1 Présentation périodisée de la crise Bitcoin CVE 2018"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 227,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "Une mise en crise longue et silencieuse"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 227,
+      "first_line": 3,
+      "last_line": 4,
+      "level": 4,
+      "reader_key": "",
+      "title": "Insémination/gestation : une « étrange confluence d'événements » potentiellement catastrophiques"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 232,
+      "first_line": 21,
+      "last_line": 21,
+      "level": 4,
+      "reader_key": "",
+      "title": "D’un déclenchement confidentiel par « divulgation responsable »"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 235,
+      "first_line": 4,
+      "last_line": 4,
+      "level": 3,
+      "reader_key": "",
+      "title": "Une remise en ordre rapide"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 235,
+      "first_line": 7,
+      "last_line": 7,
+      "level": 4,
+      "reader_key": "",
+      "title": "La phase d’évaluation : définition des problèmes, des solutions et d’une stratégie de résolution"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 237,
+      "first_line": 4,
+      "last_line": 4,
+      "level": 4,
+      "reader_key": "",
+      "title": "La phase de résolution : « mensonge blanc » contre « chapeau noir »"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 241,
+      "first_line": 13,
+      "last_line": 13,
+      "level": 2,
+      "reader_key": "III.1.2",
+      "title": "III.1.2 Restituer cette crise dans l’histoire de celles traversées par Bitcoin"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 242,
+      "first_line": 2,
+      "last_line": 2,
+      "level": 3,
+      "reader_key": "",
+      "title": "De la diversité des crises aux crises protocolaires des CM"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 243,
+      "first_line": 17,
+      "last_line": 17,
+      "level": 3,
+      "reader_key": "",
+      "title": "Enjeux des crises Bitcoin : labélisations indigènes et exemples historiques"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 247,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "Crise de « faux monnayage », ou l’immutabilité des règles de monnayages en question"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 249,
+      "first_line": 7,
+      "last_line": 7,
+      "level": 3,
+      "reader_key": "",
+      "title": "Crise de « scission de chaine » : l’unicité des paiements mise en péril"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 251,
+      "first_line": 28,
+      "last_line": 28,
+      "level": 3,
+      "reader_key": "",
+      "title": "Crise de « DOS » : dégradation de l’accessibilité au réseau et de la praticité des paiements"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 252,
+      "first_line": 20,
+      "last_line": 20,
+      "level": 3,
+      "reader_key": "",
+      "title": "D’autres types de crises passées et encore à découvrir"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 254,
+      "first_line": 3,
+      "last_line": 4,
+      "level": 1,
+      "reader_key": "III.2",
+      "title": "III.2 DES MARQUES D’UNE POLITIQUE DE CRISES : UNE GOUVERNANCE DE HUIS CLOS ROUTINIÈRE"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 255,
+      "first_line": 10,
+      "last_line": 10,
+      "level": 2,
+      "reader_key": "III.2.1",
+      "title": "III.2.1 Des acteurs au cœur de la gouvernance sur le protocole"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 255,
+      "first_line": 18,
+      "last_line": 18,
+      "level": 3,
+      "reader_key": "",
+      "title": "De l’âme des acteurs non humains : d’un « esprit du code » excédant sa « lettre »"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 259,
+      "first_line": 9,
+      "last_line": 10,
+      "level": 3,
+      "reader_key": "",
+      "title": "La diversité des acteurs non humains en question : l’hégémonie de « Bitcoin Core » en crise ?"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 262,
+      "first_line": 2,
+      "last_line": 3,
+      "level": 3,
+      "reader_key": "",
+      "title": "Qui peut modifier Bitcoin ? Bitcoin Core, un groupe en charge de maintenir et sécuriser Bitcoin ?"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 265,
+      "first_line": 22,
+      "last_line": 22,
+      "level": 2,
+      "reader_key": "III.2.2",
+      "title": "III.2.2 Où modifier Bitcoin ? Un « repo Bitcoin Core » encadré et hiérarchisé"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 265,
+      "first_line": 28,
+      "last_line": 28,
+      "level": 3,
+      "reader_key": "",
+      "title": "Le répertoire « Bitcoin Core » et son administration"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 269,
+      "first_line": 12,
+      "last_line": 13,
+      "level": 3,
+      "reader_key": "",
+      "title": "D’une hiérarchie formelle selon le principe « du moindre privilège » à la désignation informelle des mainteneurs « Core »"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 273,
+      "first_line": 12,
+      "last_line": 12,
+      "level": 3,
+      "reader_key": "",
+      "title": "Une technocratie soumise à consensus communautaire : entre confiance et défiance"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 277,
+      "first_line": 0,
+      "last_line": 1,
+      "level": 2,
+      "reader_key": "III.2.3",
+      "title": "II.2.3 Bitcoin CVE 2018 : une gouvernance de huis clos suspendue à l’absence de dissensus public"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 277,
+      "first_line": 15,
+      "last_line": 15,
+      "level": 3,
+      "reader_key": "",
+      "title": "Maintenance ou innovation ? Deux procédures d’évolution protocolaire différenciées"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 281,
+      "first_line": 14,
+      "last_line": 14,
+      "level": 3,
+      "reader_key": "",
+      "title": "Gouvernance de huis clos : consensus local ex ante entre une poignée d’acteurs en réseau*"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 284,
+      "first_line": 25,
+      "last_line": 25,
+      "level": 3,
+      "reader_key": "",
+      "title": "Unanime et inaperçu : l’Audience Publique sans vague d’une crise et sa résolution"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 287,
+      "first_line": 14,
+      "last_line": 15,
+      "level": 1,
+      "reader_key": "III.3",
+      "title": "III.3 UNE GOUVERNANCE PUBLIQUE D’EXCEPTION : LE HARD FORK D’ETHEREUM CONSÉCUTIF À L’ATTAQUE DE « THE DAO »"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 288,
+      "first_line": 42,
+      "last_line": 42,
+      "level": 2,
+      "reader_key": "III.3.1",
+      "title": "III.3.1 Une mise en crise brutale, publique et tapageuse"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 289,
+      "first_line": 25,
+      "last_line": 25,
+      "level": 3,
+      "reader_key": "",
+      "title": "Périodisation du Hard Fork* de « The DAO »"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 291,
+      "first_line": 38,
+      "last_line": 38,
+      "level": 3,
+      "reader_key": "",
+      "title": "Phase d’insémination : démesure d’un fonds d’investissement distribué sur Ethereum"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 298,
+      "first_line": 30,
+      "last_line": 30,
+      "level": 3,
+      "reader_key": "",
+      "title": "Le déclenchement : des alertes variées précédant l’attaque de « The DAO »"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 303,
+      "first_line": 0,
+      "last_line": 1,
+      "level": 2,
+      "reader_key": "III.3.2",
+      "title": "III.3.2 Une remise en ordre complexe, contrainte et controversée : moyens et enjeux d’un consensus multi-acteur"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 304,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "Une cellule de crise à l’image des stratégies de remédiation : diversifiée"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 306,
+      "first_line": 16,
+      "last_line": 16,
+      "level": 3,
+      "reader_key": "",
+      "title": "50 nuances de « Code is Law » : un diagnostic et des stratégies de remédiation controversés"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 307,
+      "first_line": 41,
+      "last_line": 41,
+      "level": 4,
+      "reader_key": "",
+      "title": "« Ne rien faire » (1)"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 310,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "« Sauve-qui-peut » au sein de « la lettre du code »"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 310,
+      "first_line": 24,
+      "last_line": 24,
+      "level": 4,
+      "reader_key": "",
+      "title": "« Se sauver soi-même au détriment des autres » (2-b)"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 311,
+      "first_line": 28,
+      "last_line": 28,
+      "level": 4,
+      "reader_key": "",
+      "title": "« Contre-attaquer : action collective et coordonnée en vue d’un intérêt commun » (2 – c, d, e)"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 314,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 2,
+      "reader_key": "III.3.3",
+      "title": "III.3.3 Gouvernance ouverte et publique pour des Forks controversés"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 314,
+      "first_line": 13,
+      "last_line": 13,
+      "level": 3,
+      "reader_key": "",
+      "title": "« To Fork or not to Fork »  : enjeux et controverses théoriques autour des Forks"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 316,
+      "first_line": 34,
+      "last_line": 34,
+      "level": 3,
+      "reader_key": "",
+      "title": "La production d’un Fork : processus incertain, multi-acteur et multiniveau"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 320,
+      "first_line": 24,
+      "last_line": 25,
+      "level": 3,
+      "reader_key": "",
+      "title": "Arènes et dispositifs d’expression du désaccord : le camp du Hard Fork* rallié par la majorité"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 322,
+      "first_line": 27,
+      "last_line": 27,
+      "level": 2,
+      "reader_key": "III.3.4",
+      "title": "III.3.4 « Fork You ?! » : une scission surprise fondatrice et ses enseignements"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 322,
+      "first_line": 41,
+      "last_line": 41,
+      "level": 3,
+      "reader_key": "",
+      "title": "Un Hard Fork et ses attendus théoriques"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 324,
+      "first_line": 7,
+      "last_line": 7,
+      "level": 3,
+      "reader_key": "",
+      "title": "Un Hard Fork contentieux inédit : la sécession d’Ethereum Classic"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 326,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 3,
+      "reader_key": "",
+      "title": "Se séparer pour mieux se retrouver : fin d’une remise en ordre et ses enseignements"
+    },
+    {
+      "chapter": "03_chapitre_III",
+      "printed_page": 329,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 2,
+      "reader_key": "III.4",
+      "title": "III.4 CONCLUSION DU CHAPITRE III"
+    },
+    {
+      "chapter": "04_conclusion",
+      "printed_page": 332,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 1,
+      "reader_key": "",
+      "title": "C O N C L U S I O N  G É N É R A L E",
+      "tracked_title": true
+    },
+    {
+      "chapter": "04_conclusion",
+      "printed_page": 332,
+      "first_line": 27,
+      "last_line": 27,
+      "level": 2,
+      "reader_key": "conclu_resume",
+      "title": "RÉSUMÉ DE LA THÈSE"
+    },
+    {
+      "chapter": "04_conclusion",
+      "printed_page": 334,
+      "first_line": 38,
+      "last_line": 38,
+      "level": 2,
+      "reader_key": "conclu_infra",
+      "title": "DÉCRYPTER LA CRYPTO PAR L’APPROCHE INFRASTRUCTURELLE"
+    },
+    {
+      "chapter": "04_conclusion",
+      "printed_page": 336,
+      "first_line": 6,
+      "last_line": 6,
+      "level": 2,
+      "reader_key": "conclu_aceph",
+      "title": "DE L’ACÉPHALISME APOLITIQUE DES CM À L’ÉPREUVE D’UNE SOCIOLOGIE DES CRISES"
+    },
+    {
+      "chapter": "04_conclusion",
+      "printed_page": 337,
+      "first_line": 0,
+      "last_line": 0,
+      "level": 2,
+      "reader_key": "conclu_theo_mon",
+      "title": "UNE INTÉGRATION COHÉRENTE DES CM DANS LE CHAMP DE LA THÉORIE MONÉTAIRE"
+    },
+    {
+      "chapter": "04_conclusion",
+      "printed_page": 337,
+      "first_line": 35,
+      "last_line": 35,
+      "level": 2,
+      "reader_key": "conclu_traduction",
+      "title": "UN EFFORT DE TRADUCTION ATTENTIF AUX ET À L’ATTENTION DES ACTEURS"
+    },
+    {
+      "chapter": "04_conclusion",
+      "printed_page": 338,
+      "first_line": 19,
+      "last_line": 19,
+      "level": 2,
+      "reader_key": "conclu_boucs",
+      "title": "LES CM : BOUCS ÉMISSAIRES COMMODES D’UN SYSTÈME MONÉTAIRE EN CRISE ?"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
  "_comment": "Cles de section par POSITION pour lecteur.html. Genere par scripts/build_section_headings_map.py — ne pas editer a la main ; regenerer apres tout changement des titres de assets/MD/ ou des section_key du graphe.",
  "generated_by": "scripts/build_section_headings_map.py",
- "source_graph": "grc20-these-mael-rolland-v110.json",
+ "source_graph": "grc20-these-mael-rolland-v115.json",
  "files": {
   "00_introduction.md": {
    "chapter": "intro",
@@ -2271,6 +2271,1170 @@
      "line": 65,
      "text": "ccs convenient scapegoats for a monetary system in crisis",
      "title": "CCs: CONVENIENT SCAPEGOATS FOR A MONETARY SYSTEM IN CRISIS?",
+     "key": "conclu_boucs"
+    }
+   ]
+  },
+  "00_introduction_FR_depot.md": {
+   "chapter": "intro",
+   "lang": "fr",
+   "headings": [
+    {
+     "level": 1,
+     "line": 8,
+     "text": "introduction generale",
+     "title": "INTRODUCTION GÉNÉRALE",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 36,
+     "text": "a la gouvernance des cm construction de notre objet de recherche",
+     "title": "A. LA GOUVERNANCE DES CM : CONSTRUCTION DE NOTRE OBJET DE RECHERCHE",
+     "key": "intro_A"
+    },
+    {
+     "level": 2,
+     "line": 42,
+     "text": "1 un interet pour la monnaie et les objets monetaires non identifies",
+     "title": "1) Un intérêt pour la monnaie et les « Objets Monétaires Non Identifiés »",
+     "key": "intro_A_1"
+    },
+    {
+     "level": 2,
+     "line": 54,
+     "text": "2 la controverse sur le caractere monetaire des cryptomonnaies",
+     "title": "2) La controverse sur le caractère monétaire des cryptomonnaies",
+     "key": "intro_A_2"
+    },
+    {
+     "level": 2,
+     "line": 70,
+     "text": "3 reveler l indicible gouvernance des cm contre les pretentions liberales technicistes",
+     "title": "3) Révéler l’« indicible » gouvernance des CM contre les prétentions libérales technicistes",
+     "key": "intro_A_3"
+    },
+    {
+     "level": 1,
+     "line": 96,
+     "text": "b la gouvernance des cm devoilee par leurs crises un institutionnalisme articule a une sociologie des sciences et techniques",
+     "title": "B. LA GOUVERNANCE DES CM DÉVOILÉE PAR LEURS CRISES : UN INSTITUTIONNALISME ARTICULÉ À UNE SOCIOLOGIE DES SCIENCES ET TECHNIQUES",
+     "key": "intro_B"
+    },
+    {
+     "level": 2,
+     "line": 100,
+     "text": "1 l institutionnalisme monetaire pour caracteriser les cm comme monnaies",
+     "title": "1) L’institutionnalisme monétaire pour caractériser les CM comme monnaies",
+     "key": "intro_B_1"
+    },
+    {
+     "level": 3,
+     "line": 108,
+     "text": "notre insatisfaction vis a vis de la theorie monetaire dominante",
+     "title": "Notre insatisfaction vis-à-vis de la théorie monétaire dominante",
+     "key": "intro_B_1a"
+    },
+    {
+     "level": 3,
+     "line": 124,
+     "text": "analyser le phenomene monetaire sans l amputer un institutionnalisme premier",
+     "title": "Analyser le phénomène monétaire sans l’amputer : un institutionnalisme premier",
+     "key": "intro_B_1b"
+    },
+    {
+     "level": 2,
+     "line": 140,
+     "text": "2 gouvernance des cm perspectives sociologiques",
+     "title": "2) Gouvernance des CM : perspectives sociologiques",
+     "key": "intro_B_2"
+    },
+    {
+     "level": 3,
+     "line": 148,
+     "text": "anthropologie ethnographie et sociologie de la monnaie l empirie des usages",
+     "title": "Anthropologie, ethnographie et sociologie de la monnaie : l’empirie des usages",
+     "key": "intro_B_2a"
+    },
+    {
+     "level": 3,
+     "line": 160,
+     "text": "au dela des boites noires les cm des infrastructures sans coutures",
+     "title": "Au-delà des « boîtes noires » : les CM, des infrastructures « sans coutures »",
+     "key": "intro_B_2b"
+    },
+    {
+     "level": 2,
+     "line": 176,
+     "text": "3 la gouvernance de bitcoin et d ethereum devoilee par leurs crises",
+     "title": "3) La gouvernance de Bitcoin et d’Ethereum dévoilée par leurs crises",
+     "key": "intro_B_3"
+    },
+    {
+     "level": 3,
+     "line": 180,
+     "text": "les fonctions heuristiques et hermeneutiques des crises",
+     "title": "Les fonctions heuristiques et herméneutiques des « crises »",
+     "key": "intro_B_3a"
+    },
+    {
+     "level": 3,
+     "line": 188,
+     "text": "du perimetre de nos terrains deux crises differenciees touchant bitcoin et ethereum",
+     "title": "Du périmètre de nos terrains : deux crises différenciées touchant Bitcoin et Ethereum",
+     "key": "intro_B_3b"
+    },
+    {
+     "level": 1,
+     "line": 202,
+     "text": "c une demarche ethnographique pour un terrain d enquete multi niveau",
+     "title": "C. UNE DÉMARCHE ETHNOGRAPHIQUE, POUR UN TERRAIN D'ENQUÊTE MULTI-NIVEAU",
+     "key": "intro_C"
+    },
+    {
+     "level": 2,
+     "line": 206,
+     "text": "1 enqueter sur la gouvernance des cm contraintes et enjeux",
+     "title": "1) Enquêter sur la gouvernance des CM : contraintes et enjeux",
+     "key": "intro_C_1"
+    },
+    {
+     "level": 3,
+     "line": 210,
+     "text": "enjeux methodologiques",
+     "title": "Enjeux méthodologiques",
+     "key": "intro_C_1a"
+    },
+    {
+     "level": 3,
+     "line": 222,
+     "text": "la relation enqueteur enquetes",
+     "title": "La relation enquêteur-enquêtés",
+     "key": "intro_C_1b"
+    },
+    {
+     "level": 2,
+     "line": 244,
+     "text": "2 strategie d acces et materiaux de terrain recoltes",
+     "title": "2) Stratégie d’accès et matériaux de terrain récoltés",
+     "key": "intro_C_2"
+    },
+    {
+     "level": 3,
+     "line": 378,
+     "text": "la face en ligne des cm d une entree par voie de recherche documentaire au saut de l immersion participante",
+     "title": "La face « en ligne » des CM : d’une entrée par voie de recherche documentaire au saut de l’« immersion participante »",
+     "key": "intro_C_2a"
+    },
+    {
+     "level": 4,
+     "line": 380,
+     "text": "creuser au fond du terrier 53 les recherches documentaires une source essentielle de connaissance de ce champ",
+     "title": "« Creuser au fond du terrier »[^53] : les recherches documentaires, une source essentielle de connaissance de ce champ",
+     "key": "intro_C_2b"
+    },
+    {
+     "level": 4,
+     "line": 394,
+     "text": "s approcher des acteurs non humains des immersions participantes nombreuses et fructueuses",
+     "title": "S’approcher des acteurs non humains : des immersions participantes nombreuses et « fructueuses »",
+     "key": "intro_C_2c"
+    },
+    {
+     "level": 3,
+     "line": 412,
+     "text": "l envers hors ligne au contact des acteurs par observations et entretiens",
+     "title": "L’envers « hors ligne » : au contact des acteurs par observations et entretiens",
+     "key": "intro_C_2d"
+    },
+    {
+     "level": 4,
+     "line": 414,
+     "text": "observations participantes d evenement hors ligne premiers contacts en presence d acteurs humains",
+     "title": "Observations participantes d’évènement hors ligne : premiers contacts en présence d’acteurs humains",
+     "key": "intro_C_2e"
+    },
+    {
+     "level": 4,
+     "line": 420,
+     "text": "entretiens",
+     "title": "Entretiens",
+     "key": "intro_C_2f"
+    },
+    {
+     "level": 1,
+     "line": 430,
+     "text": "d objectifs apports et organisation generale de la these",
+     "title": "D. OBJECTIFS, APPORTS ET ORGANISATION GÉNÉRALE DE LA THÈSE",
+     "key": "intro_D"
+    },
+    {
+     "level": 1,
+     "line": 468,
+     "text": "e declaration d interets",
+     "title": "E. DÉCLARATION D’INTÉRÊTS",
+     "key": "intro_E"
+    }
+   ]
+  },
+  "01_chapitre_I_FR_depot.md": {
+   "chapter": "ch1",
+   "lang": "fr",
+   "headings": [
+    {
+     "level": 1,
+     "line": 8,
+     "text": "chapitre i l emergence du phenomene des cryptomonnaies cm bitcoin et ethereum comme infrastructures sociotechniques",
+     "title": "CHAPITRE I - L’ÉMERGENCE DU PHÉNOMÈNE DES CRYPTOMONNAIES (CM) : BITCOIN ET ETHEREUM COMME INFRASTRUCTURES SOCIOTECHNIQUES",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 56,
+     "text": "i 1 quand bitcoin definit son monde l aloi politique d une cm pionniere",
+     "title": "I.1 QUAND BITCOIN DÉFINIT SON MONDE… : L’ALOI POLITIQUE D’UNE CM PIONNIÈRE",
+     "key": "I.1"
+    },
+    {
+     "level": 2,
+     "line": 83,
+     "text": "i 1 1 du terreau materiel et ideel aux racines de bitcoin",
+     "title": "I.1.1 Du terreau matériel et idéel aux racines de Bitcoin",
+     "key": "I.1.1"
+    },
+    {
+     "level": 3,
+     "line": 93,
+     "text": "une monnaie frappee au coin de philosophies politiques et d experiences pratiques",
+     "title": "Une monnaie frappée au coin de philosophies politiques et d’expériences pratiques",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 131,
+     "text": "une creation heterodoxe entre recherche academique et recherche appliquee",
+     "title": "Une création hétérodoxe, entre recherche académique et recherche appliquée",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 166,
+     "text": "i 1 2 bitcoin une chimere theorico pratique tres politique",
+     "title": "I.1.2 Bitcoin : une chimère théorico-pratique très politique",
+     "key": "I.1.2"
+    },
+    {
+     "level": 3,
+     "line": 174,
+     "text": "des composants sociotechniques anciens singulierement recomposes",
+     "title": "Des composants sociotechniques anciens singulièrement recomposés",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 204,
+     "text": "l usage de la pow un jeu d incitations tres politique",
+     "title": "L’usage de la PoW : un « jeu » d’incitations très politique",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 244,
+     "text": "i 1 3 le fonctionnement de bitcoin suivant le script original de nakamoto",
+     "title": "I.1.3 Le fonctionnement de Bitcoin suivant le script original de Nakamoto",
+     "key": "I.1.3"
+    },
+    {
+     "level": 3,
+     "line": 269,
+     "text": "production individuelle d une transaction bitcoin",
+     "title": "Production individuelle d’une transaction* Bitcoin",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 273,
+     "text": "0 les prealables disposer d un portefeuille et d ucn",
+     "title": "(0) Les Préalables : disposer d’un portefeuille et d’UCN",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 279,
+     "text": "1 creer et diffuser une transaction bitcoin",
+     "title": "(1) Créer et diffuser une transaction* Bitcoin",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 289,
+     "text": "production collective d un consensus sur un registre transactionnel commun",
+     "title": "Production collective d’un consensus sur un registre transactionnel commun",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 295,
+     "text": "2 le traitement distribue des transactions par minage verification ordonnancement production et diffusion d un enregistrement candidat valide",
+     "title": "(2)  Le traitement distribué des transactions* par « minage » : vérification, ordonnancement, production et diffusion d’un enregistrement candidat* valide",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 299,
+     "text": "3 verification et integration d un bloc candidat valide dans le registre canonique commun",
+     "title": "(3)  Vérification et intégration d’un bloc candidat valide dans le registre canonique commun",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 309,
+     "text": "3 bis reorganisation de l historique fork de chain et bloc orphelin",
+     "title": "(3 bis) Réorganisation de l’historique, Fork de chain et bloc orphelin",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 338,
+     "text": "i 2 quand le monde redefinit bitcoin de maniere carnavalesque",
+     "title": "I.2 QUAND LE « MONDE REDÉFINIT » BITCOIN DE MANIÈRE CARNAVALESQUE",
+     "key": "I.2"
+    },
+    {
+     "level": 2,
+     "line": 383,
+     "text": "i 2 1 un developpement infrastructurel au dela du protocole bitcoin",
+     "title": "I.2.1 Un développement infrastructurel au-delà du protocole Bitcoin",
+     "key": "I.2.1"
+    },
+    {
+     "level": 3,
+     "line": 387,
+     "text": "la phase de preuve de concept de juillet 2008 a mars 2012",
+     "title": "La phase de « preuve de concept » (de juillet 2008 à mars 2012)",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 413,
+     "text": "la phase de peche d avril 2012 a octobre 2013",
+     "title": "La phase de « péché » (d’avril 2012 à octobre 2013)",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 435,
+     "text": "la phase de maturation de novembre de 2013 a aujourd hui",
+     "title": "La phase de « maturation » (de novembre de 2013 à aujourd’hui)",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 461,
+     "text": "i 2 1 un protocole deborde de carnavalesques improvisations d acteurs",
+     "title": "I.2.1 Un protocole débordé de « carnavalesques » improvisations d’acteurs",
+     "key": "I.2.2"
+    },
+    {
+     "level": 3,
+     "line": 465,
+     "text": "des renegociations pratiques reintermediation de l acces a bitcoin et de l activite de traitement des transactions",
+     "title": "Des renégociations pratiques : réintermédiation de l’accès à Bitcoin et de l’activité de traitement des transactions…",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 518,
+     "text": "un protocole bitcoin qui s adapte des regulations transactionnelles tres politiques",
+     "title": "Un protocole Bitcoin qui s’adapte : des régulations transactionnelles très politiques",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 542,
+     "text": "i 3 ethereum une rupture assumee d avec bitcoin et les premiers altcoins",
+     "title": "I.3 ETHEREUM : UNE RUPTURE ASSUMÉE D’AVEC BITCOIN ET LES PREMIERS ALTCOINS",
+     "key": "I.3"
+    },
+    {
+     "level": 2,
+     "line": 556,
+     "text": "i 3 1 de la constellation des altcoins construire sur ou a cote de bitcoin",
+     "title": "I.3.1 De la constellation des Altcoins : construire « sur » ou « à côté » de Bitcoin",
+     "key": "I.3.1"
+    },
+    {
+     "level": 3,
+     "line": 560,
+     "text": "namecoin entre complementarite et independance vis a vis de bitcoin",
+     "title": "« Namecoin », entre complémentarité et indépendance vis-à-vis de Bitcoin",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 580,
+     "text": "des cm qui s emancipent de plus en plus de l architecture bitcoin",
+     "title": "Des CM qui s’émancipent de plus en plus de l’architecture Bitcoin",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 612,
+     "text": "guerre des metaprotocoles modifier bitcoin pour en interdire certains usages",
+     "title": "Guerre des « métaprotocoles » : modifier Bitcoin pour en interdire certains usages",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 644,
+     "text": "i 3 2 ethereum continuite et rupture d avec bitcoin et les experiences passees",
+     "title": "I.3.2 Ethereum : continuité et rupture d'avec Bitcoin et les expériences passées",
+     "key": "I.3.2"
+    },
+    {
+     "level": 3,
+     "line": 648,
+     "text": "ethereum une conception par des insiders reconnus de l ecosysteme des cm",
+     "title": "Ethereum : une conception par des insiders reconnus de l’écosystème des CM",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 662,
+     "text": "ethereum une synthese materielle et ideelle critique des experiences passees",
+     "title": "Ethereum : une synthèse matérielle et idéelle critique des expériences passées",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 682,
+     "text": "i 3 3 ethereum des recompositions d alliances contre les rigidites de bitcoin",
+     "title": "I.3.3 Ethereum, des recompositions d’alliances contre les rigidités de Bitcoin",
+     "key": "I.3.3"
+    },
+    {
+     "level": 3,
+     "line": 686,
+     "text": "ethereum des arbitrages sociotechniques differencies",
+     "title": "Ethereum : des arbitrages sociotechniques différenciés",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 723,
+     "text": "ethereum contre bitcoin emprunts et differences de fonctionnement",
+     "title": "Ethereum contre Bitcoin ? Emprunts et différences de fonctionnement",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 751,
+     "text": "ethereum des reformes du consensus et du monnayage en forme de revolution",
+     "title": "Ethereum : des réformes du consensus et du monnayage en forme de révolution",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 791,
+     "text": "i 4 conclusion du chapitre i",
+     "title": "I.4 CONCLUSION DU CHAPITRE I",
+     "key": "I.4"
+    }
+   ]
+  },
+  "02_chapitre_II_FR_depot.md": {
+   "chapter": "ch2",
+   "lang": "fr",
+   "headings": [
+    {
+     "level": 1,
+     "line": 8,
+     "text": "chapitre ii depasser la controverse du statut monetaire des cm par un institutionnalisme interesse aux usages",
+     "title": "CHAPITRE II - DÉPASSER LA CONTROVERSE DU STATUT MONÉTAIRE DES CM PAR UN INSTITUTIONNALISME INTÉRESSÉ AUX USAGES",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 84,
+     "text": "ii 1 les cm ne sont pas monnaie arguments contre le caractere monetaire des cm",
+     "title": "II.1 « LES CM NE SONT PAS MONNAIE ! » : ARGUMENTS CONTRE LE CARACTÈRE MONÉTAIRE DES CM",
+     "key": "II.1"
+    },
+    {
+     "level": 2,
+     "line": 94,
+     "text": "ii 1 1 la critique des cm depuis les grands courants de theorie monetaire",
+     "title": "II.1.1 La critique des CM depuis les grands courants de théorie monétaire",
+     "key": "II.1.1"
+    },
+    {
+     "level": 3,
+     "line": 98,
+     "text": "les critiques instrumentales fondees sur des fonctions monetaires canoniques",
+     "title": "Les critiques instrumentales fondées sur des fonctions monétaires canoniques",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 137,
+     "text": "une monnaie creature de l etat les critiques nominalistes et chartalistes",
+     "title": "Une monnaie « créature de l’État » : les critiques nominalistes et chartalistes",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 176,
+     "text": "ii 1 2 les cm comme epreuve d explicitation de l argent des monstres monetaires difficilement qualifiables",
+     "title": "II.1.2 Les CM comme épreuve d’explicitation de l’argent : des « monstres monétaires » difficilement qualifiables",
+     "key": "II.1.2"
+    },
+    {
+     "level": 3,
+     "line": 180,
+     "text": "des objets non couverts par les categories juridiques et empiriques de la monnaie",
+     "title": "Des objets non couverts par les catégories juridiques et empiriques de la monnaie",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 194,
+     "text": "statut reglementaire des cm non qualification disqualification et requalification",
+     "title": "Statut règlementaire des CM : non-qualification, disqualification et requalification",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 247,
+     "text": "ii 2 pourtant elles font monnaie a l aune d un nominalisme non etatiste attentif aux usages",
+     "title": "II.2 « POURTANT, ELLES FONT MONNAIE » ! À L’AUNE D’UN NOMINALISME « NON ÉTATISTE » ATTENTIF AUX USAGES",
+     "key": "II.2"
+    },
+    {
+     "level": 2,
+     "line": 257,
+     "text": "ii 2 1 des chimeres monetaires inedites releguees a des usages speculatifs",
+     "title": "II.2.1 Des chimères monétaires inédites, reléguées à des usages spéculatifs",
+     "key": "II.2.1"
+    },
+    {
+     "level": 3,
+     "line": 265,
+     "text": "les cm des chimeres monetaires inedites de mauvais aloi",
+     "title": "Les CM : des chimères monétaires inédites… de mauvais aloi",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 275,
+     "text": "des critiques paradoxales et syncretiques confinant les cm au role d actif financier",
+     "title": "Des critiques paradoxales et syncrétiques, confinant les CM au rôle d’actif financier",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 291,
+     "text": "ii 2 2 l institutionnalisme monetaire francophone un nominalisme non etatique apte a contenir les cm",
+     "title": "II.2.2 L’Institutionnalisme Monétaire Francophone : un nominalisme non étatique, apte à contenir les CM",
+     "key": "II.2.2"
+    },
+    {
+     "level": 3,
+     "line": 301,
+     "text": "au dela de la monnaie l argent questionner la monetisation a l aune des usages",
+     "title": "Au-delà de la monnaie, l’argent : questionner la monétisation à l’aune des usages",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 313,
+     "text": "la monnaie comme systeme de paiement monetisation et liquidite de dettes heterogenes",
+     "title": "La monnaie comme système de paiement : monétisation et liquidité de dettes hétérogènes",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 329,
+     "text": "la monnaie a l epreuve quand dettes confiance et souverainete se confrontent",
+     "title": "La monnaie à l’épreuve : quand dettes, confiance et souveraineté se confrontent",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 351,
+     "text": "ii 2 3 au dela des critiques instrumentales et chartalistes des cm ni unitaires ni exclusives",
+     "title": "II.2.3 Au-delà des critiques instrumentales et chartalistes : des CM ni unitaires, ni exclusives",
+     "key": "II.2.3"
+    },
+    {
+     "level": 3,
+     "line": 357,
+     "text": "l irreductible heterogeneite des monnaies d hier et d aujourd hui",
+     "title": "L’irréductible hétérogénéité des monnaies d’hier et d’aujourd’hui",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 375,
+     "text": "monnaies nationales et monnaies paralleles un espace monetaire toujours conteste",
+     "title": "Monnaies nationales et monnaies parallèles, un espace monétaire toujours contesté",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 391,
+     "text": "des cryptomonnaies paralleles usages monetaires des ucn btc et eth",
+     "title": "Des cryptomonnaies parallèles : usages monétaires des UCN BTC et ETH",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 395,
+     "text": "l imperieuse mise en forme des ucn btc et eth",
+     "title": "L’impérieuse mise en forme des UCN BTC et ETH",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 409,
+     "text": "usage en compte et en paiement",
+     "title": "Usage en compte et en paiement",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 429,
+     "text": "de l usage non monetaire en reserve de valeur",
+     "title": "De l’usage - non monétaire - en réserve de valeur",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 451,
+     "text": "ii 3 au dela de la revendication d une absence de gouvernance",
+     "title": "II.3 AU-DELÀ DE LA REVENDICATION D’UNE ABSENCE DE GOUVERNANCE !",
+     "key": "II.3"
+    },
+    {
+     "level": 2,
+     "line": 461,
+     "text": "ii 3 1 d un concept de gouvernance problematique a la problematique de la gouvernance des cm",
+     "title": "II.3.1 D’un concept de gouvernance problématique à la problématique de la gouvernance des CM",
+     "key": "II.3.1"
+    },
+    {
+     "level": 3,
+     "line": 469,
+     "text": "du concept de gouvernance et de sa polysemie un concept normatif premier",
+     "title": "Du concept de gouvernance et de sa polysémie : un concept normatif premier",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 479,
+     "text": "retournement positif du concept reintegrer le pouvoir et la politique",
+     "title": "Retournement positif du concept : réintégrer le pouvoir et la politique",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 499,
+     "text": "ii 3 2 quand les cm reactivent un debat monetaire ancien conflit symbolique et materiel autour de la bonne gouvernance des cm",
+     "title": "II.3.2 Quand les CM réactivent un débat monétaire ancien : conflit symbolique et matériel autour de la « bonne » gouvernance des CM",
+     "key": "II.3.2"
+    },
+    {
+     "level": 3,
+     "line": 509,
+     "text": "de la bonne monnaie a la bonne gouvernance une approche normative partagee par les coiners et leurs detracteurs",
+     "title": "De la bonne monnaie à la bonne gouvernance : une approche normative partagée par les coiners et leurs détracteurs",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 517,
+     "text": "de la regle contre la discretion a la discretion contrainte",
+     "title": "De la « règle contre la discrétion » à la « discrétion-contrainte »",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 529,
+     "text": "les cm une radicalisation theorique et pratique de la regle",
+     "title": "Les CM : une radicalisation théorique et pratique de la règle ?",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 541,
+     "text": "une opposition quant a la bonne gouvernance des cm",
+     "title": "Une opposition quant à la « bonne » gouvernance des CM",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 549,
+     "text": "pour les coiners une absence de gouvernance marque d une monnaie absolument bonne",
+     "title": "Pour les coiners : une absence de gouvernance, marque d’une monnaie absolument « bonne »",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 561,
+     "text": "pour les professionnels de l argent une absence de gouvernance marque d une monnaie absolument mauvaise",
+     "title": "Pour les professionnels de l’argent : une absence de gouvernance, marque d’une monnaie absolument « mauvaise »",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 577,
+     "text": "les autorites monetaires et leurs capacites de regulation en peril",
+     "title": "Les autorités monétaires et leurs capacités de régulation en péril ?",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 601,
+     "text": "ii 3 3 caracteriser la gouvernance des cm hors normativite en surplomb enjeu theorique et pratique d un eclaircissement categoriel primordial",
+     "title": "II.3.3 Caractériser la gouvernance des CM hors normativité en surplomb : enjeu théorique et pratique d’un éclaircissement catégoriel primordial",
+     "key": "II.3.3"
+    },
+    {
+     "level": 3,
+     "line": 611,
+     "text": "communautes heterogenes controverses gouvernance duale et polycentrique",
+     "title": "Communautés hétérogènes, controverses, gouvernance duale et polycentrique",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 677,
+     "text": "une anarchie categorielle problematique",
+     "title": "Une anarchie catégorielle problématique",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 693,
+     "text": "caracteriser la gouvernance des cm une voie de remise en ordre",
+     "title": "Caractériser la gouvernance des CM : une voie de remise en ordre ?",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 734,
+     "text": "ii 4 conclusion du chapitre ii",
+     "title": "II.4 CONCLUSION DU CHAPITRE II",
+     "key": "II.4"
+    }
+   ]
+  },
+  "03_chapitre_III_FR_depot.md": {
+   "chapter": "ch3",
+   "lang": "fr",
+   "headings": [
+    {
+     "level": 1,
+     "line": 8,
+     "text": "chapitre iii au dela des codes la gouvernance discrete des cm devoilee par leurs crises",
+     "title": "CHAPITRE III - AU-DELÀ DES CODES : LA GOUVERNANCE DISCRÈTE DES CM, DÉVOILÉE PAR LEURS CRISES",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 62,
+     "text": "iii 1 crise bitcoin cve 2018 17144 d une crise a de nombreuses autres",
+     "title": "III.1 CRISE BITCOIN CVE 2018 17144 : D’UNE CRISE À DE NOMBREUSES AUTRES…",
+     "key": "III.1"
+    },
+    {
+     "level": 2,
+     "line": 74,
+     "text": "iii 1 1 presentation periodisee de la crise bitcoin cve 2018",
+     "title": "III.1.1 Présentation périodisée de la crise Bitcoin CVE 2018",
+     "key": "III.1.1"
+    },
+    {
+     "level": 3,
+     "line": 99,
+     "text": "une mise en crise longue et silencieuse",
+     "title": "Une mise en crise longue et silencieuse",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 103,
+     "text": "insemination gestation une etrange confluence d evenements potentiellement catastrophiques",
+     "title": "Insémination/gestation : une « étrange confluence d'événements » potentiellement catastrophiques",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 193,
+     "text": "d un declenchement confidentiel par divulgation responsable",
+     "title": "D’un déclenchement confidentiel par « divulgation responsable »",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 224,
+     "text": "une remise en ordre rapide",
+     "title": "Une remise en ordre rapide",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 228,
+     "text": "la phase d evaluation definition des problemes des solutions et d une strategie de resolution",
+     "title": "La phase d’évaluation : définition des problèmes, des solutions et d’une stratégie de résolution",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 244,
+     "text": "la phase de resolution mensonge blanc contre chapeau noir",
+     "title": "La phase de résolution : « mensonge blanc » contre « chapeau noir »",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 309,
+     "text": "iii 1 2 restituer cette crise dans l histoire de celles traversees par bitcoin",
+     "title": "III.1.2 Restituer cette crise dans l’histoire de celles traversées par Bitcoin",
+     "key": "III.1.2"
+    },
+    {
+     "level": 3,
+     "line": 319,
+     "text": "de la diversite des crises aux crises protocolaires des cm",
+     "title": "De la diversité des crises aux crises protocolaires des CM",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 348,
+     "text": "enjeux des crises bitcoin labelisations indigenes et exemples historiques",
+     "title": "Enjeux des crises Bitcoin : labélisations indigènes et exemples historiques",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 442,
+     "text": "crise de faux monnayage ou l immutabilite des regles de monnayages en question",
+     "title": "Crise de « faux monnayage », ou l’immutabilité des règles de monnayages en question",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 462,
+     "text": "crise de scission de chaine l unicite des paiements mise en peril",
+     "title": "Crise de « scission de chaine » : l’unicité des paiements mise en péril",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 480,
+     "text": "crise de dos degradation de l accessibilite au reseau et de la praticite des paiements",
+     "title": "Crise de « DOS » : dégradation de l’accessibilité au réseau et de la praticité des paiements",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 490,
+     "text": "d autres types de crises passees et encore a decouvrir",
+     "title": "D’autres types de crises passées et encore à découvrir",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 504,
+     "text": "iii 2 des marques d une politique de crises une gouvernance de huis clos routiniere",
+     "title": "III.2 DES MARQUES D’UNE POLITIQUE DE CRISES : UNE GOUVERNANCE DE HUIS CLOS ROUTINIÈRE",
+     "key": "III.2"
+    },
+    {
+     "level": 2,
+     "line": 514,
+     "text": "iii 2 1 des acteurs au c ur de la gouvernance sur le protocole",
+     "title": "III.2.1 Des acteurs au cœur de la gouvernance sur le protocole",
+     "key": "III.2.1"
+    },
+    {
+     "level": 3,
+     "line": 518,
+     "text": "de l ame des acteurs non humains d un esprit du code excedant sa lettre",
+     "title": "De l’âme des acteurs non humains : d’un « esprit du code » excédant sa « lettre »",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 623,
+     "text": "la diversite des acteurs non humains en question l hegemonie de bitcoin core en crise",
+     "title": "La diversité des acteurs non humains en question : l’hégémonie de « Bitcoin Core » en crise ?",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 643,
+     "text": "qui peut modifier bitcoin bitcoin core un groupe en charge de maintenir et securiser bitcoin",
+     "title": "Qui peut modifier Bitcoin ? Bitcoin Core, un groupe en charge de maintenir et sécuriser Bitcoin ?",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 669,
+     "text": "iii 2 2 ou modifier bitcoin un repo bitcoin core encadre et hierarchise",
+     "title": "III.2.2 Où modifier Bitcoin ? Un « repo Bitcoin Core » encadré et hiérarchisé",
+     "key": "III.2.2"
+    },
+    {
+     "level": 3,
+     "line": 673,
+     "text": "le repertoire bitcoin core et son administration",
+     "title": "Le répertoire « Bitcoin Core » et son administration",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 744,
+     "text": "d une hierarchie formelle selon le principe du moindre privilege a la designation informelle des mainteneurs core",
+     "title": "D’une hiérarchie formelle selon le principe « du moindre privilège » à la désignation informelle des mainteneurs « Core »",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 848,
+     "text": "une technocratie soumise a consensus communautaire entre confiance et defiance",
+     "title": "Une technocratie soumise à consensus communautaire : entre confiance et défiance",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 876,
+     "text": "ii 2 3 bitcoin cve 2018 une gouvernance de huis clos suspendue a l absence de dissensus public",
+     "title": "II.2.3 Bitcoin CVE 2018 : une gouvernance de huis clos suspendue à l’absence de dissensus public",
+     "key": "III.2.3"
+    },
+    {
+     "level": 3,
+     "line": 880,
+     "text": "maintenance ou innovation deux procedures d evolution protocolaire differenciees",
+     "title": "Maintenance ou innovation ? Deux procédures d’évolution protocolaire différenciées",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 919,
+     "text": "gouvernance de huis clos consensus local ex ante entre une poignee d acteurs en reseau",
+     "title": "Gouvernance de huis clos : consensus local ex ante entre une poignée d’acteurs en réseau*",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 1008,
+     "text": "unanime et inapercu l audience publique sans vague d une crise et sa resolution",
+     "title": "Unanime et inaperçu : l’Audience Publique sans vague d’une crise et sa résolution",
+     "key": ""
+    },
+    {
+     "level": 1,
+     "line": 1032,
+     "text": "iii 3 une gouvernance publique d exception le hard fork d ethereum consecutif a l attaque de the dao",
+     "title": "III.3 UNE GOUVERNANCE PUBLIQUE D’EXCEPTION : LE HARD FORK D’ETHEREUM CONSÉCUTIF À L’ATTAQUE DE « THE DAO »",
+     "key": "III.3"
+    },
+    {
+     "level": 2,
+     "line": 1044,
+     "text": "iii 3 1 une mise en crise brutale publique et tapageuse",
+     "title": "III.3.1 Une mise en crise brutale, publique et tapageuse",
+     "key": "III.3.1"
+    },
+    {
+     "level": 3,
+     "line": 1052,
+     "text": "periodisation du hard fork de the dao",
+     "title": "Périodisation du Hard Fork* de « The DAO »",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 1083,
+     "text": "phase d insemination demesure d un fonds d investissement distribue sur ethereum",
+     "title": "Phase d’insémination : démesure d’un fonds d’investissement distribué sur Ethereum",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 1209,
+     "text": "le declenchement des alertes variees precedant l attaque de the dao",
+     "title": "Le déclenchement : des alertes variées précédant l’attaque de « The DAO »",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 1237,
+     "text": "iii 3 2 une remise en ordre complexe contrainte et controversee moyens et enjeux d un consensus multi acteur",
+     "title": "III.3.2 Une remise en ordre complexe, contrainte et controversée : moyens et enjeux d’un consensus multi-acteur",
+     "key": "III.3.2"
+    },
+    {
+     "level": 3,
+     "line": 1256,
+     "text": "une cellule de crise a l image des strategies de remediation diversifiee",
+     "title": "Une cellule de crise à l’image des stratégies de remédiation : diversifiée",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 1274,
+     "text": "50 nuances de code is law un diagnostic et des strategies de remediation controverses",
+     "title": "50 nuances de « Code is Law » : un diagnostic et des stratégies de remédiation controversés",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 1286,
+     "text": "ne rien faire 1",
+     "title": "« Ne rien faire » (1)",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 1306,
+     "text": "sauve qui peut au sein de la lettre du code",
+     "title": "« Sauve-qui-peut » au sein de « la lettre du code »",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 1312,
+     "text": "se sauver soi meme au detriment des autres 2 b",
+     "title": "« Se sauver soi-même au détriment des autres » (2-b)",
+     "key": ""
+    },
+    {
+     "level": 4,
+     "line": 1324,
+     "text": "contre attaquer action collective et coordonnee en vue d un interet commun 2 c d e",
+     "title": "« Contre-attaquer : action collective et coordonnée en vue d’un intérêt commun » (2 – c, d, e)",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 1409,
+     "text": "iii 3 3 gouvernance ouverte et publique pour des forks controverses",
+     "title": "III.3.3 Gouvernance ouverte et publique pour des Forks controversés",
+     "key": "III.3.3"
+    },
+    {
+     "level": 3,
+     "line": 1413,
+     "text": "to fork or not to fork 468 enjeux et controverses theoriques autour des forks",
+     "title": "« To Fork or not to Fork » [^468] : enjeux et controverses théoriques autour des Forks",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 1431,
+     "text": "la production d un fork processus incertain multi acteur et multiniveau",
+     "title": "La production d’un Fork : processus incertain, multi-acteur et multiniveau",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 1516,
+     "text": "arenes et dispositifs d expression du desaccord le camp du hard fork rallie par la majorite",
+     "title": "Arènes et dispositifs d’expression du désaccord : le camp du Hard Fork* rallié par la majorité",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 1532,
+     "text": "iii 3 4 fork you une scission surprise fondatrice et ses enseignements",
+     "title": "III.3.4 « Fork You ?! » : une scission surprise fondatrice et ses enseignements",
+     "key": "III.3.4"
+    },
+    {
+     "level": 3,
+     "line": 1536,
+     "text": "un hard fork et ses attendus theoriques",
+     "title": "Un Hard Fork et ses attendus théoriques",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 1550,
+     "text": "un hard fork contentieux inedit la secession d ethereum classic",
+     "title": "Un Hard Fork contentieux inédit : la sécession d’Ethereum Classic",
+     "key": ""
+    },
+    {
+     "level": 3,
+     "line": 1562,
+     "text": "se separer pour mieux se retrouver fin d une remise en ordre et ses enseignements",
+     "title": "Se séparer pour mieux se retrouver : fin d’une remise en ordre et ses enseignements",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 1586,
+     "text": "iii 4 conclusion du chapitre iii",
+     "title": "III.4 CONCLUSION DU CHAPITRE III",
+     "key": "III.4"
+    }
+   ]
+  },
+  "04_conclusion_FR_depot.md": {
+   "chapter": "ccl",
+   "lang": "fr",
+   "headings": [
+    {
+     "level": 1,
+     "line": 8,
+     "text": "conclusion generale",
+     "title": "CONCLUSION GÉNÉRALE",
+     "key": ""
+    },
+    {
+     "level": 2,
+     "line": 24,
+     "text": "resume de la these",
+     "title": "RÉSUMÉ DE LA THÈSE",
+     "key": "conclu_resume"
+    },
+    {
+     "level": 2,
+     "line": 48,
+     "text": "decrypter la crypto par l approche infrastructurelle",
+     "title": "DÉCRYPTER LA CRYPTO PAR L’APPROCHE INFRASTRUCTURELLE",
+     "key": "conclu_infra"
+    },
+    {
+     "level": 2,
+     "line": 64,
+     "text": "de l acephalisme apolitique des cm a l epreuve d une sociologie des crises",
+     "title": "DE L’ACÉPHALISME APOLITIQUE DES CM À L’ÉPREUVE D’UNE SOCIOLOGIE DES CRISES",
+     "key": "conclu_aceph"
+    },
+    {
+     "level": 2,
+     "line": 74,
+     "text": "une integration coherente des cm dans le champ de la theorie monetaire",
+     "title": "UNE INTÉGRATION COHÉRENTE DES CM DANS LE CHAMP DE LA THÉORIE MONÉTAIRE",
+     "key": "conclu_theo_mon"
+    },
+    {
+     "level": 2,
+     "line": 82,
+     "text": "un effort de traduction attentif aux et a l attention des acteurs",
+     "title": "UN EFFORT DE TRADUCTION ATTENTIF AUX ET À L’ATTENTION DES ACTEURS",
+     "key": "conclu_traduction"
+    },
+    {
+     "level": 2,
+     "line": 96,
+     "text": "les cm boucs emissaires commodes d un systeme monetaire en crise",
+     "title": "LES CM : BOUCS ÉMISSAIRES COMMODES D’UN SYSTÈME MONÉTAIRE EN CRISE ?",
      "key": "conclu_boucs"
     }
    ]
