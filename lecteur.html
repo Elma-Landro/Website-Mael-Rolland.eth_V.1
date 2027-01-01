@@ -1078,6 +1078,10 @@ body::before {
       <div class="graph-section-total" id="graph-section-total"></div>
       <button id="annot-mode-btn" onclick="toggleAnnotMode()" title="Mode annotation : sélectionnez du texte pour le lier à une entité">✎ ANNOTER</button>
     </div>
+    <div id="graph-readonly" hidden style="padding:16px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.55">
+      <p id="graph-readonly-text">Le graphe contextuel et les annotations de travail ne figurent pas dans cette diffusion. La thèse et la consultation partielle restent accessibles.</p>
+      <a id="graph-readonly-link" href="graphe.html" style="color:var(--gold2)">Ouvrir la consultation du graphe</a>
+    </div>
     <div class="graph-filters" id="graph-filters"><!-- populated --></div>
     <div id="cy-reader"></div>
     <div class="graph-stats">
@@ -1173,7 +1177,8 @@ const MAX_HIGHLIGHT   = 150;  // max entity names for DOM highlighting
 // PANEL_LAB vaut false et TOUT le code du laboratoire est inerte : aucun
 // élément injecté, tri canonique inchangé. Le mode choisi ne se persiste
 // jamais (ni localStorage ni URL) : il meurt avec l'onglet.
-const PANEL_LAB = new URLSearchParams(location.search).get('panelLab') === '1';
+const OWNER_GRAPH = false; /* explicit owner review build only */
+const PANEL_LAB = OWNER_GRAPH && new URLSearchParams(location.search).get('panelLab') === '1';
 let panelLabMode = 'legacy';  // 'legacy' | 'verified-first' | 'direct-count' | 'hybrid-cautious'
 
 const CHAPTERS_DEF = [
@@ -1287,15 +1292,19 @@ async function init() {
   renderChapterNav();
   if (PANEL_LAB) panelLabInit();   // mode laboratoire : opt-in par URL uniquement
   initReadingProgress();
-  loadAnnotations();
-  document.getElementById('reader-col').addEventListener('mouseup', handleReaderMouseUp);
+  if (OWNER_GRAPH) {
+    loadAnnotations();
+    document.getElementById('reader-col').addEventListener('mouseup', handleReaderMouseUp);
+  } else {
+    graphUnavailable();
+  }
   const params = new URLSearchParams(location.search);
   const chapter = CHAPTERS_DEF.find(c => c.id === params.get('chapter'));
   state.currentChapter = chapter?.id || 'intro';
   await setLang(params.get('lang') === 'en' ? 'en' : 'fr', location.hash);
 
   // Le texte et le PDF restent disponibles même sans graphe.
-  if (typeof cytoscape === 'undefined') return graphUnavailable();
+  if (!OWNER_GRAPH || typeof cytoscape === 'undefined') return graphUnavailable();
   await loadGraph();
   if (!state.graphData || !state.sectionEntitiesMap) return graphUnavailable();
   try {
@@ -1309,13 +1318,20 @@ async function init() {
 
 function graphUnavailable() {
   state.cy = null;
-  document.querySelector('.graph-col').style.display = 'none';
+  // Keep the side-panel's alternate route; the reader remains functional on
+  // desktop and mobile, but no raw graph or local annotations are activated.
+  document.getElementById('graph-readonly').hidden = false;
+  for (const id of ['graph-filters','cy-reader','annot-mode-btn','graph-section-name','graph-section-total']) {
+    document.getElementById(id).style.display = 'none';
+  }
+  document.querySelector('.graph-stats').style.display = 'none';
 }
 
 // ═══════════════════════════════════════════════════════
 //  DATA LOADING (graph + section map in parallel)
 // ═══════════════════════════════════════════════════════
 async function loadGraph() {
+  if (!OWNER_GRAPH) return;
   try {
     const [graphRes, sectionRes, overrideRes, anchorRes, headingsRes] = await Promise.all([
       fetch(GRAPH_FILE),
@@ -2068,6 +2084,8 @@ function updateReaderSource(def) {
     source.appendChild(a);
   };
   add("assets/MD/lecture.md", "Index Markdown FR/EN", "fr");
+  if (!OWNER_GRAPH) add(en ? 'graphe.html?lang=en' : 'graphe.html',
+      en ? 'Graph · partial consultation' : 'Graphe · consultation partielle', en ? 'en' : 'fr');
   if (en) {
     const notice = document.createElement('span');
     notice.className = 'translation';
@@ -2745,6 +2763,12 @@ function setLang(lang, hash = '') {
   document.querySelector('.site-subtitle').textContent = (en ? 'Thesis reader' : 'Lecteur de thèse') + ' · Maël Rolland (EHESS, 2024)';
   document.querySelector('.toc-title').textContent = en ? 'CONTENTS' : 'TABLE DES MATIÈRES';
   document.querySelector('.graph-header-title').textContent = en ? '◈ CONTEXT GRAPH' : '◈ GRAPHE CONTEXTUEL';
+  document.getElementById('graph-readonly-text').textContent = en
+    ? 'Context graph and working annotations are not included in this release. The thesis and partial consultation graph remain available.'
+    : 'Le graphe contextuel et les annotations de travail ne figurent pas dans cette diffusion. La thèse et la consultation partielle restent accessibles.';
+  const graphLink = document.getElementById('graph-readonly-link');
+  graphLink.href = en ? 'graphe.html?lang=en' : 'graphe.html';
+  graphLink.textContent = en ? 'Open the consultation graph' : 'Ouvrir la consultation du graphe';
   return loadChapter(state.currentChapter, hash);
 }
 

@@ -1,0 +1,841 @@
+{
+  "schema": "proposal-review-ledger-v1",
+  "sourceSha256": "eac0d62a7c0b0ced2672b20c83317335a1d0670dd9295e1dac53a88d1fd4de43",
+  "sourcePdfSha256": "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652",
+  "sourceGraph": "grc20-these-mael-rolland-v115.json",
+  "status": "needs_review",
+  "scope": "Supplemental publication exclusions, dated 2027-01-01. Argos–Thot and Minos observations, PDF page context checked; pointers are not confirmed evidence for every relation. No graph alterations, reversals or scientific arbitration.",
+  "displayReview": [
+    {
+      "indexZeroBased": 106,
+      "id": "n1PQEeEMacGSdeTaULSqgm",
+      "from": "587ec87def084d2c965bc33353a01985",
+      "predicate": "fork of",
+      "to": "933ea1ffffba4a38ac567d3c55cd8e73",
+      "locatorPages": "117, note 182",
+      "reason": "La filiation via Luckycoin doit être qualifiée, pas donnée comme directe."
+    },
+    {
+      "indexZeroBased": 399,
+      "id": "yX5SzjETgWpnyfVjqJw1eN",
+      "from": "6d520920dd3747afbfdd76ef66ded59b",
+      "predicate": "created",
+      "to": "e84089eb533445f6981db78c87085a56",
+      "locatorPages": "187",
+      "reason": "La formulation 'created' attribue la doctrine à une organisation sans preuve suffisante ici."
+    },
+    {
+      "indexZeroBased": 502,
+      "id": "Ppo3yJEzdJkC729vrKRBEJ",
+      "from": "ed7b68eeb3114b32a7ab0baabd62cc5a",
+      "predicate": "has crisis",
+      "to": "6b444dfd2cfe4786a214e3edef593d35",
+      "locatorPages": "287–301",
+      "reason": "ICO du DAO : distinguer collecte de fonds et crise."
+    },
+    {
+      "indexZeroBased": 2571,
+      "from": "73712fc1060c48fc8bcc52b1dee2137c",
+      "predicate": "modification resolves crisis (BIP)",
+      "to": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "locatorPages": "224–234",
+      "reason": "Correctif d'urgence et procédure de proposition BIP sont distincts."
+    },
+    {
+      "indexZeroBased": 2572,
+      "from": "143db183ec7546c08334461b0625e9d8",
+      "predicate": "triggers escalation of",
+      "to": "896a139f04884630842b8c848ebdca94",
+      "locatorPages": "224–234, 283",
+      "reason": "Évaluation et révélation publique sont des phases successives ; escalade causale à vérifier."
+    },
+    {
+      "indexZeroBased": 2762,
+      "from": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "predicate": "inspired by",
+      "to": "4c6fd0d7d2dd48b3ba56eb748ecbe212",
+      "locatorPages": "111–118, 123–126",
+      "reason": "Orientation chronologique à requalifier ; antériorité ne suffit pas à valider l'influence."
+    },
+    {
+      "indexZeroBased": 2763,
+      "from": "4c6fd0d7d2dd48b3ba56eb748ecbe212",
+      "predicate": "inspired by",
+      "to": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "locatorPages": "111–118, 123–126",
+      "reason": "Orientation chronologique à requalifier ; antériorité ne suffit pas à valider l'influence."
+    },
+    {
+      "indexZeroBased": 2962,
+      "from": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "predicate": "inspired by",
+      "to": "5fd4d8dcdc404c1998aa8015ff944ecb",
+      "locatorPages": "111–118, 123–126",
+      "reason": "Orientation chronologique à requalifier ; antériorité ne suffit pas à valider l'influence."
+    },
+    {
+      "indexZeroBased": 2963,
+      "from": "5fd4d8dcdc404c1998aa8015ff944ecb",
+      "predicate": "inspired by",
+      "to": "4322f9923b8442358e0b8e700cd613dc",
+      "locatorPages": "111–118, 123–126",
+      "reason": "Orientation chronologique à requalifier ; antériorité ne suffit pas à valider l'influence."
+    },
+    {
+      "indexZeroBased": 2964,
+      "from": "933ea1ffffba4a38ac567d3c55cd8e73",
+      "predicate": "inspired by",
+      "to": "587ec87def084d2c965bc33353a01985",
+      "locatorPages": "111–118, 123–126",
+      "reason": "Orientation chronologique à requalifier ; antériorité ne suffit pas à valider l'influence."
+    },
+    {
+      "indexZeroBased": 2988,
+      "from": "5fd4d8dcdc404c1998aa8015ff944ecb",
+      "predicate": "inspired by",
+      "to": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "locatorPages": "111–118, 123–126",
+      "reason": "Orientation chronologique à requalifier ; antériorité ne suffit pas à valider l'influence."
+    },
+    {
+      "indexZeroBased": 4434,
+      "id": "r67e4bb58d911475d836c1f",
+      "from": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "predicate": "decision_emerges_from",
+      "to": "344699b9593049aab807def5c05579cc",
+      "locatorPages": "224–234, 283",
+      "reason": "Distinguer arène privée de traitement et publication du correctif dans le dépôt."
+    },
+    {
+      "indexZeroBased": 5130,
+      "id": "rb6b68ce9a45545109c7aef",
+      "from": "815d09b01606439b8ad159c4ec89eaad",
+      "predicate": "precursor of",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "locatorPages": "111–118",
+      "reason": "Orientation 'précurseur' à vérifier face à la chronologie des altcoins."
+    },
+    {
+      "indexZeroBased": 6076,
+      "id": "985b8ef664ae427e7da4182bfcbb501c",
+      "from": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 6295,
+      "id": "829194c5d30a443f49789e179d8e57a8",
+      "from": "4ceab8fe810c40ea912957840fd6d593",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 6951,
+      "id": "4983fd127b62feaa2a375ca42dce38ec",
+      "from": "4d915f21188945fbb8c5b856f1362640",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 6994,
+      "id": "3b08d2c19e7ce4698cad0598d678ecb3",
+      "from": "5ea44d21a07d4d13a6f1d6677936b8e7",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 7462,
+      "id": "e93db1e3659f006199f0a0297ccdbadc",
+      "from": "41e14735f0af4e9a832041a8168cc4e9",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 7484,
+      "id": "538149327d030402743f1cd03aa5e451",
+      "from": "a2c452a77b394a9d836eed0e16ed5851",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 7548,
+      "id": "14bbb3549bfca214b9e1796cbce51e25",
+      "from": "6c2bbf0e45bc44ffa1d65b186df700c0",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 7761,
+      "id": "c5043d16b14c2dba419c346186873373",
+      "from": "4518f007658e4fce9cafcf06a922fcb0",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8231,
+      "id": "5f9b7e0701b85322e91cfde421d85d14",
+      "from": "68999dd6e7d64457b1f9a77ebd61a3e2",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8282,
+      "id": "d1b4c1de5b05e27768714eb26eda6cb8",
+      "from": "55fe068d49e04e379fa6b0ccfcd3b3e0",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8314,
+      "id": "5c3ae18c339117efdf3fd97eec1bed27",
+      "from": "8f8adbbb5da5460eaacedc696259ce56",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8346,
+      "id": "c813a0ca4785b7d59626a3e95d4122fb",
+      "from": "cf44312c32734899b2de9c7efdf1e3c2",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8378,
+      "id": "f7dff4a808c4d62fd8f730880b3a55fd",
+      "from": "ec999565ab0e4474a00a79a2dd6f705e",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8429,
+      "id": "0261cb81be055e20ab8881f9d08f2554",
+      "from": "d9cbeb9053194544b2a6efc5e1277854",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8518,
+      "id": "52df55817a46a2faa6b3ba808c0959b9",
+      "from": "cd5fe8d501bd468abd0be818a6237cd0",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8550,
+      "id": "c863a6fa40b228d6d15cd839874151a1",
+      "from": "f608f24486464db7af3b43a2e014948f",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8582,
+      "id": "65ef27a6842be9ca526e013b722a1436",
+      "from": "c149df7c23504f61b048c92e25d4d448",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 8652,
+      "id": "bb2881ea23f644e42dbd72c7dab918f7",
+      "from": "50691d10d9794d1fa8dbee96558bc48b",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 10000,
+      "id": "dad9e4d69335a767053896cb43910c9a",
+      "from": "ed2c565cbede474da7b6144bcb22d753",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 10021,
+      "id": "093b8efc0ce60c1059b4d822996bcf4c",
+      "from": "46111186b53041829a0a98218f9611fe",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 10477,
+      "id": "3f40f62b658f61d29dae3267ec700458",
+      "from": "d47c813a4d0c424cb80422ff6e6109f9",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 10519,
+      "id": "93ebaea3fa389afda7b235056d3cf768",
+      "from": "d8b2aecc33714e7dbe6864d9c18b6763",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 10539,
+      "id": "121137e2e700b2ada59e6823e43fd74c",
+      "from": "bb565b2132f5430eac529b953711be41",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 10793,
+      "id": "e299c4d3116301a6ee8f01332efb2c31",
+      "from": "3a5f6962ebb4440283c245a23655a5a6",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 10796,
+      "id": "7b4a616b3c43838d211437b76aba7c0d",
+      "from": "77653956f06d4f0092bb4d8f73c08a2e",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 11942,
+      "id": "8b598c4e70c9a156c449b35376b1035f",
+      "from": "9d425e7aa3f240f293ef2e4a599b9508",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 12042,
+      "id": "d1df26c361191dfa9a23e8e0855abbe9",
+      "from": "f4bce8c3ea334ce58e52947ddbb904a0",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 12224,
+      "id": "8689db1316bdd715f60cd6443547354f",
+      "from": "9bb3a42b1516409087bb4f9b2bb2fca1",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 12329,
+      "id": "87a0eb922ebb61022a89459d0babe159",
+      "from": "f29acd635e1c44ba86a784105abe2c7c",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 12354,
+      "id": "cd1b9007adb9e81268cb1bdf4f2b02f5",
+      "from": "c074a54900984f96a73f01d6c6d33acf",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 12555,
+      "id": "11045480d0f99269b9270a411df5a24d",
+      "from": "5a99dfabdeb9427ba01dbf5ca679eefe",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 12687,
+      "id": "a2af340722e6d9a6becf525bcc6336be",
+      "from": "d66c71ecbe704ee3ad1f4c89d315c09b",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 12839,
+      "id": "bf10c7fbdef64f62b0119f2201fbd325",
+      "from": "2e727cde8ac545ea9ec6a7c421c90b7d",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 12886,
+      "id": "c2a38a21bc903c0ecd773b8dc2219dd5",
+      "from": "a6358ecb9c27498c95ad1b74f102d673",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 12997,
+      "id": "5d319960923e09bcab0b3ac63662d95c",
+      "from": "9f3979e7d48941c68dc0451c60dea3ec",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 13040,
+      "id": "744cfbeef7292a7a68f8db5d167b980e",
+      "from": "b14deecace194e179efe007062f88fa1",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 13198,
+      "id": "9369a07fe5553d4a6da17ebb358b3ab5",
+      "from": "ba50be2a3b734153b81a7db68b114bb7",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 13344,
+      "id": "3c2546ebc0ff1e85db2c5c07ff7875ab",
+      "from": "899489022767420d91bd7b0975ef14e2",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 13365,
+      "id": "c90f581c2ae1a5ae1d5e3bcd0dcf51d9",
+      "from": "64a50fdaba0d42c0a0419ff0484c41cc",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 13518,
+      "id": "1242e418bafebdc559509dbe42266523",
+      "from": "9d26a5d6d4054ebca57178c2e667d96d",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 13561,
+      "id": "3a5267bf8e1abd8cc07b24648fd6a525",
+      "from": "8447170cc50543d3958c39269c4b35b2",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 13713,
+      "id": "010af92b51724ad3e45cfeac74cfe2c3",
+      "from": "17a6cd8817184335a28c78b7ba6352d4",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 13946,
+      "id": "c308a0892146650246c0ff1f59d3d8e3",
+      "from": "6e596990cb144baaa4a29308dce1e21c",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 14150,
+      "id": "5cbddd7f6e1d74f5dc97d26a7d05bdc6",
+      "from": "c7666ecb5b4040be8a7d00381b74a71e",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 14173,
+      "id": "230665f02b277ea9c80effd85e488ce1",
+      "from": "4dfbecfb7d33420fb661d57ef32317c4",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 14195,
+      "id": "635324a0a1e5d860cf8ef7e9d2425e81",
+      "from": "8543e5893df14affadc717d809a65a66",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 14358,
+      "id": "a433167b091a71d69162fa3383f3ca3b",
+      "from": "61feb8a11ef143fbb0f3810ea1087e1d",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 14472,
+      "id": "8c473324afdadb394fec0029e60dfb68",
+      "from": "7ad159adcd19445d9f6f0f90a56fd031",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 14572,
+      "id": "56c8538ad504efe3eba790a4e0416f1e",
+      "from": "8e534d6ef22a42ad85b53a245c44aa15",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 14654,
+      "id": "fabf8f9d7f358685f44fa60841e94b1b",
+      "from": "6e2f338bb3bc4a04aa0fa3dfa8931318",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 14723,
+      "id": "dc83200dd6b57f6dc91d7b02c61301f0",
+      "from": "de4d9aeaf0fe4fa592547f8b5b079cb4",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 14744,
+      "id": "5dc84d1af8fe50f9a00c2cccfc3c1da9",
+      "from": "2c8b906254db4fed82630c648b335fc2",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 15001,
+      "id": "f202a0d68697c0d90c6ee75f1fc7e714",
+      "from": "ce33e4302d534aa98d6fdf7e1c0d1fb1",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 15165,
+      "id": "eea9014af013685bea49443a201745b7",
+      "from": "4de0b15f142f4906a4675b400c0731d7",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 15241,
+      "id": "16d2c221e9c9013c6f42e320cfb20003",
+      "from": "d3afab4dead340bea7fc4223a6cd7c87",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 15262,
+      "id": "c18fcedb021bb27322379f3623fa2061",
+      "from": "328882c6970247c19edf1db8f5d0dc60",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 15305,
+      "id": "42f1ee470be766b4fff3be256c2a639d",
+      "from": "11df7498bcf04c71b588d4bb2f6def18",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 15410,
+      "id": "f2a14b1cc6b5a4c6f969375994729458",
+      "from": "44b965ba542d41738e0ad605bc0e025d",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 15725,
+      "id": "9fdff21c3b3a522c5ae964fe792174b3",
+      "from": "c5f0d6a944544c3c93bdd731dbc83096",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 15748,
+      "id": "f993f42f8f5b0f695f68fd1562adf619",
+      "from": "3e1179f56c4e4340bcc55fcf1f569c6b",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 16005,
+      "id": "ffb57d741776758af7289efbd9d960f9",
+      "from": "d5113574db884ea296f755f89c3b86c7",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 16644,
+      "id": "f76c919ab6f1a924bb1aeaea27718eaa",
+      "from": "944ea610bc09480fbefccb064b48d192",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 16846,
+      "id": "561de46ca7ed2916c21fe2184842c19c",
+      "from": "1ec92dbbf42d4d5cbc23f35fe3ec0e64",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 16867,
+      "id": "91ef33ed07d7f39ce1ca12ba4adaf223",
+      "from": "c5b853a4aa0447ed88bc11828a8c805c",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 17552,
+      "id": "4c609c74e5c8beb77df9f4df8563b0bc",
+      "from": "f22cf43a1b32f2caa862654431e1ffbd",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 17620,
+      "id": "10e2d18a6de20660af4ac284a8625550",
+      "from": "f0197a1202d1a60d0741096d307cf7eb",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19974,
+      "id": "12bfa008-4dab-4feb-b7c8-dfae0423c0b8",
+      "from": "41714811849844938debb935f0609cda",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19975,
+      "id": "bd25838c-8b38-4a70-a9fe-a350d274d479",
+      "from": "51170fe3b52443ff9cbe0e6082693e86",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19976,
+      "id": "2925e855-f67f-4542-b9ad-309caeb15687",
+      "from": "51708bfc1b1a42019cd15fbb09fbaf7a",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19977,
+      "id": "4f9a0954-6e5f-4316-ac1e-19bf5c9609e6",
+      "from": "bfeec36335c347b8b19d08193792925c",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19978,
+      "id": "d3978d34-8fb2-422a-b88a-9efc6011385e",
+      "from": "6d520920dd3747afbfdd76ef66ded59b",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19979,
+      "id": "0539a688-9abf-4899-a161-82363e7154b7",
+      "from": "c4ff6f8bb34a4bc4acf61ebb16943bde",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19981,
+      "id": "cab8ca43-534f-44f0-bcf2-ff873394cc06",
+      "from": "4460473303a348e8bb7e743d85eb8c23",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19982,
+      "id": "0f35aa6f-1b32-4971-8a4b-6cc53632395e",
+      "from": "7b29b0d2d8404396bbaa5742e07d8f21",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19988,
+      "id": "7813ab60-23b4-4a7e-8211-db3ff2cb762c",
+      "from": "a3d5db5e8de7bdb604321ffb6990a1cb",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19989,
+      "id": "b651d6ab-370e-4e54-935c-de369ad42d08",
+      "from": "de6da7fa28334c408e51269ba447a482",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 19991,
+      "id": "6164a9e6-b68e-4fd0-92f9-35e68047ea7d",
+      "from": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "predicate": "appears in section",
+      "to": "d622d318825741cda43212d7831a88c7",
+      "locatorPages": "185 (titre de II.3, pas une preuve de chacune des 77 relations)",
+      "reason": "Cible typée Concept dont le libellé est le titre de la section II.3. La correspondance avec une section du texte est à revoir ; ne pas relier comme preuve documentaire."
+    },
+    {
+      "indexZeroBased": 20008,
+      "id": "0444cefd-a49b-4fd2-a05b-243b04ff0d32",
+      "from": "ed7b68eeb3114b32a7ab0baabd62cc5a",
+      "predicate": "demonstrates",
+      "to": "d337ebdb9be74af2b5324f472235f095",
+      "locatorPages": "329",
+      "reason": "Le slogan Code is Law et sa mise à l'épreuve ne constituent pas une démonstration automatique."
+    },
+    {
+      "indexZeroBased": 20015,
+      "id": "f145f975-a312-4324-a808-4ff24decac71",
+      "from": "ed7b68eeb3114b32a7ab0baabd62cc5a",
+      "predicate": "triggers",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "locatorPages": "301, 320–325, 329",
+      "reason": "Le contrat, l'attaque, le désaccord et la décision de bifurcation ne sont pas une chaîne causale mécanique."
+    }
+  ],
+  "id": "decision-2027-01-01-consultation-supplement",
+  "decisionText": "Proposer des exclusions supplémentaires pour la projection de lecture uniquement ; relations à réexaminer.",
+  "decisionType": "presentation",
+  "author": "Dédale, Argos–Thot et Minos · coordination Hermès",
+  "date": "2027-01-01",
+  "rationale": "Séparer les assertions de causalité, les erreurs possibles de chronologie, et les associations documentaires dont la cible ne typifie pas une section. Les pages sont des contextes proposés. Aucune modification du graphe ni décision scientifique enregistrée.",
+  "affectedFiles": [
+    "scripts/vitrine_graph_projection.py",
+    "docs/release/consultation-v2-scope-2027-01-01.md"
+  ],
+  "sourceCommit": "c6e1508aeeafc375029e268842c0791e6708cbd2"
+}

@@ -44,8 +44,10 @@
         "ThesisSection"
       ],
       "count": 541,
-      "status": "editorial",
-      "readBy": [],
+      "status": "structural",
+      "readBy": [
+        "scripts/release_vitrine.py"
+      ],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": ""
@@ -76,7 +78,7 @@
       "readBy": [
         "curriculum-fr.html",
         "curriculum.html",
-        "graphe.html",
+        "graphe-atelier.html",
         "graphe.panel-render.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
@@ -117,6 +119,7 @@
         "crisis-fr.html",
         "crisis.html",
         "scripts/match_chronology_events.py",
+        "scripts/release_vitrine.py",
         "scripts/verif_doublons.py"
       ],
       "vocabulary": null,
@@ -184,7 +187,7 @@
       "count": 332,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "lecteur.html"
       ],
       "vocabulary": null,
@@ -286,7 +289,8 @@
       "readBy": [
         "crisis-fr.html",
         "crisis.html",
-        "graphe.html",
+        "graphe-atelier.html",
+        "graphe.lecture.js",
         "graphe.panels.js",
         "lecteur.html",
         "scripts/audit_section_page_start.py",
@@ -327,6 +331,7 @@
         "cv-fr.html",
         "cv.html",
         "graph-worker.mjs",
+        "graphe-atelier.html",
         "graphe.html",
         "graphe.state.js",
         "graphe.ui-entity-forms.js",
@@ -381,6 +386,7 @@
         "scripts/make_v112_apply_chronology_dates_patch.py",
         "scripts/make_v3_3_catalogue.py",
         "scripts/match_chronology_events.py",
+        "scripts/release_vitrine.py",
         "scripts/verif_doublons.py",
         "workshop/scripts/lint-workshop-artifacts.mjs"
       ],
@@ -399,7 +405,7 @@
       "count": 236,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "graphe.panel-render.js",
         "graphe.story-helpers.js",
         "lecteur.html",
@@ -425,11 +431,13 @@
       "count": 233,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
+        "graphe.lecture.js",
         "graphe.story-helpers.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
         "scripts/check_citation_pages.py",
+        "scripts/check_graph_consultation.mjs",
         "scripts/sourcequote-migration/apply.mjs",
         "scripts/sourcequote-migration/normalize.mjs"
       ],
@@ -484,6 +492,8 @@
       "readBy": [
         "collaborate-fr.html",
         "collaborate.html",
+        "graphe.html",
+        "graphe.lecture.js",
         "graphe.ui-entity-forms.js",
         "index-fr.html",
         "index.html",
@@ -558,8 +568,10 @@
       "count": 144,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
+        "graphe.lecture.js",
         "scripts/add_statut_ligne.py",
+        "scripts/check_graph_consultation.mjs",
         "scripts/decode_chronologie.py",
         "scripts/make_v100_section_migration.py",
         "scripts/make_v101_drop_orphan_ops.py",
@@ -579,7 +591,9 @@
         "scripts/make_v3_3_catalogue.py",
         "scripts/make_v98_add_missing_chronology_events.py",
         "scripts/make_v99_wire_maturation_phase.py",
-        "scripts/match_chronology_events.py"
+        "scripts/match_chronology_events.py",
+        "scripts/release_vitrine.py",
+        "scripts/vitrine_graph_projection.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -717,7 +731,7 @@
         "crisis-fr.html",
         "crisis.html",
         "graph-worker.mjs",
-        "graphe.html",
+        "graphe-atelier.html",
         "graphe.ui-filters.js",
         "graphe.ui-panel-actions.js",
         "graphe.ui-panel.js",
@@ -755,7 +769,8 @@
         "scripts/preflight_candidate_patches.py",
         "scripts/remap_section_keys.py",
         "scripts/sourcequote-migration/apply.mjs",
-        "scripts/verif_doublons.py"
+        "scripts/verif_doublons.py",
+        "scripts/vitrine_graph_projection.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -859,7 +874,7 @@
       "count": 84,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "lecteur.html",
         "scripts/audit_section_page_start.py",
         "scripts/build_anchor_weights.py",
@@ -1861,6 +1876,7 @@
       "count": 15,
       "status": "structural",
       "readBy": [
+        "graphe.lecture.js",
         "scripts/make_v104_ethereum_hard_forks.py"
       ],
       "vocabulary": [
@@ -1924,7 +1940,7 @@
       "status": "structural",
       "readBy": [
         "export/scripts/export-workshop-to-public.mjs",
-        "graphe.html",
+        "graphe-atelier.html",
         "grc20-publish.mjs",
         "lecteur.html",
         "scripts/apply-sourcequote-phases.mjs",
@@ -2168,7 +2184,7 @@
       "count": 8,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
         "lecteur.html",
         "scripts/make_v102_restore_domain_ii.py"
       ],
@@ -2425,7 +2441,7 @@
       "count": 6,
       "status": "structural",
       "readBy": [
-        "graphe.html"
+        "graphe-atelier.html"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -2460,6 +2476,7 @@
       "count": 6,
       "status": "structural",
       "readBy": [
+        "graphe.lecture.js",
         "scripts/derive_section_tree.py",
         "scripts/make_v107_wire_chapter_I_tree.py",
         "scripts/make_v108_realign_relation_section_keys.py",
@@ -3113,8 +3130,9 @@
         "crisis.html",
         "curriculum-fr.html",
         "curriculum.html",
-        "graphe.html",
+        "graphe-atelier.html",
         "lecteur.html",
+        "scripts/release_vitrine.py",
         "soutenance-edition-fr.html",
         "soutenance-edition.html",
         "soutenance-fr.html",
@@ -3218,6 +3236,7 @@
         "scripts/add_statut_ligne.py",
         "scripts/apply-sourcequote-phases.mjs",
         "scripts/audit_graph.py",
+        "scripts/build_vitrine.py",
         "scripts/check_anchoring.py",
         "scripts/make_section_creation_patch.py",
         "scripts/make_section_migration_patch.py",
@@ -3239,7 +3258,8 @@
       "count": 2,
       "status": "structural",
       "readBy": [
-        "graphe.html",
+        "graphe-atelier.html",
+        "graphe.lecture.js",
         "scripts/apply-sourcequote-phases.mjs",
         "scripts/sourcequote-migration/apply.mjs",
         "scripts/sourcequote-migration/report.mjs",
@@ -3476,8 +3496,12 @@
         "Reference"
       ],
       "count": 2,
-      "status": "editorial",
-      "readBy": [],
+      "status": "structural",
+      "readBy": [
+        "graphe.lecture.js",
+        "scripts/check_graph_consultation.mjs",
+        "scripts/vitrine_graph_projection.py"
+      ],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": "Plage de pages bibliographique (domaine Reference). Collision lexicale avec l'API pypdf (`lecteur.pages`, `self.pages`) : scripts/audit_section_page_start.py nomme la chaine sans jamais lire cet attribut du graphe — il est desormais EXCLU de `readBy` par EXCLUSIONS_READ_BY, et `status` retrouve sa valeur juste."
@@ -3511,7 +3535,7 @@
       "readBy": [
         "crisis-fr.html",
         "crisis.html",
-        "graphe.html",
+        "graphe-atelier.html",
         "scripts/add_statut_ligne.py",
         "scripts/apply-sourcequote-phases.mjs",
         "scripts/match_chronology_events.py"
@@ -3818,8 +3842,10 @@
         "Capability"
       ],
       "count": 1,
-      "status": "editorial",
-      "readBy": [],
+      "status": "structural",
+      "readBy": [
+        "scripts/vitrine_graph_projection.py"
+      ],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": ""
@@ -4628,6 +4654,7 @@
       "count": 1,
       "status": "structural",
       "readBy": [
+        "graphe.lecture.js",
         "story-presets.mjs"
       ],
       "vocabulary": null,
@@ -5213,8 +5240,12 @@
       "count": 1,
       "status": "structural",
       "readBy": [
-        "graphe.html",
-        "lecteur.html"
+        "graphe-atelier.html",
+        "graphe.lecture.js",
+        "lecteur.html",
+        "scripts/check_graph_consultation.mjs",
+        "scripts/release_vitrine.py",
+        "scripts/vitrine_graph_projection.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -5591,7 +5622,8 @@
       "count": 1,
       "status": "structural",
       "readBy": [
-        "graphe.html"
+        "graphe-atelier.html",
+        "graphe.lecture.js"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -5714,7 +5746,8 @@
       "status": "structural",
       "readBy": [
         "crisis-fr.html",
-        "crisis.html"
+        "crisis.html",
+        "graphe.lecture.js"
       ],
       "vocabulary": null,
       "derivedFrom": null,

@@ -255,6 +255,10 @@ EXCLUSIONS_READ_BY.setdefault('critical', set()).add('crisis.html')
 EXCLUSIONS_READ_BY.setdefault('title', set()).add('graphe.story-helpers.js')
 EXCLUSIONS_READ_BY.setdefault('url', set()).add('scripts/check_graph_panels.mjs')
 
+# Carnet : ce constructeur lit un catalogue éditorial indépendant, jamais le graphe.
+for _cle in ('slug', 'year', 'title', 'date', 'source', 'summary', 'count'):
+    EXCLUSIONS_READ_BY.setdefault(_cle, set()).add('scripts/build_carnet.py')
+
 SCRIPTS_ENUMERANTS = frozenset({
     'scripts/audit_chronology_dates.py',
 })

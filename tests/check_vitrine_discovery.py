@@ -149,8 +149,8 @@ def check_regressions():
             else:
                 raise AssertionError("Expected simulated failure")
         assert not target.exists() and not list(Path(temp).iterdir())
-        def succeed(staged, base, compress, offline, private):
-            assert private
+        def succeed(staged, base, compress, offline, private, owner):
+            assert private and not owner
             staged.mkdir()
             (staged / "complete").touch()
         with patch("build_vitrine.assemble", side_effect=succeed):
@@ -186,7 +186,7 @@ def check_contact_and_retired_material(root):
         assert path.name not in retired, path
         if path.suffix in (".html", ".xml") or path.name == "llms.txt":
             raw = path.read_text()
-            assert not any(item in raw for item in retired), path
+            assert not any(re.search(r"(?<![\w-])" + re.escape(item) + r"(?![\w-])", raw) for item in retired), path
             assert "formsubmit.co" not in raw.casefold(), path
     for target in ("contact.html", "contact-fr.html"):
         raw = (root / target).read_text()

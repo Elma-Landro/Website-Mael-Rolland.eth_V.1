@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "articles": [
+    {
+      "slug": "bauwens",
+      "published": "2026-12-04",
+      "kind": "article",
+      "mirror_source": false,
+      "images": [],
+      "fr": {
+        "title": "“Insight Report” - Entretien externe n°2 : Michel Bauwens (P2P Foundation)",
+        "summary": "Michel Bauwens explore les liens entre communs, gouvernance Web3 et économie coopérative, à partir de deux entretiens du Samouraï Research Lab.",
+        "original": "https://www.samourai.world/fr/blog/insight-report-entretien-externe-n-2-michel-bauwens/",
+        "date_label": "4 décembre 2026"
+      },
+      "en": {
+        "title": "“Insight Report” Series: External Interview #2 — Michel Bauwens (P2P Foundation)",
+        "summary": "Michel Bauwens explores the links between the commons, Web3 governance and the cooperative economy in two Samouraï Research Lab interviews.",
+        "original": "https://www.samourai.world/blog/insight-report-series-external-interview-2-michel-bauwens/",
+        "date_label": "4 December 2026"
+      }
+    },
+    {
+      "slug": "communs",
+      "published": "2026-06-23",
+      "kind": "article",
+      "mirror_source": true,
+      "images": [
+        "communs.png",
+        "communs-thumb.webp"
+      ],
+      "fr": {
+        "title": "Crypto (anti-)communs ? Controverses autour du statut de Bitcoin et des blockchains publiques comme communs numériques - Partie 1",
+        "summary": "Bitcoin et les blockchains publiques sont-ils des communs numériques ? La première partie cartographie la controverse et interroge la notion de communs.",
+        "original": "https://www.samourai.world/fr/blog/crypto-anti-communs-controverses-autour-du-statut-de-bitcoin-et-des-blockchains-publiques-comme/",
+        "date_label": "23 juin 2026"
+      },
+      "en": {
+        "title": "Crypto (Anti-)Commons? Controversies Surrounding the Status of Bitcoin and Public Blockchains as Digital Commons—Part 1",
+        "summary": "Can Bitcoin and public blockchains be called digital commons? Part 1 maps the controversy and asks which idea of the commons the question invokes.",
+        "original": "https://www.samourai.world/blog/crypto-anti-commons-controversies-surrounding-the-status-of-bitcoin-and-public-blockchains-as-dig/",
+        "date_label": "23 June 2026"
+      }
+    },
+    {
+      "slug": "paris8",
+      "published": "2026-01-20",
+      "kind": "article",
+      "mirror_source": true,
+      "images": [],
+      "fr": {
+        "title": "« Event Report » - journée d'études sur les communs numériques : bilan et perspectives",
+        "summary": "Compte rendu d’une journée d’étude à Paris 8 sur les communs numériques, leurs filiations, leurs tensions et leurs perspectives politiques.",
+        "original": "https://www.samourai.world/fr/blog/event-report-journ%C3%A9e-d-%C3%A9tudes-sur-les-communs-num%C3%A9riques-bilan-et-perspectives/",
+        "date_label": "20 janvier 2026"
+      },
+      "en": {
+        "title": "« Event Report » - Study Day on Digital Commons: Review and Outlook",
+        "summary": "An analytical report from a Paris 8 study day on digital commons, their intellectual lineages, political tensions, and future perspectives.",
+        "original": "https://www.samourai.world/blog/event-report-study-day-on-digital-commons-review-and-outlook/",
+        "date_label": "20 January 2026"
+      }
+    },
+    {
+      "slug": "glossaire",
+      "published": "2026-01-13",
+      "kind": "article",
+      "mirror_source": true,
+      "images": [],
+      "fr": {
+        "title": "Glossaire Coopérative & Web3 (V.0.1)",
+        "summary": "Un glossaire vivant entre vocabulaires coopératif et Web3 — pour les coopératives qui découvrent la DAO, et les communautés Web3 qui découvrent la SCOP.",
+        "original": "https://www.samourai.world/fr/blog/glossaire-coop%C3%A9rative-web3-v-0-1/",
+        "date_label": "13 janvier 2026"
+      },
+      "en": {
+        "title": "Cooperative & Web3 Glossary (V.0.1)",
+        "summary": "A living glossary translating between cooperative and Web3 vocabularies — for coops meeting the DAO, and Web3 communities meeting the SCOP.",
+        "original": "https://www.samourai.world/blog/cooperative-web3-glossary-v-0-1/",
+        "date_label": "13 January 2026"
+      }
+    },
+    {
+      "slug": "phil-h",
+      "published": "2025-12-12",
+      "kind": "article",
+      "mirror_source": true,
+      "images": [],
+      "fr": {
+        "title": "“Insight Report” - Entretien externe n°1 : Phil H.",
+        "summary": "Premier volet d'une série d'entretiens sur les gouvernances distribuées : une matrice de positionnement Web3 / coopératif, avec le témoignage de Phil H.",
+        "original": "https://www.samourai.world/fr/blog/insight-report-entretien-externe-n-1-phil-h/",
+        "date_label": "12 décembre 2025"
+      },
+      "en": {
+        "title": "\"Insight Report\" Series: External Interview #1 — Phil H.",
+        "summary": "First of an interview series on distributed governance — opening with a recording that failed, and what that reveals about fieldwork infrastructure.",
+        "original": "https://www.samourai.world/blog/insight-report-series-external-interview-1-phil-h/",
+        "date_label": "12 December 2025"
+      }
+    },
+    {
+      "slug": "presentation",
+      "published": "2025-11-25",
+      "kind": "article",
+      "mirror_source": true,
+      "images": [],
+      "fr": {
+        "title": "Présentation — Maël Rolland x Samouraï Coop",
+        "summary": "Maël Rolland, socio-économiste et docteur de l’EHESS, rejoint Samouraï Coop comme chercheur en résidence au Samouraï Governance Research Lab.",
+        "original": "https://www.samourai.world/fr/blog/presentation-mael-rolland-x-samourai-coop/",
+        "date_label": "25 novembre 2025"
+      },
+      "en": {
+        "title": "Presentation — Maël Rolland x Samouraï Coop",
+        "summary": "Maël Rolland, socio-economist and EHESS doctor, joins Samouraï Coop as independent researcher in residence at the Governance Research Lab.",
+        "original": "https://www.samourai.world/blog/presentation-ma%C3%ABl-rolland-x-samoura%C3%AF-coop/",
+        "date_label": "25 November 2025"
+      }
+    },
+    {
+      "slug": "institutional",
+      "published": "2025-11-05",
+      "kind": "institutional",
+      "mirror_source": false,
+      "images": [],
+      "fr": {
+        "title": "Samouraï Governance Research Lab : une nouvelle étape pour la coopérative",
+        "summary": "Samouraï Coop ouvre un laboratoire de recherche sur les gouvernances coopératives et distribuées : huit ans d’expérimentation, et ce qu’il veut documenter.",
+        "original": "https://www.samourai.world/fr/blog/samourai-governance-research-lab-une-nouvelle-etape-pour-la-cooperative/",
+        "date_label": "5 novembre 2025"
+      },
+      "en": {
+        "title": "Samouraï Governance Research Lab: A New Milestone for the Cooperative",
+        "summary": "Samouraï Coop opens a research lab on cooperative and distributed governance — how eight years of building led here, and what it sets out to document.",
+        "original": "https://www.samourai.world/blog/samoura%C3%AF-governance-research-lab-une-nouvelle-%C3%A9tape-pour-la-coop%C3%A9rative/",
+        "date_label": "5 November 2025"
+      }
+    }
+  ]
+}

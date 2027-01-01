@@ -1,0 +1,1333 @@
+{
+  "schema": "consultation-public-review-v1",
+  "sourceSha256": "eac0d62a7c0b0ced2672b20c83317335a1d0670dd9295e1dac53a88d1fd4de43",
+  "sourcePdfSha256": "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652",
+  "scope": "Sélection contextuelle de liens historiques publics relus dans le PDF déposé. Aucun attribut, témoignage, texte cité, identité privée ni correction canonique. Les affiliations sont historiques, non actuelles. Les relations orientées conservent leur direction v115.",
+  "nodes": [
+    {
+      "id": "44e842cde307496fb3701b6570386316",
+      "kind": "GovernanceProcess",
+      "label": "GovernanceProcess — CVE-2018-17144 résolution (septembre 2018)",
+      "pages": [
+        224,
+        225,
+        233,
+        234,
+        235
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "2cc2e87266524c59bfd887bd0280661a",
+      "kind": "Person",
+      "label": "Awemany",
+      "pages": [
+        224,
+        225,
+        233,
+        234
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "548ff3dd6ad548cbb34ee9ed853273ab",
+      "kind": "Person",
+      "label": "Matt Corallo",
+      "pages": [
+        225,
+        235
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "c6ce8b085fbc4e8e9142f2d0e73a3078",
+      "kind": "Person",
+      "label": "Pieter Wuille",
+      "pages": [
+        234,
+        235
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "728bc85a162d4419b31672b06ce8e96a",
+      "kind": "Person",
+      "label": "Greg Maxwell",
+      "pages": [
+        205,
+        234,
+        235
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "1b713b5b8ed045b09cd9e8ad988950e8",
+      "kind": "Organization",
+      "label": "Chaincode Labs",
+      "pages": [
+        235
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "e95fbcd916bb417dbcbaabeadb0e11b8",
+      "kind": "Person",
+      "label": "Alex Morcos",
+      "pages": [
+        235
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "fce5e7656fb64eb2ad8bd639b615d581",
+      "kind": "Person",
+      "label": "Suhas Daftuar",
+      "pages": [
+        235
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "0d645f0347bc4002bb37ce04d3fd58b2",
+      "kind": "Organization",
+      "label": "Blockstream",
+      "pages": [
+        235,
+        283,
+        284
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "bf653891dd9e4c1cbf23f40e4609f55b",
+      "kind": "Person",
+      "label": "Vitalik Buterin",
+      "pages": [
+        304,
+        305
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "4d76a2feec394612976423c178b00a53",
+      "kind": "Person",
+      "label": "Vlad Zamfir",
+      "pages": [
+        304
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "f4ff53b0291b42f099dc195a63878557",
+      "kind": "ActorGroup",
+      "label": "Whitehat Group (DAO crisis)",
+      "pages": [
+        311,
+        313
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "88a5ab2924b240468818edca02c0eef4",
+      "kind": "Person",
+      "label": "Griff Green",
+      "pages": [
+        311,
+        313
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "2ad2e63e6a0143feac048489d8e40124",
+      "kind": "Person",
+      "label": "Cory Fields",
+      "pages": [
+        234,
+        235
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "a7a69bb2e68199be4432ae3d2476ead8",
+      "kind": "ThesisSection",
+      "label": "III.1.1 Présentation périodisée de la crise Bitcoin CVE 2018",
+      "pages": [
+        234,
+        235
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "c157790787f842a385fe46a62f07fd43",
+      "kind": "ActorNonHuman",
+      "label": "Bitcoin Unlimited",
+      "pages": [
+        234
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "c0467f14e398a272fec4936abcea39e3",
+      "kind": "ThesisSection",
+      "label": "III.2.3 Bitcoin CVE 2018 : une gouvernance de huis clos suspendue à l'absence de dissensus public",
+      "pages": [
+        283,
+        284
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "dd8539b5233e4672bf723045ebba1183",
+      "kind": "ActorNonHuman",
+      "label": "Slush Pool",
+      "pages": [
+        284
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "09fcce1d9ae8400bbe50931845ded369",
+      "kind": "Organization",
+      "label": "Bitmain",
+      "pages": [
+        205
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "15830fdda2ac359d0858aa7b2f8aa2be",
+      "kind": "ThesisSection",
+      "label": "II.3.3 Caractériser la gouvernance des CM hors normativité en surplomb : enjeu théorique et pratique d'un éclaircissement catégoriel primordial",
+      "pages": [
+        205
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "123b661853db78e3660f05f73d9ab081",
+      "kind": "ThesisSection",
+      "label": "III.3.2 Une remise en ordre complexe, contrainte et controversée : moyens et enjeux d'un consensus multi-acteur",
+      "pages": [
+        304,
+        305,
+        311
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "9a785a9901f24c89a5ed37c7d8830177",
+      "kind": "Person",
+      "label": "Alex Van de Sande",
+      "pages": [
+        304,
+        311
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "3fd42e66b6da429980f7b184078bb4bc",
+      "kind": "Person",
+      "label": "Taylor Gerring",
+      "pages": [
+        304
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "7cfa754375534826aa3d70e8f5a5b6f0",
+      "kind": "Person",
+      "label": "Aeron Buchanan",
+      "pages": [
+        304
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "7a9e233da168419fad3af4573a1038e5",
+      "kind": "Person",
+      "label": "Fabian Vogelsteller",
+      "pages": [
+        304,
+        311,
+        320,
+        322,
+        323
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "7b9eff43f3726247610d73a7fcbd0e06",
+      "kind": "ThesisSection",
+      "label": "III.3.3 Gouvernance ouverte et publique pour des forks controversés",
+      "pages": [
+        320,
+        322
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "83985da6c275abd60faf4dbe9f08f332",
+      "kind": "ThesisSection",
+      "label": "III.3.4 « Fork You ?! » : une scission surprise fondatrice et ses enseignements",
+      "pages": [
+        323,
+        325
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "49ce14952768472a9fe4c0c8f712e2e9",
+      "kind": "Person",
+      "label": "Jeffrey Wilcke",
+      "pages": [
+        320,
+        322,
+        323
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "8991d9f05d234b6d876d16334f60af63",
+      "kind": "Organization",
+      "label": "Coinbase",
+      "pages": [
+        325
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "bf886a7f94454c48829b2eb7989f6e53",
+      "kind": "Organization",
+      "label": "Kraken",
+      "pages": [
+        325
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "5b6c1bb3fb734c53899662612f54242a",
+      "kind": "Organization",
+      "label": "Bitfinex",
+      "pages": [
+        325
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "238900a65cec44bcad171c31850bc611",
+      "kind": "GovernanceConflict",
+      "label": "Scaling Debate (2015-2017)",
+      "pages": [
+        205
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "f4fa0d2621154a349e948e275efdacd3",
+      "kind": "Concept",
+      "label": "Big Blockers",
+      "pages": [
+        205,
+        218,
+        288
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "0c6543e3c0a74af5b0f004d4e44833e7",
+      "kind": "GovernanceProcess",
+      "label": "GovernanceProcess — Bitcoin Scaling Debate (2015-2017)",
+      "pages": [
+        205,
+        218,
+        288
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "c485443e2a604bc98eb6826417438bfb",
+      "kind": "InfrastructureEvent",
+      "label": "InfrastructureEvent — Conférence Scaling Bitcoin, Montréal (septembre 2015)",
+      "pages": [
+        205
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "22ad3d8ee30544a48c02a1a83fa99413",
+      "kind": "GovernanceArena",
+      "label": "Carbon Vote (DAO Fork, juin-juillet 2016)",
+      "pages": [
+        321,
+        322
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "66a9aaacdaac4412bc2e687d4b633630",
+      "kind": "ProtocolProposal",
+      "label": "Proposition de Soft Fork — The DAO (abandon)",
+      "pages": [
+        320
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "2914e957f2dd447385cde0af56b24f1e",
+      "kind": "ProtocolProposal",
+      "label": "Proposition de Hard Fork — The DAO",
+      "pages": [
+        305,
+        320,
+        323
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "ed7476ec5a5040a281789a0b83cd4b90",
+      "kind": "Person",
+      "label": "Gavin Andresen",
+      "pages": [
+        205
+      ],
+      "basis": "acteur-public-revu"
+    },
+    {
+      "id": "a1135fa80cde427d9d7ca42e4b494a04",
+      "kind": "InfrastructureEvent",
+      "label": "InfrastructureEvent — Bitcoin Core 0.9.0 : OP_RETURN limité à 40 octets (mars 2014)",
+      "pages": [
+        121,
+        122
+      ],
+      "basis": "repere-public-revu",
+      "displayLabel": "Bitcoin Core 0.9.0 — seuil OP_RETURN de la politique de relais par défaut (mars 2014)"
+    },
+    {
+      "id": "f535babd17f4456bae93f6e02cb93337",
+      "kind": "InfrastructureEvent",
+      "label": "InfrastructureEvent — New York Agreement : tentative de conciliation Scaling Debate (mai 2017)",
+      "pages": [
+        205
+      ],
+      "basis": "repere-public-revu",
+      "displayLabel": "New York Agreement — tentative de conciliation (2017)"
+    },
+    {
+      "id": "318b090059f34be4b52d389f0b38c3a7",
+      "kind": "InfrastructureEvent",
+      "label": "InfrastructureEvent — Fork contentieux Bitcoin / Bitcoin Cash (aout 2017)",
+      "pages": [
+        205,
+        224
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "549dedd53b84b0f870d09e03ac9fbceb",
+      "kind": "InfrastructureEvent",
+      "label": "InfrastructureEvent — PR 9049 : insémination du bogue CVE-2018-17144 (octobre 2016)",
+      "pages": [
+        231,
+        232,
+        262
+      ],
+      "basis": "repere-public-revu",
+      "displayLabel": "PR 9049 — une des modifications de la phase d’insémination et de gestation (octobre 2016)"
+    },
+    {
+      "id": "9c3c6d955246441db0c5c860610ddcc6",
+      "kind": "CrisisPhase",
+      "label": "CVE-2018-17144 — Signalement et divulgation responsable",
+      "pages": [
+        224,
+        225,
+        233,
+        234
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "143db183ec7546c08334461b0625e9d8",
+      "kind": "CrisisPhase",
+      "label": "CVE-2018-17144 — Évaluation en huis clos",
+      "pages": [
+        235
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "73712fc1060c48fc8bcc52b1dee2137c",
+      "kind": "CrisisPhase",
+      "label": "CVE-2018-17144 — Remise en ordre par patch",
+      "pages": [
+        235,
+        236,
+        237
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "896a139f04884630842b8c848ebdca94",
+      "kind": "CrisisPhase",
+      "label": "CVE-2018-17144 — Révélation publique et consensus ex post",
+      "pages": [
+        239,
+        240,
+        241,
+        242,
+        284
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "344699b9593049aab807def5c05579cc",
+      "kind": "GovernanceArena",
+      "label": "GitHub Bitcoin Core",
+      "pages": [
+        260,
+        266,
+        267,
+        272
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "c4070e12b06b4bf995229ff2df211a65",
+      "kind": "CrisisPhase",
+      "label": "DAO — Insémination / gestation",
+      "pages": [
+        291
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "9166772f6004463ea6769f857f94dc97",
+      "kind": "CrisisPhase",
+      "label": "DAO — Déclenchement",
+      "pages": [
+        291,
+        301
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "34a461c64ae64483a980a5d34d9cdf56",
+      "kind": "CrisisPhase",
+      "label": "DAO — Remise en ordre",
+      "pages": [
+        291,
+        303
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "9d25581a75c342d98eb9c87e2112e94c",
+      "kind": "CrisisPhase",
+      "label": "DAO — Bifurcation / Stabilisation",
+      "pages": [
+        323,
+        324,
+        325
+      ],
+      "basis": "repere-public-revu"
+    },
+    {
+      "id": "c89bf93708224ac481afb22a55ca5362",
+      "kind": "Reference",
+      "label": "Zelizer 1989",
+      "pages": [
+        26,
+        28,
+        29,
+        30,
+        173
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "e3b7d91585004ef7a392934a0b37292f",
+      "kind": "Reference",
+      "label": "Ostrom 1990",
+      "pages": [
+        28,
+        189
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "2528eba96a574f2491c28b0ab11b0974",
+      "kind": "Reference",
+      "label": "Akrich 1989",
+      "pages": [
+        30,
+        31,
+        48,
+        54,
+        59
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "0ea689b1511b481e9df16233058bcce1",
+      "kind": "Reference",
+      "label": "Rolland & Slim 2017",
+      "pages": [
+        23
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "f4bf1b02802f4f91b607a50377f06114",
+      "kind": "Reference",
+      "label": "Polanyi 1944 / 2011",
+      "pages": [
+        29,
+        174
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "4ed01f7542be4de9b53d4f30516ab5fb",
+      "kind": "Reference",
+      "label": "Rauchs 2016",
+      "pages": [
+        86,
+        87,
+        91,
+        93,
+        95
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "c14637f57d5a423894cbd35856129302",
+      "kind": "Reference",
+      "label": "Edwards et al. 2009",
+      "pages": [
+        31,
+        35,
+        54,
+        85,
+        89
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "206f2addc41144a8abb84aff060fc00f",
+      "kind": "Reference",
+      "label": "Bano et al. 2017",
+      "pages": [
+        18,
+        19,
+        58,
+        67,
+        69
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "11a4ed5ee90b44818d99cc9061389ebf",
+      "kind": "Reference",
+      "label": "Couppey-Soubeyran 2021",
+      "pages": [
+        338,
+        339
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "9984b3924a284a1d881e34ffcf669c39",
+      "kind": "Reference",
+      "label": "Rauchs et al. 2018",
+      "pages": [
+        19,
+        66,
+        67,
+        70,
+        211
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "2986a9e1e1ce4486bbfa358ca58d2242",
+      "kind": "Reference",
+      "label": "Kavanagh et Miscione 2017",
+      "pages": [
+        18,
+        31,
+        54,
+        77,
+        87
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "a5bcf26d91c04f4593ef7a0776dacb52",
+      "kind": "Reference",
+      "label": "Banque de France 2013",
+      "pages": [
+        18,
+        90,
+        92,
+        96,
+        98
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "0b7bd88ab7580b4513c4ff0df722a1eb",
+      "kind": "Reference",
+      "label": "De Filippi 2013",
+      "pages": [
+        17,
+        22,
+        143,
+        194
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "94dc9908a0d1eacc7b02e249602d5b68",
+      "kind": "Reference",
+      "label": "Krugman 2018",
+      "pages": [
+        19
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "e030d16a8f2c28d30382cb57c6ea6b61",
+      "kind": "Reference",
+      "label": "Stiglitz 2017",
+      "pages": [
+        19,
+        150,
+        164,
+        198,
+        199
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "dd7e80244bccd58335a050dddddf035f",
+      "kind": "Reference",
+      "label": "Halaburda et Gandal 2014",
+      "pages": [
+        20
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "7dd91d459a3396b0205fdb0f1cf0064d",
+      "kind": "Reference",
+      "label": "Brito et Castillo 2013",
+      "pages": [
+        20,
+        150
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "d1a9cf840d19b1564cd0157c785cee44",
+      "kind": "Reference",
+      "label": "Aglietta, Ponsot et Ould-Ahmed 2014",
+      "pages": [
+        20,
+        201
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "a97e6731b97b32372dc29020e1317b59",
+      "kind": "Reference",
+      "label": "Raskin et Yermack 2016",
+      "pages": [
+        20,
+        145,
+        202
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "d24f408be2c115da692d12c2ace24bdd",
+      "kind": "Reference",
+      "label": "Walch 2017",
+      "pages": [
+        19,
+        20,
+        211
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "67f3f453063feb8a51665d0f6da926b6",
+      "kind": "Reference",
+      "label": "Dupré, Ponsot et Servet 2015",
+      "pages": [
+        20,
+        21,
+        23,
+        152,
+        153
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "db4e7b892fcb6a0b049a7a32dbd5b601",
+      "kind": "Reference",
+      "label": "Knapp 1924",
+      "pages": [
+        21,
+        152,
+        162,
+        166
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "cfc5ccfec20718e675f89a24487294bd",
+      "kind": "Reference",
+      "label": "Friedman 2008",
+      "pages": [
+        22,
+        192,
+        193
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "7486621579b552edc8aed12feed95ddf",
+      "kind": "Reference",
+      "label": "Von Mises 1912",
+      "pages": [
+        22,
+        149
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "34ea55dac097a8dbcd499fa329aecc84",
+      "kind": "Reference",
+      "label": "Hayek 1976",
+      "pages": [
+        22,
+        195
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "7ebabc5db653f3a685220ae0bbde1c52",
+      "kind": "Reference",
+      "label": "Wray 2010",
+      "pages": [
+        27,
+        149,
+        151,
+        152
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "73ec82f5ffa03829ef5ab301dfadad9b",
+      "kind": "Reference",
+      "label": "Mauss 1914",
+      "pages": [
+        27,
+        151,
+        167
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "78c9029a9c61594936bd680163cb0f75",
+      "kind": "Reference",
+      "label": "Aglietta et Cartelier 1998",
+      "pages": [
+        27,
+        169
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "a9340f8c0366860c9b2a0e96160a6766",
+      "kind": "Reference",
+      "label": "Orléan 1998",
+      "pages": [
+        25,
+        27,
+        148,
+        149,
+        151
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "3b34cd1c6c37560d071ef4b881420fd8",
+      "kind": "Reference",
+      "label": "Aglietta et Orléan 2002",
+      "pages": [
+        25,
+        28,
+        170,
+        171,
+        178
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "153bbb0f47fbf97608e54e1cd58de30d",
+      "kind": "Reference",
+      "label": "Courbis, Froment et Servet 1990",
+      "pages": [
+        27,
+        28,
+        166,
+        171,
+        182
+      ],
+      "basis": "reference-mention"
+    },
+    {
+      "id": "d59d4daf9118bb32716098b7f00f0328",
+      "kind": "Reference",
+      "label": "Polanyi 2011",
+      "pages": [
+        25,
+        26,
+        28,
+        29,
+        151
+      ],
+      "basis": "reference-mention"
+    }
+  ],
+  "links": [
+    {
+      "id": "r6add9452c95d402b9946d9",
+      "source": "44e842cde307496fb3701b6570386316",
+      "predicate": "initiated by",
+      "target": "2cc2e87266524c59bfd887bd0280661a",
+      "pages": [
+        224,
+        225,
+        233,
+        234
+      ]
+    },
+    {
+      "id": "re6af244be8264bb49558cb",
+      "source": "2cc2e87266524c59bfd887bd0280661a",
+      "predicate": "participates in",
+      "target": "44e842cde307496fb3701b6570386316",
+      "pages": [
+        224,
+        225,
+        233,
+        234
+      ]
+    },
+    {
+      "id": "rede93b50013f4807968b84",
+      "source": "548ff3dd6ad548cbb34ee9ed853273ab",
+      "predicate": "participates in",
+      "target": "44e842cde307496fb3701b6570386316",
+      "pages": [
+        225,
+        235
+      ]
+    },
+    {
+      "id": "0726e5bf-7f90-4ae6-baba-c091286fc0f8",
+      "source": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "predicate": "mentions actor",
+      "target": "c6ce8b085fbc4e8e9142f2d0e73a3078",
+      "pages": [
+        234,
+        235
+      ]
+    },
+    {
+      "id": "f32c9a6d-7452-40f0-84d0-e3c822a35d3c",
+      "source": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "predicate": "mentions actor",
+      "target": "728bc85a162d4419b31672b06ce8e96a",
+      "pages": [
+        234,
+        235
+      ]
+    },
+    {
+      "id": "V1UTf64xSrqmZX2q6UWLUE",
+      "source": "548ff3dd6ad548cbb34ee9ed853273ab",
+      "predicate": "affiliated with",
+      "target": "1b713b5b8ed045b09cd9e8ad988950e8",
+      "pages": [
+        235
+      ]
+    },
+    {
+      "id": "yfm9adS9Vvw1DgrgS1hTCf",
+      "source": "e95fbcd916bb417dbcbaabeadb0e11b8",
+      "predicate": "affiliated with",
+      "target": "1b713b5b8ed045b09cd9e8ad988950e8",
+      "pages": [
+        235
+      ]
+    },
+    {
+      "id": "CuenG3SKfbNaYQFoL2A7SV",
+      "source": "fce5e7656fb64eb2ad8bd639b615d581",
+      "predicate": "affiliated with",
+      "target": "1b713b5b8ed045b09cd9e8ad988950e8",
+      "pages": [
+        235
+      ]
+    },
+    {
+      "id": "ra1f156af766d4e9f88378b",
+      "source": "728bc85a162d4419b31672b06ce8e96a",
+      "predicate": "affiliated with",
+      "target": "0d645f0347bc4002bb37ce04d3fd58b2",
+      "pages": [
+        235
+      ]
+    },
+    {
+      "id": "r58ece9d0369c4c73801bd2",
+      "source": "c6ce8b085fbc4e8e9142f2d0e73a3078",
+      "predicate": "affiliated with",
+      "target": "0d645f0347bc4002bb37ce04d3fd58b2",
+      "pages": [
+        235
+      ]
+    },
+    {
+      "id": "r2ec4dd1f14e147c4a068fb",
+      "source": "bf653891dd9e4c1cbf23f40e4609f55b",
+      "predicate": "participates in",
+      "target": "cf8cf57a5c414213a1120ec0ad287046",
+      "pages": [
+        304
+      ]
+    },
+    {
+      "id": "r71dbdd83b1354e34b42621",
+      "source": "4d76a2feec394612976423c178b00a53",
+      "predicate": "participates in",
+      "target": "cf8cf57a5c414213a1120ec0ad287046",
+      "pages": [
+        304
+      ]
+    },
+    {
+      "id": "r270f732eac8e4bfc9aa052",
+      "source": "f4ff53b0291b42f099dc195a63878557",
+      "predicate": "participates in",
+      "target": "cf8cf57a5c414213a1120ec0ad287046",
+      "pages": [
+        311,
+        313
+      ]
+    },
+    {
+      "id": "r26cc10042d8b4a6aa83e39",
+      "source": "88a5ab2924b240468818edca02c0eef4",
+      "predicate": "affiliated with",
+      "target": "f4ff53b0291b42f099dc195a63878557",
+      "pages": [
+        311,
+        313
+      ]
+    },
+    {
+      "id": "c0e41842-6108-4aa0-8949-56540404637d",
+      "source": "ed7b68eeb3114b32a7ab0baabd62cc5a",
+      "predicate": "mentions actor",
+      "target": "f4ff53b0291b42f099dc195a63878557",
+      "pages": [
+        311
+      ]
+    },
+    {
+      "id": "577eb8fa-541a-4a9a-8afa-f4f7fc1df4b4",
+      "source": "ed7b68eeb3114b32a7ab0baabd62cc5a",
+      "predicate": "mentions actor",
+      "target": "bf653891dd9e4c1cbf23f40e4609f55b",
+      "pages": [
+        304
+      ]
+    },
+    {
+      "id": "r658457e6a4ab47f480d851",
+      "source": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "predicate": "has governance process",
+      "target": "44e842cde307496fb3701b6570386316",
+      "pages": [
+        224,
+        225,
+        233,
+        234
+      ]
+    },
+    {
+      "id": "raaa9b67ac30048c7b04d13",
+      "source": "c4eab4f4b3f54162b2404b3da684b840",
+      "predicate": "has governance process",
+      "target": "cf8cf57a5c414213a1120ec0ad287046",
+      "pages": [
+        301,
+        304,
+        311,
+        322
+      ]
+    },
+    {
+      "id": "994993f3d361810782fa4ccdf8972c90",
+      "source": "2ad2e63e6a0143feac048489d8e40124",
+      "predicate": "appears in section",
+      "target": "a7a69bb2e68199be4432ae3d2476ead8",
+      "pages": [
+        234,
+        235
+      ]
+    },
+    {
+      "id": "8a855497384d231a14b371360b688b60",
+      "source": "c6ce8b085fbc4e8e9142f2d0e73a3078",
+      "predicate": "appears in section",
+      "target": "a7a69bb2e68199be4432ae3d2476ead8",
+      "pages": [
+        234,
+        235
+      ]
+    },
+    {
+      "id": "b686c91d9fd74ffe65a098dfe75124ff",
+      "source": "c157790787f842a385fe46a62f07fd43",
+      "predicate": "appears in section",
+      "target": "a7a69bb2e68199be4432ae3d2476ead8",
+      "pages": [
+        234
+      ]
+    },
+    {
+      "id": "4739ed0051c01a4e732b9f64b6d58e11",
+      "source": "0d645f0347bc4002bb37ce04d3fd58b2",
+      "predicate": "appears in section",
+      "target": "c0467f14e398a272fec4936abcea39e3",
+      "pages": [
+        283,
+        284
+      ]
+    },
+    {
+      "id": "89ee286661c29172ad7c09a27a2cb234",
+      "source": "dd8539b5233e4672bf723045ebba1183",
+      "predicate": "appears in section",
+      "target": "c0467f14e398a272fec4936abcea39e3",
+      "pages": [
+        284
+      ]
+    },
+    {
+      "id": "da8480a68696494ff9cddb34c8147c64",
+      "source": "09fcce1d9ae8400bbe50931845ded369",
+      "predicate": "appears in section",
+      "target": "15830fdda2ac359d0858aa7b2f8aa2be",
+      "pages": [
+        205
+      ]
+    },
+    {
+      "id": "552370d6b59dc0002868f27d89085c14",
+      "source": "bf653891dd9e4c1cbf23f40e4609f55b",
+      "predicate": "appears in section",
+      "target": "123b661853db78e3660f05f73d9ab081",
+      "pages": [
+        304,
+        305
+      ]
+    },
+    {
+      "id": "2eeddac350992c71417a04bbe3b8b6af",
+      "source": "9a785a9901f24c89a5ed37c7d8830177",
+      "predicate": "appears in section",
+      "target": "123b661853db78e3660f05f73d9ab081",
+      "pages": [
+        304,
+        311
+      ]
+    },
+    {
+      "id": "b24e3cde698292884bf752be3f574642",
+      "source": "3fd42e66b6da429980f7b184078bb4bc",
+      "predicate": "appears in section",
+      "target": "123b661853db78e3660f05f73d9ab081",
+      "pages": [
+        304
+      ]
+    },
+    {
+      "id": "c31462601bac5c3201282a87e0df8207",
+      "source": "7cfa754375534826aa3d70e8f5a5b6f0",
+      "predicate": "appears in section",
+      "target": "123b661853db78e3660f05f73d9ab081",
+      "pages": [
+        304
+      ]
+    },
+    {
+      "id": "3e31c3d42bfb1e687836523ef7469ff6",
+      "source": "7a9e233da168419fad3af4573a1038e5",
+      "predicate": "appears in section",
+      "target": "123b661853db78e3660f05f73d9ab081",
+      "pages": [
+        304,
+        311
+      ]
+    },
+    {
+      "id": "68c5333ce0fc98c5ec76f4553527ce0f",
+      "source": "7a9e233da168419fad3af4573a1038e5",
+      "predicate": "appears in section",
+      "target": "7b9eff43f3726247610d73a7fcbd0e06",
+      "pages": [
+        320,
+        322
+      ]
+    },
+    {
+      "id": "5b887984450b52e4fc6a954708d57043",
+      "source": "7a9e233da168419fad3af4573a1038e5",
+      "predicate": "appears in section",
+      "target": "83985da6c275abd60faf4dbe9f08f332",
+      "pages": [
+        323
+      ]
+    },
+    {
+      "id": "17d86260d244f8e0384ecd4f6c777fce",
+      "source": "49ce14952768472a9fe4c0c8f712e2e9",
+      "predicate": "appears in section",
+      "target": "7b9eff43f3726247610d73a7fcbd0e06",
+      "pages": [
+        320,
+        322
+      ]
+    },
+    {
+      "id": "6c54f49937b987cd7b173e45ef7fea74",
+      "source": "49ce14952768472a9fe4c0c8f712e2e9",
+      "predicate": "appears in section",
+      "target": "83985da6c275abd60faf4dbe9f08f332",
+      "pages": [
+        323
+      ]
+    },
+    {
+      "id": "138f80d3a130b510bad00a2c6d4f6aa8",
+      "source": "8991d9f05d234b6d876d16334f60af63",
+      "predicate": "appears in section",
+      "target": "83985da6c275abd60faf4dbe9f08f332",
+      "pages": [
+        325
+      ]
+    },
+    {
+      "id": "951140ae5a43354d6f695af3c8c39a1b",
+      "source": "bf886a7f94454c48829b2eb7989f6e53",
+      "predicate": "appears in section",
+      "target": "83985da6c275abd60faf4dbe9f08f332",
+      "pages": [
+        325
+      ]
+    },
+    {
+      "id": "60cb695830fbeb85be067da09156317b",
+      "source": "5b6c1bb3fb734c53899662612f54242a",
+      "predicate": "appears in section",
+      "target": "83985da6c275abd60faf4dbe9f08f332",
+      "pages": [
+        325
+      ]
+    },
+    {
+      "id": "d02242e9-0b64-46bc-9d53-5cb4d855dd45",
+      "source": "09fcce1d9ae8400bbe50931845ded369",
+      "predicate": "participates in",
+      "target": "238900a65cec44bcad171c31850bc611",
+      "pages": [
+        205
+      ]
+    },
+    {
+      "id": "r4a1639a019a74de68f8d67",
+      "source": "f4fa0d2621154a349e948e275efdacd3",
+      "predicate": "participates in",
+      "target": "0c6543e3c0a74af5b0f004d4e44833e7",
+      "pages": [
+        205,
+        218,
+        288
+      ]
+    },
+    {
+      "id": "rc7dc934ece6d4ccba9fe22",
+      "source": "0c6543e3c0a74af5b0f004d4e44833e7",
+      "predicate": "held in",
+      "target": "c485443e2a604bc98eb6826417438bfb",
+      "pages": [
+        205
+      ]
+    },
+    {
+      "id": "r120ff97f41694c25aa638e",
+      "source": "22ad3d8ee30544a48c02a1a83fa99413",
+      "predicate": "part of",
+      "target": "cf8cf57a5c414213a1120ec0ad287046",
+      "pages": [
+        321,
+        322
+      ]
+    },
+    {
+      "id": "rcc868d43fb054c098e1991",
+      "source": "cf8cf57a5c414213a1120ec0ad287046",
+      "predicate": "alternative proposal",
+      "target": "66a9aaacdaac4412bc2e687d4b633630",
+      "pages": [
+        320
+      ]
+    },
+    {
+      "id": "r087fc7231e364efcaea314",
+      "source": "cf8cf57a5c414213a1120ec0ad287046",
+      "predicate": "alternative proposal",
+      "target": "2914e957f2dd447385cde0af56b24f1e",
+      "pages": [
+        305,
+        320,
+        323
+      ]
+    },
+    {
+      "indexZeroBased": 3025,
+      "source": "c485443e2a604bc98eb6826417438bfb",
+      "predicate": "mentions actor",
+      "target": "ed7476ec5a5040a281789a0b83cd4b90",
+      "pages": [
+        205
+      ]
+    },
+    {
+      "indexZeroBased": 3026,
+      "source": "c485443e2a604bc98eb6826417438bfb",
+      "predicate": "mentions actor",
+      "target": "728bc85a162d4419b31672b06ce8e96a",
+      "pages": [
+        205
+      ]
+    }
+  ]
+}

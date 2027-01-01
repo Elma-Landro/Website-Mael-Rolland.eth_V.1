@@ -14,15 +14,16 @@ from xml.etree import ElementTree
 from vitrine_discovery import apply_discovery, private_site, TEXT_FILES
 
 from build_cv_previews import preview_paths
+from vitrine_graph_projection import GRAPH, ANCHORS, INDEX, write_index
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("404 collaborate contact crisis curriculum cv index observatoire "
          "rare-pepe soutenance soutenance-edition talks these").split()
 ONE = "graphe lecteur plan-du-site sitemap".split()
+OWNER_GRAPH_FILES = [GRAPH, ANCHORS, "section-headings-map.json", "section_entities_map.json",
+                     "section_overrides.json", "story-presets.mjs", "sections.helpers.js"]
 FILES = """style.css profil.css accueil.css rare-pepe.css observatoire.css
-observatoire.js sections.helpers.js story-presets.mjs sitemap.xml cv-preview.js
-grc20-these-mael-rolland-v115.json narrative-anchors.json
-section-headings-map.json section_entities_map.json section_overrides.json
+observatoire.js sitemap.xml cv-preview.js graphe.lecture.css graphe.lecture.js
 favicon_16x16.png favicon_32x32.png assets/Mael_Rolland_CV_Court2026.html
 assets/MD/lecture.md assets/MD/05_glossary_EN.md assets/MD/05_glossaire_annexes_FR_depot.md assets/MD/06_resume_FR_depot.md
 assets/MD/07_bibliographie_FR_depot.md assets/MD/style.css LICENSE robots.txt llms.txt""".split()
@@ -68,25 +69,54 @@ class Assets(HTMLParser):
             if not url.scheme and not url.netloc:
                 self.links.add((unquote(url.path), unquote(url.fragment)))
 
-def offline_reader(target, paths):
-    """Provide local GETs and story presets on file://, without a server."""
-    graph = "grc20-these-mael-rolland-v115.json"
+def rendered_source(filename, owner_graph):
+    source = (ROOT / filename).read_text()
+    if filename == "graphe.html":
+        marker = "<!-- owner-graph-link -->"
+        if source.count(marker) != 1 or source.count("<!-- index-graphe -->") != 1:
+            raise ValueError("Check graph build markers")
+        source = source.replace(marker, '<a id="advanced" href="graphe-atelier.html">Atelier avancé · revue privée</a>' if owner_graph else '')
+    if filename == "lecteur.html":
+        marker = "const OWNER_GRAPH = false; /* explicit owner review build only */"
+        if source.count(marker) != 1:
+            raise ValueError("Check explicit reader graph gate")
+        if owner_graph:
+            source = source.replace(marker,"const OWNER_GRAPH = true; /* explicit owner review build only */")
+        else:
+            for script in ("graphe.citations.js", "sections.helpers.js", "assets/vendor/cytoscape.min.js"):
+                source = re.sub(r'<script src="'+re.escape(script)+r'"[^>]*></script>\s*', "", source)
+            # Do not advertise physical private filenames even in dormant
+            # code of the exported public reader. The executable gate controls
+            # all access; the removed files are an independent byte boundary.
+            for path in OWNER_GRAPH_FILES:
+                source = source.replace(path, "private-data-absent")
+    return source
+
+def contains_retired(source):
+    return any(re.search(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", source) for name in FORBIDDEN)
+
+def offline_reader(target, paths, owner_graph):
+    """Provide local GETs on file:// without a server or private-data fallback."""
     chapters = {name for name in paths if name.startswith('assets/MD/') and name.endswith('.md')}
-    shared = {graph, "narrative-anchors.json"}
-    for kind, data in [("graph", shared), ("reader", (chapters | {n for n in paths if n.endswith(".json")}) - shared)]:
+    shared = {GRAPH, ANCHORS} if owner_graph else set()
+    datasets = [("reader", chapters | ({n for n in OWNER_GRAPH_FILES if n.endswith(".json")} - shared if owner_graph else set()))]
+    if owner_graph:
+        datasets.append(("graph", shared))
+    for kind, data in datasets:
         path = f"offline-{kind}.js"
         text = {n:(target/n).read_text() for n in sorted(data)}
         (target/path).write_text("Object.assign(window.vitrineData, " + json.dumps(text,ensure_ascii=False) + ");")
         paths.add(path)
-    stories=(target / "story-presets.mjs").read_text()
-    if not stories.startswith('export const STORY_PRESETS ='):
-        raise ValueError("Check offline story module")
-    (target/"offline-stories.js").write_text(stories.replace("export const STORY_PRESETS =", "window.vitrineStories =",1))
-    paths.add("offline-stories.js")
-    helper=target/"graphe.story-helpers.js"
-    helper.write_text(helper.read_text().replace("const mod = await import(importPath);",
-        "if (window.vitrineStories) return window.vitrineStories; const mod = await import(importPath);"))
-    for name in ["graphe.html","lecteur.html"]:
+    if owner_graph:
+        stories=(target / "story-presets.mjs").read_text()
+        if not stories.startswith('export const STORY_PRESETS ='):
+            raise ValueError("Check offline story module")
+        (target/"offline-stories.js").write_text(stories.replace("export const STORY_PRESETS =", "window.vitrineStories =",1))
+        paths.add("offline-stories.js")
+        helper=target/"graphe.story-helpers.js"
+        helper.write_text(helper.read_text().replace("const mod = await import(importPath);",
+            "if (window.vitrineStories) return window.vitrineStories; const mod = await import(importPath);"))
+    for name in (["graphe-atelier.html","lecteur.html"] if owner_graph else ["lecteur.html"]):
         page = target/name
         text = page.read_text().replace(' crossorigin="anonymous"','')
         init = """<script>
@@ -111,12 +141,13 @@ if (location.protocol === 'file:') {
   };
 }
 </script>
-<script src="offline-graph.js"></script>
 """
+        if owner_graph:
+            init += '<script src="offline-graph.js"></script>'
         init += '<script src="offline-'+('reader' if name == 'lecteur.html' else 'stories')+'.js"></script>'
         page.write_text(text.replace('<script src=',init+'<script src=',1))
 
-def build(target, base, compress, offline, private_preview=False, preview_url=None):
+def build(target, base, compress, offline, private_preview=False, preview_url=None, owner_graph=False):
     if target.exists():
         raise SystemExit("Choose a new output directory. Nothing overwritten.")
     if not re.fullmatch(r"https://[a-zA-Z0-9._/-]+", base):
@@ -128,24 +159,30 @@ def build(target, base, compress, offline, private_preview=False, preview_url=No
     if preview_url and not urlsplit(preview_url).hostname:
         raise SystemExit("Use a complete preview URL.")
     private_preview = private_site(base, private_preview or bool(preview_url))
+    if owner_graph and not private_preview:
+        raise SystemExit('Owner graph requires an explicit private review build; no public export.')
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=f".{target.name}-", dir=target.parent) as temp:
         staged = Path(temp) / "release"
-        assemble(staged, base, compress, offline, private_preview)
+        assemble(staged, base, compress, offline, private_preview, owner_graph)
         if target.exists():
             raise SystemExit("Choose a new output directory. Nothing overwritten.")
         staged.rename(target)
     print(f"Completed package: {target}")
 
 
-def assemble(target, base, compress, offline, private_preview):
+def assemble(target, base, compress, offline, private_preview, owner_graph=False):
     paths = set(FILES)
     paths.update(preview_paths())
     pages = {f"{p}{suffix}.html" for p in PAGES for suffix in ("", "-fr")}
     pages.update(f"{p}.html" for p in ONE)
     paths.update(pages)
     paths.update(f"assets/MD/{c}{suffix}.md" for c in CHAPTERS for suffix in ("_FR_depot","_EN"))
-    paths.update(p.name for p in ROOT.glob("graphe.*.js"))
+    if owner_graph:
+        pages.add("graphe-atelier.html")
+        paths.add("graphe-atelier.html")
+        paths.update(OWNER_GRAPH_FILES)
+        paths.update(p.name for p in ROOT.glob("graphe.*.js"))
     vendor = ROOT / "assets/vendor"
     for line in (vendor / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split(maxsplit=1)
@@ -155,8 +192,8 @@ def assemble(target, base, compress, offline, private_preview):
     paths.add("assets/vendor/SHA256SUMS")
     docs = {}
     for filename in sorted(pages):
-        source = (ROOT / filename).read_text()
-        if any(f in source for f in FORBIDDEN):
+        source = rendered_source(filename, owner_graph)
+        if contains_retired(source):
             raise ValueError(f"Stale link in {filename}")
         doc = Assets()
         doc.feed(source)
@@ -200,7 +237,7 @@ def assemble(target, base, compress, offline, private_preview):
         raise ValueError("Check official thesis PDF")
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
     urls = {e.text.removeprefix(BASE+"/") for e in sitemap.findall("{*}url/{*}loc")}
-    expected = (pages - {"404.html","404-fr.html"}) | set(TEXT_FILES)
+    expected = (pages - {"404.html","404-fr.html","graphe-atelier.html"}) | set(TEXT_FILES)
     if urls != expected:
         raise ValueError(f"Review sitemap: {urls ^ expected}")
     # Public document hashes must agree with the files actually linked.
@@ -218,18 +255,37 @@ def assemble(target, base, compress, offline, private_preview):
         source, dest = ROOT / path, target / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         if path in pages or path=="sitemap.xml":
-            dest.write_text(source.read_text().replace(BASE, BASE if private_preview else base))
+            text = rendered_source(path, owner_graph) if path in pages else source.read_text()
+            if path == "graphe.html":
+                text = text.replace("<!-- index-graphe -->", f'<script src="{INDEX}" defer></script>')
+            dest.write_text(text.replace(BASE, BASE if private_preview else base))
         elif compress and path.startswith("assets/icons/") and source.suffix.lower() in {".png",".jpg"}:
             subprocess.run(["magick",str(source),"-thumbnail","192x192>","-strip",str(dest)],check=True)
             if dest.stat().st_size>source.stat().st_size:
                 shutil.copyfile(source,dest)
         else:
             shutil.copyfile(source,dest)
+    write_index(target, ROOT)
+    paths.add(INDEX)
     from vitrine_legal import apply_legal
     apply_legal(target, pages, paths)
     apply_discovery(target, pages, paths, base, private_preview)
     if offline:
-        offline_reader(target, paths)
+        offline_reader(target, paths, owner_graph)
+    from build_carnet import apply_carnet
+    apply_carnet(target, pages, paths, base, private_preview)
+    # Notebook HTML is generated after the common legal/discovery pass. Add
+    # the same preference controls, without duplicating its existing footer.
+    from vitrine_legal import preferences, dialog, CSS, JS
+    for name in sorted(p for p in pages if p.startswith("carnet") and p.endswith(".html")):
+        f = target / name
+        raw = f.read_text()
+        fr = name.endswith("-fr.html")
+        if '</footer>' not in raw or '</head>' not in raw or '</body>' not in raw:
+            raise ValueError(f"Review notebook consent integration: {name}")
+        raw = raw.replace('</footer>', '<div class="vitrine-legal-credit">'+preferences(fr)+'</div></footer>', 1)
+        raw = raw.replace('</head>', CSS+'</head>', 1).replace('</body>', dialog(fr,False)+JS+'</body>', 1)
+        f.write_text(raw)
     (target / "SHA256SUMS").write_text("".join(
         f"{sha(target / name)}  {name}\n" for name in sorted(paths | {".nojekyll"})))
     total = sum((target / name).stat().st_size for name in paths)
@@ -244,5 +300,6 @@ if __name__ == "__main__":
     cli.add_argument("--private-preview", action="store_true",
                      help="Exclude machine indexes and set noindex + robots disallow for private review")
     cli.add_argument("--preview-url", help="Actual review hosting URL; automatically enables private preview")
+    cli.add_argument("--owner-graph",action="store_true",help="Include raw research graph and advanced workshop for an authenticated owner-only review. Local package only; no auth provided by this flag.")
     args=cli.parse_args()
-    build(args.output.resolve(),args.base_url.rstrip("/"),args.small_icons,args.offline,args.private_preview,args.preview_url)
+    build(args.output.resolve(),args.base_url.rstrip("/"),args.small_icons,args.offline,args.private_preview,args.preview_url,args.owner_graph)

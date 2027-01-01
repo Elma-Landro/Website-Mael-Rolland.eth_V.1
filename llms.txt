@@ -25,8 +25,7 @@ Les liens relatifs se résolvent à partir de ce fichier ; ils restent utilisabl
 
 ## Graphes et événements / Knowledge graph and events
 
-- [Graphe GRC-20](graphe.html): visualisation interactive et recherche dans les entités ; vérifier les propositions scientifiques et citations dans la thèse.
-- [Données de recherche GRC-20 v115](grc20-these-mael-rolland-v115.json): public research material, not a substitute for checking the primary French text.
+- [Graphe GRC-20](graphe.html): projection de consultation partielle, travail en cours. Les libellés, relations et repères sont à confronter à la thèse déposée. Partial consultation, not a validated research dataset. No raw graph or raw graph-quotation transcriptions are included in this graph projection; the author-published thesis texts remain available.
 - [Observatoire des crises FR](observatoire-fr.html): sélection de 18 repères avec renvois à la thèse.
 - [Crisis observatory EN](observatoire.html): selected events and source links.
 - [Dossiers des crises FR](crisis-fr.html): analyses de Bitcoin et Ethereum.
