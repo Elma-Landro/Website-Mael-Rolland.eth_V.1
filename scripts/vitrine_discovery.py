@@ -144,7 +144,7 @@ def update_head(html, page, pages, base, private):
         # home pages are kept; add it elsewhere on actual public pages.
         if not re.search(r'<link\b[^>]*rel="describedby"', head, re.I):
             head += '  <link rel="describedby" href="llms.txt" type="text/plain">\n'
-        if page in DESCRIPTIONS and not any(attrs(tag).get('name') == 'description' for tag in re.findall(r'<meta\b[^>]*>', head, re.I)):
+        if page in DESCRIPTIONS and not re.search(r"<meta\b[^>]*\bname\s*=\s*(?:\x22description\x22|\x27description\x27|description(?=\s|>))", head, re.I):
             head += f'  <meta name=description content="{escape(DESCRIPTIONS[page], quote=True)}">\n'
         head = strip_meta(head, {"og:url", "twitter:url"})
         head += f'  <meta property="og:url" content="{url}">\n  <meta name="twitter:url" content="{url}">\n'
