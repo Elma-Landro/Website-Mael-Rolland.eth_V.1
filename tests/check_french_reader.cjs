@@ -19,7 +19,9 @@ function renderSource(reader,lang,chapter,md) {
  context.renderMarkdown(md);return container.innerHTML;
 }
 let totalNotes=0,totalVisual=0,totalMarkers=0,totalTitles=0;
-const map=JSON.parse(fs.readFileSync(path.join(root,'section-headings-map.json'),'utf8')).files;
+// The public consultation deliberately omits the canonical graph section map.
+// The checked source map remains the independent expected heading manifest.
+const map=JSON.parse(fs.readFileSync(path.join(ROOT,'section-headings-map.json'),'utf8')).files;
 const matched=new Set();
 const decode=x=>x.replace(/<[^>]*>/g,' ').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&(?:amp|lt|gt|quot|#39);/g,y=>({ '&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"})[y]);
 const norm=x=>decode(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).join(' ');

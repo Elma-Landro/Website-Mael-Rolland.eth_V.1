@@ -44,7 +44,7 @@ DESCRIPTIONS = {
     "contact.html": "Maël Rolland’s professional contact information and links.",
     "curriculum-fr.html": "Parcours académique de Maël Rolland : CV, enseignement et recherches.",
     "curriculum.html": "Academic profile, CVs, teaching and research of Maël Rolland.",
-    "graphe.html": "Graphe de recherche GRC-20 lié à la thèse Au-delà des codes. Les données de recherche sont à confronter à la thèse.",
+    "graphe.html": "Consultation partielle et provisoire du graphe GRC-20 lié à la thèse Au-delà des codes. Les relations sont des pistes à confronter à la thèse déposée.",
     "lecteur.html": "Lecteur bilingue de la thèse Au-delà des codes, en français et anglais. Le français déposé fait foi pour les citations.",
     "soutenance-edition-fr.html": "Édition spéciale de la thèse de Maël Rolland.",
     "soutenance-edition.html": "Special edition of Maël Rolland’s doctoral dissertation.",

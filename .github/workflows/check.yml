@@ -140,9 +140,16 @@ jobs:
 
       - name: Assemblage et découverte de la vitrine
         run: |
+          command -v pdftotext >/dev/null || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python3 scripts/build_vitrine.py "$RUNNER_TEMP/vitrine-public"
           python3 scripts/build_vitrine.py "$RUNNER_TEMP/vitrine-prive" --preview-url https://review.chatgpt.site
           python3 tests/check_vitrine_discovery.py "$RUNNER_TEMP/vitrine-public" "$RUNNER_TEMP/vitrine-prive" --http
+          python3 tests/check_carnet_release.py "$RUNNER_TEMP/vitrine-public" "$RUNNER_TEMP/vitrine-prive"
+          node --check assets/MD/carnet-source/carnet-theme.js
+          python3 tests/test_release_vitrine.py
+          python3 scripts/release_vitrine.py "$RUNNER_TEMP/vitrine-public" --base-url https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1
+          python3 scripts/test_vitrine_legal.py
+          node tests/test_vitrine_media_runtime.cjs
           (cd "$RUNNER_TEMP/vitrine-public" && sha256sum -c SHA256SUMS --quiet)
           (cd "$RUNNER_TEMP/vitrine-prive" && sha256sum -c SHA256SUMS --quiet)
 
@@ -152,6 +159,14 @@ jobs:
           python3 tests/check_french_reader_release.py "$RUNNER_TEMP/vitrine-public" "$RUNNER_TEMP/vitrine-prive"
           node tests/check_french_reader.cjs "$RUNNER_TEMP/vitrine-public"
           node tests/check_french_reader.cjs "$RUNNER_TEMP/vitrine-prive"
+
+      - name: Périmètres du graphe de consultation
+        run: |
+          python3 scripts/build_vitrine.py "$RUNNER_TEMP/vitrine-public-offline" --offline
+          python3 scripts/build_vitrine.py "$RUNNER_TEMP/vitrine-owner" --private-preview --owner-graph --offline
+          python3 tests/check_vitrine_graph_projection.py --public "$RUNNER_TEMP/vitrine-public" --public "$RUNNER_TEMP/vitrine-prive" --public "$RUNNER_TEMP/vitrine-public-offline" --owner "$RUNNER_TEMP/vitrine-owner"
+          node scripts/check_graph_consultation.mjs "$RUNNER_TEMP/vitrine-public"
+          node scripts/check_graph_consultation.mjs "$RUNNER_TEMP/vitrine-owner"
 
       - name: Recapitulatif
         if: always()

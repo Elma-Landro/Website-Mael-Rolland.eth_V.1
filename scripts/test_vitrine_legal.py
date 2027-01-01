@@ -27,6 +27,42 @@ class MediaParser(HTMLParser):
             self.inert -= 1
 
 class LegalTest(unittest.TestCase):
+    def test_global_dialog_and_theme(self):
+        for fr in (True, False):
+            source = '<html><head></head><body><footer></footer></body></html>'
+            landing = decorate(source, fr, first_visit_prompt=True)
+            regular = decorate(source, fr)
+            for attr in ('data-media-global-allow', 'data-media-global-decline',
+                         'data-media-dialog-close', 'data-media-manage', 'data-media-withdraw'):
+                self.assertIn(attr, landing)
+            self.assertIn('data-auto-prompt="true"', landing)
+            self.assertIn('data-auto-prompt="false"', regular)
+            p = legal_page(fr)
+            self.assertIn('href="style.css"', p)
+            self.assertIn("localStorage.getItem('theme')", p)
+            self.assertIn('180 jours' if fr else '180 days', p)
+
+    def test_remote_resource_hints(self):
+        source = ('<html><head><link rel="dns-prefetch" href="//github.com">'
+                  '<link rel="preconnect" href="https://example.org">'
+                  '<link rel="canonical" href="https://example.org/page">'
+                  '<link rel="preload" href="style.css"></head><body></body></html>')
+        decorated = decorate(source, False)
+        self.assertNotIn('rel="dns-prefetch"', decorated)
+        self.assertNotIn('rel="preconnect"', decorated)
+        self.assertIn('rel="canonical"', decorated)
+        self.assertIn('rel="preload"', decorated)
+        with self.assertRaises(ValueError):
+            decorate('<link rel="stylesheet" href="//unreviewed.invalid/style.css">', False)
+        with self.assertRaises(ValueError):
+            decorate('<img srcset="//unreviewed.invalid/image.jpg 2x">', False)
+
+    def test_autoplay_is_refused(self):
+        for markup in ('<details><summary>Video</summary><template><iframe src="https://www.youtube-nocookie.com/test?autoplay=1"></iframe></template></details>',
+                       '<video autoplay><source src="https://arweave.net/test"></video>'):
+            with self.assertRaises(ValueError):
+                decorate('<html><head></head><body>'+markup+'</body></html>', False)
+
     def test_external_media(self):
         for url in ('https://www.youtube-nocookie.com/embed/example',
                     'https://tube.futuretic.fr/videos/embed/example'):
