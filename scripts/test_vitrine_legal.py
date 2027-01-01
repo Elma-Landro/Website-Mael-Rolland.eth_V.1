@@ -58,6 +58,16 @@ class LegalTest(unittest.TestCase):
         frame = '<iframe src="assets/cv.html"></iframe>'
         self.assertIn(frame, decorate('<html><head></head><body>'+frame+'</body></html>', False))
 
+    def test_tooltip_credit(self):
+        for fr in (True, False):
+            source = '<html><head></head><body><div class="ethereum-tooltip">Original joke!</div><footer></footer></body></html>'
+            result = decorate(source, fr)
+            credit = "Projet de publication IPFS via Kura" if fr else "Planned IPFS publication via Kura"
+            self.assertIn('Original joke!<br><span class="kura-tooltip-credit">'+credit, result)
+            self.assertEqual(result.count(credit), 2)
+            self.assertNotIn("Published on IPFS via", result)
+            self.assertNotIn("Publié sur IPFS via", result)
+
     def test_legal_credit(self):
         for fr in (True, False):
             p = legal_page(fr)

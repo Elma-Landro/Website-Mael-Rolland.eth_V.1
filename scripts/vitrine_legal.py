@@ -63,10 +63,13 @@ CSS = """<style>
 .vitrine-consent-notice [hidden] { display:none !important; }
 </style>"""
 
+def kura_credit(fr, kura_verified=False):
+    return ("Publié sur IPFS via Kura (Samouraï Coop)" if fr else "Published on IPFS via Kura (Samouraï Coop)") if kura_verified else ("Projet de publication IPFS via Kura (Samouraï Coop)" if fr else "Planned IPFS publication via Kura (Samouraï Coop)")
+
 def footer(fr, badge, kura_verified=False):
     key = "legal-fr.html" if fr else "legal.html"
     label = "Mentions légales et confidentialité" if fr else "Legal notice and privacy"
-    credit = ("Publié sur IPFS via Kura (Samouraï Coop)" if fr else "Published on IPFS via Kura (Samouraï Coop)") if kura_verified else ("Projet de publication IPFS via Kura (Samouraï Coop)" if fr else "Planned IPFS publication via Kura (Samouraï Coop)")
+    credit = kura_credit(fr, kura_verified)
     brand = 'Made by Ethereum · ' if badge else ''
     return f'<div class="vitrine-legal-credit">{brand}<a href="{KURA}" target="_blank" rel="noopener noreferrer">{credit}</a><br><a href="{key}">{label}</a></div>'
 
@@ -121,6 +124,11 @@ def decorate(page, fr, kura_verified=False):
     badge = "builtonethereum.png" in page
     page = re.sub(r'https://docs\.ethswarm\.org/?', "these-fr.html" if fr else "these.html", page)
     page = page.replace('alt="Built on Ethereum"', 'alt="Made by Ethereum"')
+    # Preserve the existing joke and append the same truthful publication credit.
+    page = re.sub(r'(<div class="ethereum-tooltip">[\s\S]*?)(</div>)',
+                  lambda m: m.group(1).rstrip() + '<br><span class="kura-tooltip-credit">'
+                  + escape(kura_credit(fr, kura_verified)) + '</span>\n' + m.group(2), page)
+
     page = protect(page, fr)
     credit = footer(fr, badge, kura_verified)
     if "</footer>" in page:
