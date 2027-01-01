@@ -8,8 +8,10 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
+from vitrine_discovery import apply_discovery, private_site, TEXT_FILES
 
 from build_cv_previews import preview_paths
 
@@ -23,7 +25,7 @@ grc20-these-mael-rolland-v115.json narrative-anchors.json
 section-headings-map.json section_entities_map.json section_overrides.json
 favicon_16x16.png favicon_32x32.png assets/Mael_Rolland_CV_Court2026.html
 assets/MD/lecture.md assets/MD/05_glossary_EN.md assets/MD/05_glossaire_annexes.md assets/MD/06_resume.md
-assets/MD/07_bibliographie.md assets/MD/style.css LICENSE""".split()
+assets/MD/07_bibliographie.md assets/MD/style.css LICENSE robots.txt llms.txt""".split()
 CHAPTERS = "00_introduction 01_chapitre_I 02_chapitre_II 03_chapitre_III 04_conclusion".split()
 BASE = "https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1"
 FORBIDDEN = ("05_glossary_appendix_en.md", "CV_Mael_Rolland.pdf")
@@ -96,13 +98,29 @@ if (location.protocol === 'file:') {
         init += '<script src="offline-'+('reader' if name == 'lecteur.html' else 'stories')+'.js"></script>'
         page.write_text(text.replace('<script src=',init+'<script src=',1))
 
-def build(target, base, compress, offline):
+def build(target, base, compress, offline, private_preview=False, preview_url=None):
     if target.exists():
         raise SystemExit("Choose a new output directory. Nothing overwritten.")
     if not re.fullmatch(r"https://[a-zA-Z0-9._/-]+", base):
         raise SystemExit("Use an HTTPS site URL without query or fragment.")
     if compress and not shutil.which("magick"):
         raise SystemExit("Install ImageMagick or omit --small-icons.")
+    # A separate review-host URL always denotes a private build, even
+    # when the canonical public base remains unchanged.
+    if preview_url and not urlsplit(preview_url).hostname:
+        raise SystemExit("Use a complete preview URL.")
+    private_preview = private_site(base, private_preview or bool(preview_url))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f".{target.name}-", dir=target.parent) as temp:
+        staged = Path(temp) / "release"
+        assemble(staged, base, compress, offline, private_preview)
+        if target.exists():
+            raise SystemExit("Choose a new output directory. Nothing overwritten.")
+        staged.rename(target)
+    print(f"Completed package: {target}")
+
+
+def assemble(target, base, compress, offline, private_preview):
     paths = set(FILES)
     paths.update(preview_paths())
     pages = {f"{p}{suffix}.html" for p in PAGES for suffix in ("", "-fr")}
@@ -152,8 +170,9 @@ def build(target, base, compress, offline):
         raise ValueError("Check official thesis PDF")
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
     urls = {e.text.removeprefix(BASE+"/") for e in sitemap.findall("{*}url/{*}loc")}
-    if urls != pages - {"404.html","404-fr.html"}:
-        raise ValueError(f"Review sitemap: {urls ^ pages}")
+    expected = (pages - {"404.html","404-fr.html"}) | set(TEXT_FILES)
+    if urls != expected:
+        raise ValueError(f"Review sitemap: {urls ^ expected}")
     # Public document hashes must agree with the files actually linked.
     for name in ("curriculum", "cv", "these", "soutenance"):
         for suffix in ("", "-fr"):
@@ -169,7 +188,7 @@ def build(target, base, compress, offline):
         source, dest = ROOT / path, target / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         if path in pages or path=="sitemap.xml":
-            dest.write_text(source.read_text().replace(BASE, base))
+            dest.write_text(source.read_text().replace(BASE, BASE if private_preview else base))
         elif compress and path.startswith("assets/icons/") and source.suffix.lower() in {".png",".jpg"}:
             subprocess.run(["magick",str(source),"-thumbnail","192x192>","-strip",str(dest)],check=True)
             if dest.stat().st_size>source.stat().st_size:
@@ -178,6 +197,7 @@ def build(target, base, compress, offline):
             shutil.copyfile(source,dest)
     from vitrine_legal import apply_legal
     apply_legal(target, pages, paths)
+    apply_discovery(target, pages, paths, base, private_preview)
     if offline:
         offline_reader(target, paths)
     (target / "SHA256SUMS").write_text("".join(
@@ -191,5 +211,8 @@ if __name__ == "__main__":
     cli.add_argument("--base-url",default=BASE)
     cli.add_argument("--small-icons",action="store_true",help="Resize UI icons in the output only (ImageMagick)")
     cli.add_argument("--offline",action="store_true",help="Include the file:// preview data adapter")
+    cli.add_argument("--private-preview", action="store_true",
+                     help="Exclude machine indexes and set noindex + robots disallow for private review")
+    cli.add_argument("--preview-url", help="Actual review hosting URL; automatically enables private preview")
     args=cli.parse_args()
-    build(args.output.resolve(),args.base_url.rstrip("/"),args.small_icons,args.offline)
+    build(args.output.resolve(),args.base_url.rstrip("/"),args.small_icons,args.offline,args.private_preview,args.preview_url)

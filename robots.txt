@@ -1,0 +1,5 @@
+# Public site. Controls crawling only when served from the origin's /robots.txt.
+User-agent: *
+Disallow:
+
+Sitemap: https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/sitemap.xml

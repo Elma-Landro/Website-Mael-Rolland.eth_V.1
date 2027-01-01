@@ -1,0 +1,39 @@
+# Maël Rolland — recherche / research
+
+> Maël Rolland, docteur en économie et sciences sociales (EHESS, 2024), étudie les monnaies numériques, les infrastructures, les institutions et la gouvernance polycentrique à partir des usages et des crises de Bitcoin et d’Ethereum. Research on money, digital infrastructures, institutions and polycentric governance.
+
+Les liens relatifs se résolvent à partir de ce fichier ; ils restent utilisables sur un miroir ou une passerelle IPFS. Relative links resolve from this file. This is a guide to public material and sources, not a licence to reproduce, republish or train on the content. Existing rights and attribution requirements remain in effect. Search indexing and access by any particular agent are not guaranteed.
+
+## Accueil et parcours / Profile and publications
+
+- [Accueil FR](index-fr.html): recherches et présentation.
+- [Home EN](index.html): research profile and navigation.
+- [Parcours et CV FR](curriculum-fr.html): formation, CV publics, enseignement.
+- [Profile and CVs EN](curriculum.html): academic profile.
+- [Publications et interventions FR](talks-fr.html): statut des publications, communications, interventions et sources audiovisuelles.
+- [Publications and appearances EN](talks.html): publications, talks and media.
+
+## Thèse / Dissertation
+
+- [Notice officielle](https://theses.fr/2024EHES0127): Au-delà des codes, doctorat EHESS soutenu le 13 décembre 2024, sous la direction d’Ève Chiapello. Le français déposé fait foi pour les citations.
+- [Présentation de la thèse FR](these-fr.html): contexte et accès.
+- [Dissertation EN](these.html): presentation and reading edition.
+- [PDF français intégral](assets/pdf/ROLLAND_Mael_These_Complete.pdf): version originale, référence pour les citations.
+- [Complete English PDF](assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf): December 2026 reading translation, revised with Subterranean's contribution; for quotations use the French original.
+- [Index Markdown FR/EN](assets/MD/lecture.md): introduction, trois chapitres, conclusion, glossaire, bibliographie et liens vers les annexes. The bilingual text index supplies direct Markdown links without running JavaScript.
+- [Lecteur interactif](lecteur.html): français par défaut; English reading mode via [English reader](lecteur.html?lang=en).
+
+## Graphes et événements / Knowledge graph and events
+
+- [Graphe GRC-20](graphe.html): visualisation interactive et recherche dans les entités ; vérifier les propositions scientifiques et citations dans la thèse.
+- [Données de recherche GRC-20 v115](grc20-these-mael-rolland-v115.json): public research material, not a substitute for checking the primary French text.
+- [Observatoire des crises FR](observatoire-fr.html): sélection de 18 repères avec renvois à la thèse.
+- [Crisis observatory EN](observatoire.html): selected events and source links.
+- [Dossiers des crises FR](crisis-fr.html): analyses de Bitcoin et Ethereum.
+- [Crisis analysis EN](crisis.html): Bitcoin and Ethereum.
+
+## Navigation
+
+- [Plan du site FR](plan-du-site.html): navigation française.
+- [Sitemap EN](sitemap.html): English navigation.
+- [XML sitemap](sitemap.xml): machine-readable public page index.
