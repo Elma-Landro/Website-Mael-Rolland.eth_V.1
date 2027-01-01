@@ -173,6 +173,8 @@ def build(target, base, compress, offline):
                 shutil.copyfile(source,dest)
         else:
             shutil.copyfile(source,dest)
+    from vitrine_legal import apply_legal
+    apply_legal(target, pages, paths)
     if offline:
         offline_reader(target, paths)
     (target / "SHA256SUMS").write_text("".join(
