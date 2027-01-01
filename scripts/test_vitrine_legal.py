@@ -68,6 +68,15 @@ class LegalTest(unittest.TestCase):
             self.assertNotIn("Published on IPFS via", result)
             self.assertNotIn("Publié sur IPFS via", result)
 
+    def test_contact_notice(self):
+        for fr in (True, False):
+            form = '<form action="https://formsubmit.co/example@invalid.test" method="POST"></form>'
+            decorated = decorate('<html><head></head><body>'+form+'</body></html>', fr)
+            notice = "https://formsubmit.co/privacy.pdf"
+            self.assertIn(notice, legal_page(fr))
+            self.assertIn("30", legal_page(fr))
+            self.assertIn("legal-fr.html" if fr else "legal.html", decorated)
+
     def test_legal_credit(self):
         for fr in (True, False):
             p = legal_page(fr)

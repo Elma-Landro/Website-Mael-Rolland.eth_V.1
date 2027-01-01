@@ -47,15 +47,24 @@ JS = """<script>
       stop.focus();
     });
     stop.addEventListener('click', () => { deactivate(box); load.focus(); });
+    // Closing by mouse/keyboard clears consent before the native action.
+    box.firstElementChild.addEventListener('click', () => {
+      if (box.open) deactivate(box);
+    });
+    // Attribute records are not coalesced like toggle events. A programmatic
+    // close/reopen in the same task still has a removal record.
+    new MutationObserver(records => {
+      if (records.some(record => record.oldValue !== null)) deactivate(box);
+    }).observe(box, {attributes:true, attributeFilter:['open'], attributeOldValue:true});
     box.addEventListener('toggle', () => { if (!box.open) deactivate(box); });
   });
 })();
 </script>"""
 CSS = """<style>
 .vitrine-legal-credit { padding:.65rem; margin:.6rem auto; text-align:center;
- font: 14px/1.5 system-ui,sans-serif; overflow-wrap:anywhere; }
+ font: 18px/1.5 'VT323',monospace; overflow-wrap:anywhere; }
 .vitrine-legal-credit a,.vitrine-consent-notice a { color:inherit; text-decoration:underline; }
-.vitrine-consent-notice { font:14px/1.5 system-ui,sans-serif; margin:.6rem 0; }
+.vitrine-consent-notice { font:18px/1.5 'VT323',monospace; margin:.6rem 0; }
 .vitrine-consent-notice button { font:inherit; padding:.45rem .7rem; margin:.15rem;
  border:1px solid currentColor; border-radius:.3rem; cursor:pointer; }
 .vitrine-media-mounted iframe { width:100%; aspect-ratio:16/9; height:auto; border:0; }
@@ -130,6 +139,13 @@ def decorate(page, fr, kura_verified=False):
                   + escape(kura_credit(fr, kura_verified)) + '</span>\n' + m.group(2), page)
 
     page = protect(page, fr)
+    if 'https://formsubmit.co/' in page and '<form ' in page:
+        notice = ("Le formulaire transmet vos données à FormSubmit. Vous pouvez aussi écrire directement par e-mail. "
+                  if fr else "The form sends your information to FormSubmit. You can also use direct email. ")
+        policy = "Mentions de confidentialité" if fr else "Privacy information"
+        href = "legal-fr.html" if fr else "legal.html"
+        page = re.sub(r'(<form\b[^>]*action="https://formsubmit\.co/[^"]+"[^>]*>)',
+                      lambda m: m.group(1) + f'<p class="vitrine-consent-notice">{notice}<a href="{href}">{policy}</a>.</p>', page)
     credit = footer(fr, badge, kura_verified)
     if "</footer>" in page:
         page = page.replace("</footer>", credit + "</footer>", 1)
@@ -152,7 +168,8 @@ def legal_page(fr, kura_verified=False):
     content = FR if fr else EN
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · Maël Rolland</title>
-<style>body{{margin:0 auto;padding:1.5rem;max-width:760px;font:17px/1.65 system-ui,sans-serif;color:#20242a;background:#fff}}a{{color:#145879;overflow-wrap:anywhere}}h1{{line-height:1.2}}h2{{margin-top:2rem}}nav{{display:flex;justify-content:space-between}}footer{{border-top:1px solid #ccc;margin-top:3rem}}@media(prefers-color-scheme:dark){{body{{color:#eee;background:#17191c}}a{{color:#9edcf2}}}}</style></head>
+<link rel="stylesheet" href="assets/vendor/fonts.css"><link rel="alternate" hreflang="{'en' if fr else 'fr'}" href="{alternate}"><link rel="alternate" hreflang="{lang}" href="{'legal-fr.html' if fr else 'legal.html'}">
+<style>body{{margin:0 auto;padding:1.5rem;max-width:760px;font:21px/1.5 'VT323',monospace;color:#20242a;background:#fff}}a{{color:#145879;overflow-wrap:anywhere}}h1{{font:clamp(16px,3vw,23px)/1.6 'Press Start 2P',monospace}}h2{{font:16px/1.6 'Press Start 2P',monospace;margin-top:2rem}}nav{{display:flex;justify-content:space-between}}footer{{border-top:1px solid #ccc;margin-top:3rem}}@media(prefers-color-scheme:dark){{body{{color:#eee;background:#17191c}}a{{color:#9edcf2}}}}</style></head>
 <body><nav><a href="{home}">← {label}</a><a href="{alternate}" hreflang="{'en' if fr else 'fr'}">{'English' if fr else 'Français'}</a></nav><main><h1>{title}</h1>{content}</main><footer>{footer(fr,False,kura_verified)}</footer></body></html>"""
 
 FR = """<h2>Éditeur et contact</h2><p>Maël Rolland, site académique personnel, non marchand. Responsable éditorial : Maël Rolland. Contact : <a href="mailto:mael.rolland@protonmail.com">mael.rolland@protonmail.com</a>.</p>
@@ -160,6 +177,7 @@ FR = """<h2>Éditeur et contact</h2><p>Maël Rolland, site académique personnel
 <p>Publication IPFS envisagée via <a href="https://kura.samourai.app/">Kura</a>, projet de Samouraï Coop, 149 avenue du Maine, 75014 Paris, SIRET 83048510800021 (<a href="https://www.samourai.world/legal/">mentions légales de la coopérative</a>). L’hébergeur effectif et les conditions de journalisation de la passerelle IPFS devront être précisés lors de cette publication. Le projet de publication ne signifie pas que cette version est déjà hébergée par Kura.</p>
 <h2>Données et traceurs</h2><p>Les pages statiques ne comportent pas de dispositif publicitaire ou de mesure d’audience ajouté par l’éditeur. Les polices et bibliothèques nécessaires sont servies localement. Le choix du thème et les annotations créées dans le lecteur peuvent être enregistrés dans le stockage local du navigateur ; ils restent sur l’appareil, sauf export volontaire. Vous pouvez les effacer dans les paramètres de votre navigateur. Les liens externes n’activent le site tiers que si vous les suivez.</p>
 <p>Les contenus externes YouTube, PeerTube et Arweave ne sont chargés qu’après autorisation explicite, lecteur par lecteur. Leur chargement transmet des informations de connexion aux fournisseurs ; ceux-ci peuvent utiliser des traceurs liés au fonctionnement, à la mesure d’audience ou à la personnalisation. Le refus laisse le reste du site accessible. Retirez l’autorisation avec le bouton prévu ou en refermant le lecteur ; cela interrompt le chargement ici, mais n’efface pas les données déjà reçues par le tiers. Les choix ne sont pas mémorisés entre les pages. Voir <a href="https://policies.google.com/privacy">Google</a>, <a href="https://tube.futuretic.fr/about/instance">Futuretic / La Labomedia</a> et <a href="https://arweave.org/privacy-policy">Arweave</a>.</p>
+<p>Le formulaire de contact transmet à FormSubmit votre nom, votre adresse électronique, votre organisation si renseignée, votre message et votre acceptation, pour les acheminer par courriel à l’éditeur. FormSubmit indique conserver les soumissions pendant 30 jours et peut utiliser un dispositif antispam (notamment Google reCAPTCHA). Voir ses <a href="https://formsubmit.co/privacy.pdf">conditions et politique de confidentialité</a> et sa <a href="https://formsubmit.co/documentation">documentation</a>. Vous pouvez préférer le lien de courriel direct, sans passer par FormSubmit. Les garanties contractuelles et les éventuels transferts internationaux du prestataire restent à confirmer avant publication.</p>
 <p>Si vous contactez l’éditeur par courriel, votre adresse et votre message servent à répondre à votre demande (intérêt légitime à gérer les échanges). Les informations ne sont pas cédées à des fins commerciales. Elles sont conservées le temps nécessaire au traitement de l’échange et, le cas échéant, aux obligations ou à la conservation légitime des correspondances professionnelles.</p>
 <p>Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou, selon le traitement, vous opposer ou exercer la portabilité auprès de l’adresse ci-dessus. Vous pouvez également saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>. Les fournisseurs tiers gèrent leurs propres traitements et peuvent opérer hors de l’EEE ; leurs notices précisent leurs pratiques et vos recours.</p>
 <h2>Propriété intellectuelle</h2><p>Le code est diffusé selon la <a href="LICENSE">licence GPL</a> du dépôt. Cette licence ne s’étend pas automatiquement à la thèse, aux publications, images, enregistrements, marques ou œuvres de tiers. Les droits restent ceux de leurs auteurs ou titulaires ; les licences propres aux documents et ressources s’appliquent. <a href="assets/vendor/SOURCES.md">Crédits des bibliothèques et polices locales</a>. Le sigle Made by Ethereum est un clin d’œil graphique : il ne constitue pas une attestation technique d’hébergement sur Ethereum.</p>"""
@@ -168,18 +186,23 @@ EN = """<h2>Publisher and contact</h2><p>Maël Rolland, personal, non-commercial
 <p>IPFS publication is planned through <a href="https://kura.samourai.app/">Kura</a>, a project of Samouraï Coop, 149 avenue du Maine, 75014 Paris, SIRET 83048510800021 (<a href="https://www.samourai.world/legal/">cooperative legal notice</a>). Actual hosting and the gateway’s logging practices will need to be identified when publication takes place. The planned publication does not mean this version is already hosted by Kura.</p>
 <h2>Data and trackers</h2><p>The static pages do not contain advertising or audience analytics added by the publisher. Fonts and required libraries are served locally. Theme preferences and annotations created in the thesis reader may be stored locally in the browser; they remain on your device unless you choose to export them. You can erase them in your browser settings. External links only open the third-party site if you follow them.</p>
 <p>External YouTube, PeerTube and Arweave content loads only after express permission for each individual player. Loading transfers connection information to the providers, which may use trackers for operation, analytics or personalisation. Declining leaves the rest of the site accessible. Withdraw permission using the button or close the player; this stops loading here but does not erase data already received by the third party. Choices are not remembered across pages. See <a href="https://policies.google.com/privacy">Google</a>, <a href="https://tube.futuretic.fr/about/instance">Futuretic / La Labomedia</a> and <a href="https://arweave.org/privacy-policy">Arweave</a>.</p>
+<p>The contact form sends your name, email address, organisation if supplied, message and consent field to FormSubmit for delivery by email to the publisher. FormSubmit states that it retains submissions for 30 days and may use spam protection (including Google reCAPTCHA). See its <a href="https://formsubmit.co/privacy.pdf">terms and privacy policy</a> and <a href="https://formsubmit.co/documentation">documentation</a>. You may instead use the direct email link without using FormSubmit. Contractual safeguards and any international transfers remain to be confirmed before publication.</p>
 <p>If you contact the publisher by email, your address and message are used to answer your request (legitimate interest in handling correspondence). Information is not sold for commercial purposes. It is retained as necessary to handle the correspondence and, where applicable, for legal obligations or legitimate professional record-keeping.</p>
 <p>You may request access, rectification, erasure, restriction or, depending on the processing, object or exercise portability by writing to the address above. You may also lodge a complaint with the French supervisory authority, <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>. Third-party providers manage their own processing and may operate outside the EEA; their notices describe their practices and your rights.</p>
 <h2>Intellectual property</h2><p>The code is distributed under the repository’s <a href="LICENSE">GPL licence</a>. This licence does not automatically extend to the dissertation, publications, images, recordings, trademarks or third-party works. Rights remain with their authors or rightsholders; resource-specific licences apply. <a href="assets/vendor/SOURCES.md">Credits for local libraries and fonts</a>. The Made by Ethereum logo is a graphic reference, not a technical claim that the website is hosted on Ethereum.</p>"""
 
 def apply_legal(target, pages, paths):
-    """Apply to copied HTML, before checksums and optional offline adapter."""
-    for name in sorted(pages):
-        p = target / name
-        source = p.read_text()
+    """Validate all decorations before making any changes to copied output."""
+    generated = {}
+    for filename in sorted(pages):
+        source = (target / filename).read_text()
         fr = bool(re.search(r'<html\b[^>]*\blang="fr"', source))
-        p.write_text(decorate(source, fr))
-    for name in LEGAL:
-        (target / name).write_text(legal_page(name.endswith("-fr.html")))
-        pages.add(name)
-        paths.add(name)
+        generated[filename] = decorate(source, fr)
+    for filename in LEGAL:
+        generated[filename] = legal_page(filename.endswith("-fr.html"))
+    # #137's discovery pass generates the XML sitemap and public indexing.
+    # HTML site maps use the same visible legal links already added by decorate().
+    for filename, rendered in generated.items():
+        (target / filename).write_text(rendered)
+    pages.update(LEGAL)
+    paths.update(LEGAL)
