@@ -4,9 +4,9 @@ Maël Rolland · 20 January 2026
 
 First published by [Samouraï Coop](https://www.samourai.world/blog/event-report-study-day-on-digital-commons-review-and-outlook/).
 
-[Historical illustration of the post at Samouraï Coop — Illustration: see the original publication at Samouraï Coop (reproduction rights to be confirmed).](https://www.samourai.world/blog/event-report-study-day-on-digital-commons-review-and-outlook/)
+[Historical illustration of the post at Samouraï Coop — Illustration: see the original publication at Samouraï Coop.](https://www.samourai.world/blog/event-report-study-day-on-digital-commons-review-and-outlook/)
 
-_Historical illustration of the Samouraï Coop post. Credit to be confirmed before republication._
+_Illustration from the original publication at Samouraï Coop._
 
 Following [a LinkedIn post by Sébastien Shulz](https://www.linkedin.com/posts/sebastien-shulz_journ%C3%A9e-d%C3%A9tudes-i-communs-num%C3%A9riques-activity-7397229701506801665-jxBP), a researcher I met during my participation in the New Governance Symposium in June 2025, I discovered the research seminar on Digital Commons: Assessment and Perspectives, which he was co-organizing with Sébastien Broca. The program resonated with my own research: attending it allowed me, beyond this personal interest, to offer you an analytical account.
 

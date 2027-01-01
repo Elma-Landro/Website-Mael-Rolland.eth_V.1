@@ -6,7 +6,7 @@ First published by [Samouraï Coop](https://www.samourai.world/blog/presentation
 
 ## Independent Researcher *en résidence* at Samouraï Governance Research Lab
 
-[A three-panel drawing: a black bear and a white bear reaching for each other over the caption "Schrödinger's collab: we hadn't met, but it was obvious we had"; the two of them merging over "Joining forces for smarter governance"; and a panda, arms raised, over "Maël x Samouraï Coop". — Illustration: see the original publication at Samouraï Coop (reproduction rights to be confirmed).](https://www.samourai.world/blog/presentation-ma%C3%ABl-rolland-x-samoura%C3%AF-coop/)
+[A three-panel drawing: a black bear and a white bear reaching for each other over the caption "Schrödinger's collab: we hadn't met, but it was obvious we had"; the two of them merging over "Joining forces for smarter governance"; and a panda, arms raised, over "Maël x Samouraï Coop". — Illustration: see the original publication at Samouraï Coop.](https://www.samourai.world/blog/presentation-ma%C3%ABl-rolland-x-samoura%C3%AF-coop/)
 
 ### Introduction
 
@@ -18,7 +18,7 @@ My mission at the Lab is to extend my works on decentralized infrastructures and
 
 ### 1 — Who I Am: Background and Expertise
 
-[Maël Rolland, in a circular portrait beside a block of black-and-white bars. — Illustration: see the original publication at Samouraï Coop (reproduction rights to be confirmed).](https://www.samourai.world/blog/presentation-ma%C3%ABl-rolland-x-samoura%C3%AF-coop/)
+[Maël Rolland, in a circular portrait beside a block of black-and-white bars. — Illustration: see the original publication at Samouraï Coop.](https://www.samourai.world/blog/presentation-ma%C3%ABl-rolland-x-samoura%C3%AF-coop/)
 
 ### My “Academic Pedigree”
 

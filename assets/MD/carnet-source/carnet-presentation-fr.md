@@ -6,7 +6,7 @@ Première publication chez [Samouraï Coop](https://www.samourai.world/fr/blog/p
 
 ## Chercheur Indépendant *en résidence* au Samouraï Governance Research Lab
 
-[Un dessin en trois cases : un ours noir et un ours blanc qui se tendent la main au-dessus de la légende « Schrödinger's collab: we hadn't met, but it was obvious we had » ; les deux qui fusionnent au-dessus de « Joining forces for smarter governance » ; et un panda, bras levés, au-dessus de « Maël x Samouraï Coop ». — Illustration : voir la publication originale chez Samouraï Coop (droits de reproduction à confirmer).](https://www.samourai.world/fr/blog/presentation-mael-rolland-x-samourai-coop/)
+[Un dessin en trois cases : un ours noir et un ours blanc qui se tendent la main au-dessus de la légende « Schrödinger's collab: we hadn't met, but it was obvious we had » ; les deux qui fusionnent au-dessus de « Joining forces for smarter governance » ; et un panda, bras levés, au-dessus de « Maël x Samouraï Coop ». — Illustration : voir la publication originale chez Samouraï Coop.](https://www.samourai.world/fr/blog/presentation-mael-rolland-x-samourai-coop/)
 
 ### Introduction
 
@@ -18,7 +18,7 @@ Ma mission au Lab, c’est de prolonger mes travaux sur les infrastructures déc
 
 ### 1 — Qui je suis : trajectoire et expertise
 
-[Maël Rolland, en portrait circulaire à côté d’un bloc de barres noires et blanches. — Illustration : voir la publication originale chez Samouraï Coop (droits de reproduction à confirmer).](https://www.samourai.world/fr/blog/presentation-mael-rolland-x-samourai-coop/)
+[Maël Rolland, en portrait circulaire à côté d’un bloc de barres noires et blanches. — Illustration : voir la publication originale chez Samouraï Coop.](https://www.samourai.world/fr/blog/presentation-mael-rolland-x-samourai-coop/)
 
 ### Mon “pédigré académique”
 

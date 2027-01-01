@@ -84,6 +84,8 @@ input::placeholder { color: var(--muted); opacity: .9 }
 #drawing path { fill: none; stroke: var(--wire); stroke-width: 1.6; vector-effect: non-scaling-stroke }
 #drawing .branch-a { stroke: var(--left) }
 #drawing .branch-b { stroke: var(--right) }
+#drawing .provisional-wire { stroke-dasharray: 4 5; opacity: .8 }
+.node.shortcut { border-style: dashed; box-shadow: none }
 .node {
   position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
   display: grid; place-items: center; padding: 12px 9px; width: 27%; max-width: 205px;

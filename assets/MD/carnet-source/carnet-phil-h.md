@@ -4,9 +4,9 @@ Maël Rolland · 12 December 2025
 
 First published by [Samouraï Coop](https://www.samourai.world/blog/insight-report-series-external-interview-1-phil-h/).
 
-[Historical illustration of the post at Samouraï Coop — Illustration: see the original publication at Samouraï Coop (reproduction rights to be confirmed).](https://www.samourai.world/blog/insight-report-series-external-interview-1-phil-h/)
+[Historical illustration of the post at Samouraï Coop — Illustration: see the original publication at Samouraï Coop.](https://www.samourai.world/blog/insight-report-series-external-interview-1-phil-h/)
 
-_Historical illustration of the Samouraï Coop post. Credit to be confirmed before republication._
+_Illustration from the original publication at Samouraï Coop._
 
 "At birth, all projects are stillborn. They must be continually given existence so that they take shape and impose their growing coherence on those who questioned or opposed them." (Latour, 1992: 71-72)
 

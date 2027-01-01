@@ -14,6 +14,7 @@
     ['a078b1b2','Plan de la thèse','Thesis outline']
   ];
   const start = routes[0][0];
+  const entryRoutes = new Set(routes.map(([key])=>key));
   // Une priorité d'affichage ne peut créer un lien absent du graphe.
   const picks = {
     '923f4b0f':['db9a125c','e2cdb978'],
@@ -136,11 +137,15 @@
     return [...available.values()].slice(0,6);
   }
   function scene(node,mobile) {
-    const points=[],lines=[];
+    const points=[],lines=[],opening=entryRoutes.has(node.key);
     function add(n,x,y,style,parent) {
-      const point={n,x,y,style};
+      const reviewed = !!parent && parent.n.edges.some(e=>e.other===n && e.pages?.length);
+      // Toutes les connexions dessinées sur les cinq parcours d’ouverture sont
+      // relues. Conserver les autres cartes comme raccourcis, sans dessiner de fil.
+      const shortcut = !!parent && opening && !reviewed;
+      const point={n,x,y,style:shortcut?(style+' shortcut').trim():style,shortcut};
       points.push(point);
-      if (parent) lines.push({from:parent,to:point});
+      if (parent && !shortcut) lines.push({from:parent,to:point,reviewed});
       return point;
     }
     const core=add(node,50,50,'core'), others=neighbors(node);
@@ -195,7 +200,7 @@
     'refuted by':'réfuté par','participates in':'participe à','precursor of':'précurseur de',
     'mobilizes':'mobilise','contains segment':'comprend le segment','followed by':'suivi de',
     'initiated by':'initié par','has governance process':'processus de gouvernance associé','governed object':'objet gouverné','held in':'arène','alternative proposal':'proposition alternative',
-    'has chapter':'comprend le chapitre','chapter of':'chapitre de','subcategory of':'sous-catégorie de'
+    'has chapter':'comprend le chapitre','chapter of':'chapitre de','studies case':'étudie le cas','subcategory of':'sous-catégorie de'
   };
   function ui(model, english) {
     const roleOf=kind=>english?kind:(Object.hasOwn(roles,kind)?roles[kind]:kind);
@@ -203,11 +208,12 @@
     const url=n=>(env.location?.protocol==='file:'?'#node=':'graphe.html?node=')+encodeURIComponent(n.id)+(english?'&amp;lang=en':'');
     const link=(n,cls,body,attrs='')=>'<a href="'+url(n)+'" class="'+cls+'" data-node="'+esc(n.id)+'" '+attrs+'>'+body+'</a>';
     function drawing(view) {
-      const paths=view.lines.map(({from,to})=>'<path class="branch-'+to.style.split(' ').pop()+'" d="M'+from.x+' '+from.y+' L'+to.x+' '+to.y+'"/>').join('');
-      const nodes=view.points.map(({n,x,y,style})=>{
+      const paths=view.lines.map(({from,to,reviewed})=>'<path class="branch-'+to.style.split(' ').pop()+' '+(reviewed?'reviewed-wire':'provisional-wire')+'" d="M'+from.x+' '+from.y+' L'+to.x+' '+to.y+'"/>').join('');
+      const nodes=view.points.map(({n,x,y,style,shortcut})=>{
         const key=n.key,sub=milestones[key]?'<small>'+milestones[key]+'</small>':'';
         const name='<span>'+esc(labels[key]||n.name)+'</span>'+sub;
-        const attrs='style="--x:'+x+'%;--y:'+y+'%" title="'+esc(n.name)+'" aria-label="'+esc(n.name)+'"';
+        const description=n.name+(shortcut?t(' · raccourci de lecture, sans lien affirmé',' · reading shortcut, no claimed relation'):'');
+        const attrs='style="--x:'+x+'%;--y:'+y+'%" title="'+esc(description)+'" aria-label="'+esc(description)+'"';
         if(style==='core')return '<button class="node core" data-read '+attrs+'>'+name+'</button>';
         return link(n,'node '+style,name,attrs);
       });
@@ -247,7 +253,8 @@
       if(n.key==='a444085b')links.push(link(model.byKey.get('fba623af'),'route',t('Par et sur le protocole','Rules and discretion')));
       const anchor=source&&source!==n?'<hr><p class="kicker">'+t('Depuis le lecteur','From the reader')+'</p>'+sourceBlock(source):'';
       const actualKeys = new Set(n.edges.map(e=>e.other.key));
-      const retainedSuggestions = (picks[n.key]||[]).filter(key=>!actualKeys.has(key)&&model.byKey.has(key));
+      const neutralOpening = entryRoutes.has(n.key)?scene(n,false).points.filter(p=>p.shortcut).map(p=>p.n.key):[];
+      const retainedSuggestions = [...new Set([...(picks[n.key]||[]).filter(key=>!actualKeys.has(key)&&model.byKey.has(key)),...neutralOpening])];
       const shortcuts = retainedSuggestions.length ? '<hr><p class="note">'+t('Autres fiches proposées dans la V2 · raccourcis de lecture sans relation affirmée','Other entries proposed in V2 · reading shortcuts without a claimed relation')+'</p><div class="sources">'+retainedSuggestions.map(key=>link(model.byKey.get(key),'route',esc(labels[key]||model.byKey.get(key).name))).join('')+'</div>' : '';
       return heading+'<p class="note">'+esc(labelBasis)+'</p>'+paragraph+(links.length?'<div class="sources">'+links.join('')+'</div>':'')+shortcuts+anchor;
     }
@@ -264,7 +271,8 @@
         }[group];
         const rows=edges.map(({other,predicate,out,pages})=>{
           if(pages){
-            const label=t('Relation relue dans le contexte historique · ','Relation reviewed in historical context · ')+(english?predicate:(verbs[predicate]||predicate))+t(out?' · sortante':' · entrante',out?' · outgoing':' · incoming');
+            const context=['exemplified by','studies case','applied to','has concept','has chapter','chapter of'].includes(predicate)?t('Relation relue dans le contexte de la thèse · ','Relation reviewed in the thesis context · '):t('Relation relue dans le contexte historique · ','Relation reviewed in historical context · ');
+            const label=context+(english?predicate:(verbs[predicate]||predicate))+t(out?' · sortante':' · entrante',out?' · outgoing':' · incoming');
             const sources=pages.map(p=>'<a target="_blank" rel="noopener" href="'+pdfHref(p)+'">PDF p. '+p+' ↗</a>').join('');
             return '<div class="relation-row">'+link(other,'relation','<small>'+esc(label)+'</small><span lang="fr">'+esc(other.name)+'</span>')+'<div class="reviewed-pages">'+sources+'</div></div>';
           }
@@ -340,9 +348,9 @@
       const view=scene(current,media.matches);
       $('drawing').innerHTML=render.drawing(view);
       $('map-scope').textContent=view.points.length+t(view.points.length>1?' fiches':' fiche',view.points.length>1?' entries':' entry');
-      $('hint').textContent=current.key===start?
-        t('Chaque branche relie un cas aux deux notions proposées pour l’analyser. Sélectionnez un nœud.','Each branch connects a case to two analytical concepts. Select a node.'):
-        view.lines.length?t('Au centre, la fiche à lire. Autour, une sélection de ses liens.','Select the centre to read the entry, or a neighbour to explore.'):
+      $('hint').textContent=entryRoutes.has(current.key)?
+        t('Traits pleins : relations relues (pages dans les fiches). Cartes en pointillés sans trait : raccourcis de lecture.','Solid lines: reviewed relations (pages in entries). Dashed cards without a line: reading shortcuts.'):
+        view.lines.length?t('Traits pleins : relations relues ; traits en pointillés : liens de travail à vérifier.','Solid lines: reviewed relations; dashed lines: working links to check.'):
         t('Aucun voisin affiché dans cette projection ; cela n’implique pas l’absence de relations dans le graphe de travail.','No neighbours displayed in this projection; working data may contain further links.');
     }
     function show(move) {
