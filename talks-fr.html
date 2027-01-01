@@ -130,6 +130,18 @@
             image-rendering: crisp-edges;
         }
     
+    
+        /* Playback stays local to the page and loads YouTube only when opened. */
+        .talks-container .talk-entry { margin: 0 0 1.15em; padding: 0 0 1em; border-bottom: 1px dashed var(--text-secondary); }
+        .talks-container .talks-media { margin: .55em 0; max-width: 100%; }
+        .talks-container .talks-media summary { text-align: left; }
+        .talks-container .talks-media a { font-size: 19px; }
+        .talks-container .talks-media iframe { width: 100%; aspect-ratio: 16 / 9; }
+        .talks-directory { display: flex; flex-wrap: wrap; gap: .45em .8em; margin: .8em 0 1.3em; font-size: 20px; }
+        .talks-directory a { border-bottom: 1px solid var(--text-accent); }
+        .talks-container .section-title { scroll-margin-top: 2rem; }
+        .talks-container .section-note { font-size: 19px; margin-bottom: 1.2em; }
+
     </style>
 </head>
 <body>
@@ -149,37 +161,105 @@
         </header>
         <section class="content-section">
             <main class="talks-container" id="publications">
-                <h2 class="section-title">Publications choisies</h2>
-                <p class="talk-entry"><strong>Article accepté · 2027</strong> — « L’émergence de Bitcoin : des ambitions monétaires libérales originelles à l’épreuve d’une monétisation carnavalesque », <em>Revue de la régulation</em>, n° 42.</p>
-                <p class="talk-entry"><strong>À paraître</strong> — « De la monnaie sans État à la souveraineté en réseau : la monnaie à l’épreuve des cryptomonnaies », dans Bruno Théret et Marie Cuillerai (dir.), <em>La Monnaie contre l’État ?</em>, Classiques Garnier.</p>
-                <p class="talk-entry"><strong>2017 · avec Assen Slim</strong> — <a href="https://doi.org/10.4000/ei.6023">« Économie politique du Bitcoin : l’institutionnalisation d’une monnaie sans institutions »</a>, <em>Économie et institutions</em>.</p>
-                <p class="talk-entry"><strong>2013</strong> — <a href="https://doi.org/10.4000/books.septentrion.6722">« Rente environnementale »</a>, <em>Dictionnaire critique de la RSE</em>, Presses universitaires du Septentrion.</p>
-                <h2 class="section-title">Interventions en 2026</h2>
-                <p class="talk-entry"><strong>SASE · Sciences Po Bordeaux · 2 juillet</strong> — <em>Crisis as Political Experiment: Polycentric Governance and the Making of Cryptocurrency Infrastructures</em>.</p>
-                <p class="talk-entry"><strong>Université d’Avignon · mars</strong> — <em>Gouvernance des cryptomonnaies : infrastructures, crises et souveraineté</em>.</p>
-                <h2 class="section-title">Enseignement & Masterclasses</h2>
-                <p class="talk-entry">
-                    2025 – <strong>MasterClass – Alyra</strong> : <em>Gouvernance discrète de Bitcoin</em>
-                    [ <a href="https://docs.google.com/presentation/d/1Ejqp_0kwnZDbLRGpx2tsZY7kSRP6gXVHhuPd1tSVe9o/edit?usp=sharing" target="_blank">Diapositives</a> ]
-                </p>
-                <p class="talk-entry">
-                    2023 – <strong>Live Philo – Alyra</strong> : <em>Gouvernance politique à travers les crises crypto</em>
-                    [ <a href="https://docs.google.com/presentation/d/1_UZi4DUcps2GZoF7rXNWJTtDc72QaLwalCedux7V5mA/edit?usp=sharing" target="_blank">Diapositives</a> ]
-                </p>
-                <p class="talk-entry">
-                    2020 – <strong>Atelier monétaire – École de Design Strate</strong>
-                    <em>Anthropocène et monnaie : la théorie du FMI et la crise écologique</em>
-                </p>
-                <p class="talk-entry">
+                <nav class="talks-directory" aria-label="Sections de la page"><a href="#publications-scientifiques">Publications</a> · <a href="#contributions">Contributions</a> · <a href="#communications">Communications</a> · <a href="#enseignement">Enseignement</a> · <a href="#medias">Médias</a> · <a href="#activites-scientifiques">Activités scientifiques</a></nav>
+                <p class="section-note">Les lecteurs vidéo se chargent à la demande ; un lien direct vers YouTube reste disponible.</p>
+                <h2 class="section-title" id="publications-scientifiques">Publications scientifiques et thèse</h2>
+                <div class="talk-entry"><strong>Article accepté en 2026 · à paraître en juin 2027</strong> — « L’émergence de Bitcoin : des ambitions monétaires libérales originelles à l’épreuve d’une monétisation carnavalesque », <em>Revue de la régulation</em>, n° 42.</div>
+                <div class="talk-entry"><strong>À paraître</strong> — « De la monnaie sans État à la souveraineté en réseau : la monnaie à l’épreuve des cryptomonnaies », dans Bruno Théret et Marie Cuillerai (dir.), <em>La Monnaie contre l’État ? La souveraineté monétaire en question</em>, Classiques Garnier (parution prévue en 2027).</div>
+                <div class="talk-entry"><strong>2024 · Thèse de doctorat, EHESS</strong> — « Au-delà des codes : infrastructure et gouvernance discrète et polycentrique des cryptomonnaies Bitcoin et Ethereum dévoilées par leurs crises ». <a href="these-fr.html">Lire la thèse (FR/EN)</a> · <a href="https://theses.fr/2024EHES0127" target="_blank" rel="noopener noreferrer">Notice officielle</a>.</div>
+                <div class="talk-entry"><strong>2017 · avec Assen Slim</strong> — <a href="https://doi.org/10.4000/ei.6023">« Économie politique du Bitcoin : l’institutionnalisation d’une monnaie sans institutions »</a>, <em>Économie et institutions</em>.</div>
+                <div class="talk-entry"><strong>2013</strong> — <a href="https://doi.org/10.4000/books.septentrion.6722">« Rente environnementale »</a>, <em>Dictionnaire critique de la RSE</em>, Presses universitaires du Septentrion.</div>
+                <h2 class="section-title" id="contributions">Autres contributions de recherche · 2025–2026</h2>
+                <div class="talk-entry"><strong>4 déc. 2026 · Rapport d’entretien</strong> — <a href="https://www.samourai.world/fr/blog/insight-report-entretien-externe-n-2-michel-bauwens/" target="_blank" rel="noopener noreferrer"><em>Insight Report — Entretien externe n° 2 : Michel Bauwens (P2P Foundation)</em></a>, Samouraï Coop.</div>
+                <div class="talk-entry"><strong>23 juin 2026 · Billet de recherche</strong> — <a href="https://www.samourai.world/fr/blog/crypto-anti-communs-controverses-autour-du-statut-de-bitcoin-et-des-blockchains-publiques-comme/" target="_blank" rel="noopener noreferrer"><em>Crypto (anti-)communs ? Controverses autour du statut de Bitcoin et des blockchains publiques comme communs numériques — Partie 1</em></a>, Samouraï Coop.</div>
+                <div class="talk-entry"><strong>20 janv. 2026 · Compte rendu</strong> — <a href="https://www.samourai.world/fr/blog/event-report-journ%C3%A9e-d-%C3%A9tudes-sur-les-communs-num%C3%A9riques-bilan-et-perspectives/" target="_blank" rel="noopener noreferrer"><em>Event Report — Journée d’études sur les communs numériques : bilan et perspectives</em></a>, Samouraï Coop.</div>
+                <div class="talk-entry"><strong>13 janv. 2026 · Glossaire</strong> — <a href="https://www.samourai.world/fr/blog/glossaire-coop%C3%A9rative-web3-v-0-1/" target="_blank" rel="noopener noreferrer"><em>Glossaire Coopérative &amp; Web3, V0.1</em></a>, Samouraï Coop.</div>
+                <div class="talk-entry"><strong>12 déc. 2025 · Rapport d’entretien</strong> — <a href="https://www.samourai.world/fr/blog/insight-report-entretien-externe-n-1-phil-h/" target="_blank" rel="noopener noreferrer"><em>Insight Report — Entretien externe n° 1 : Phil H.</em></a>, Samouraï Coop.</div>
+                <div class="talk-entry"><strong>25 nov. 2025 · Présentation de recherche</strong> — <a href="https://www.samourai.world/fr/blog/presentation-mael-rolland-x-samourai-coop/" target="_blank" rel="noopener noreferrer"><em>Présentation — Maël Rolland x Samouraï Coop</em></a>, Samouraï Coop.</div>
+                <h2 class="section-title" id="communications">Communications académiques &amp; conférences</h2>
+                <div class="talk-entry"><strong>Octobre 2026 · Journées d’étude du RT29 de l’AFS, Paris</strong> — Poster collectif du GRISS-CRYPTO cosigné avec Héloïse Fioleau, Thomas Brisson, Christian Pfister et Matthieu Bufkens.<br><em>Les crypto-actifs comme objets socio-techniques : Du protocole à l’objet juridique : comment le règlement MiCA qualifie les crypto-actifs</em>.<br><a href="https://hal.science/hal-05869135" target="_blank" rel="noopener noreferrer">Notice HAL</a>.</div>
+                <div class="talk-entry"><strong>2 juillet 2026 · SASE, Sciences Po Bordeaux</strong> — Network N, Finance and Society, communication scientifique en anglais.<br><em>Crisis as Political Experiment: Polycentric Governance and the Making of Cryptocurrency Infrastructures</em>.<br><a href="https://sase.org/events/2026-bordeaux/" target="_blank" rel="noopener noreferrer">Conférence</a>.</div>
+                <div class="talk-entry"><strong>10–11 juin 2025 · Symposium New Governances, Sciences Po, Paris</strong> — Panel Network Nations, avec Felix Beer et Sébastien Soriano.<br><em>From Stateless Code to Networked Sovereignties</em>.</div>
+                <div class="talk-entry"><strong>13–14 mars 2025 · Atelier « De Crésus à Nakamoto », Triangle et Clersé, Sciences Po Lyon</strong><br><em>L’émergence de Bitcoin : des ambitions monétaires libérales originelles à l’épreuve d’une monétisation carnavalesque</em>.<br><a href="https://docs.google.com/presentation/d/1zTdRov2DScL14BQt9mwuvdr-vWdO1rQWUyz8osG0oLQ/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Diapositives</a>.</div>
+                <div class="talk-entry"><strong>28–29 juin 2022 · Journées d’étude « Crypto-monnaies et autres monnaies alternatives numériques », Lyon</strong> — Conférence plénière sur invitation de Jérôme Blanc.<br><em>La gouvernance polycentrique et multidimensionnelle des crypto-monnaies dévoilée par leurs crises</em>.</div>
+                <div class="talk-entry"><strong>12 janvier 2021 · ACPR — Fintech Risk Management / SupTech Workshop</strong><br><em>De la gouvernance des crypto-monnaies : pour un cadre d’analyse multidimensionnel</em>.<br><a href="https://acpr.banque-france.fr/fr/publications-et-statistiques/publications/webinaire-gouvernance-blockchain-le-12-janvier" target="_blank" rel="noopener noreferrer">Programme officiel</a> · <a href="https://acpr.banque-france.fr/sites/default/files/1_12.01.2021_webinaireblockchainrisques-gouvernance_univparis1psacpr_mrolland.pdf" target="_blank" rel="noopener noreferrer">Support ACPR (PDF)</a> · <a href="https://docs.google.com/presentation/d/1tOdiXv0vRT7VBLEx_JuDZV37EefC4MnsGNuGnYIWkSY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Diapositives</a>.</div>
+                <div class="talk-entry">
+                    2019 – <strong>Atelier Monnaies Alternatives – Bruxelles</strong><br>
+                    <em>Des cryptomonnaies aux actifs numériques</em><br>
+                    <a href="https://docs.google.com/presentation/d/153DY7Zpnhy4Fkll54BX9LrmYkzBlFC9AMFCFm1UlO0U/edit?usp=sharing" target="_blank" rel="noopener noreferrer">[ Diapositives ]</a>
+                </div>
+                <div class="talk-entry">
+                    2019 – <strong>Séminaire Franco-russe – Moscou</strong><br>
+                    <em>10 ans après Bitcoin : des crypto-monnaies aux monnaies digitales et actifs numériques</em><br>
+                    <a href="https://docs.google.com/presentation/d/1_11pmCKxsrxqqdx9Rewbh1rcYOZhLWdtcI6FkRmaWFE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">[ Diapositives ]</a> <details class="thesis-media talks-media"><summary>▶ Visionner la vidéo</summary>
+                        <a href="https://www.youtube.com/watch?v=boBDj_XKmEo" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/boBDj_XKmEo" allowfullscreen title="Vidéo — 10 ans après Bitcoin : des crypto-monnaies aux monnaies digitales et actifs numériques"></iframe></template>
+                    </details>
+                    <a href="https://ecfor.ru/publication/kriptovalyuty-kak-tsifrovoj-aktiv/" target="_blank" rel="noopener noreferrer">[ Traduction Russe ]</a>
+                </div>
+                <div class="talk-entry">
+                    2018 – <strong>Séminaire Franco-russe – Moscou</strong><br>
+                    <em>Les Monnaies Digitales entre contestation et réappropriation monétaire</em><br>
+                    <a href="https://drive.google.com/file/d/1AQz7wINKSBAx6ZOcrlDbWIEwm19w5WDd/view?usp=sharing" target="_blank" rel="noopener noreferrer">[ Programme ]</a> <details class="thesis-media talks-media"><summary>▶ Visionner la vidéo</summary>
+                        <a href="https://www.youtube.com/watch?v=G6a8cJfHvzI" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/G6a8cJfHvzI" allowfullscreen title="Vidéo — Les Monnaies Digitales entre contestation et réappropriation monétaire"></iframe></template>
+                    </details>
+                    <a href="https://ecfor.ru/publication/kriptovalyuty-i-tsifrovye-dengi/" target="_blank" rel="noopener noreferrer">[ Traduction Russe ]</a>
+                </div>
+                <div class="talk-entry">
+                    Mai 2017 · <strong>IV Conférence Internationale sur les Monnaies Complémentaires et Sociales – Barcelone</strong><br>
+                    <em>Les crypto-monnaies à l'aune des monnaies parallèles, sociales et complémentaires : continuité et rupture dans le champ de la gouvernance monétaire</em><br>
+                    <a href="https://drive.google.com/file/d/1R0Owrn3JqKmkhxsuLhFofoKa1Fu5pt7y/view?usp=sharing" target="_blank" rel="noopener noreferrer">[ PDF ]</a> | 
+                    <a href="https://drive.google.com/file/d/1AIXjWGLZPjEf86Jrs4BoVQkiB-CNtHdD/view?usp=drive_link" target="_blank" rel="noopener noreferrer">[ Résumé ]</a> <details class="thesis-media talks-media"><summary>▶ Vidéo 1/2</summary>
+                        <a href="https://www.youtube.com/watch?v=l9hQdZl0MIY" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/l9hQdZl0MIY" allowfullscreen title="Vidéo 1/2 — Les crypto-monnaies à l'aune des monnaies parallèles, sociales et complémentaires : continuité et rupture dans le champ de la gouvernance monétaire"></iframe></template>
+                    </details>
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 2/2</summary>
+                        <a href="https://www.youtube.com/watch?v=tBE5I96FUV4" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/tBE5I96FUV4" allowfullscreen title="Vidéo 2/2 — Les crypto-monnaies à l'aune des monnaies parallèles, sociales et complémentaires : continuité et rupture dans le champ de la gouvernance monétaire"></iframe></template>
+                    </details>
+                </div>
+                <div class="talk-entry">
+                    2016 – <strong>Colloque Institutionnalisme Monétaire Français – Lyon</strong><br>
+                    <em>Bitcoin comme institutionnalisation sans institution</em><br>
+                    <a href="https://drive.google.com/file/d/1L3oesCrMweJQoDjTelko_rXCVfjySSYc/view?usp=sharing" target="_blank" rel="noopener noreferrer">[ Article ]</a> | 
+                    <a href="https://imf2016.sciencesconf.org/conference/imf2016/pages/Programme_ple_nie_res_et_ateliersV2.pdf" target="_blank" rel="noopener noreferrer">[ Programme ]</a>
+                </div>
+                <div class="talk-entry">
+                    2016 – <strong>Conférence de Philosophie Économique – Aix-en-Provence</strong><br>
+                    <em>L'épistémologie monétaire de Simmel</em><br>
+                    <a href="https://drive.google.com/file/d/1tkiQIz514pYPCLbzlTTkDl3p9o2hN5gY/view?usp=sharing" target="_blank" rel="noopener noreferrer">[ Article ]</a>
+                </div>
+                <div class="talk-entry">
+                    2012 – <strong>Doctoriales GDR Économie Sociologie</strong><br>
+                    <em>La liquidité comme bien public global ?</em>
+                </div>
+                <h2 class="section-title" id="enseignement">Enseignement &amp; masterclasses</h2>
+                <div class="talk-entry"><strong>Mars 2026 · Université d’Avignon</strong> — Intervention en master « Gouvernance des données ».<br><em>Gouvernance des cryptomonnaies : infrastructures, crises et souveraineté</em>.</div>
+                <div class="talk-entry">
+                    Avril 2025 · <strong>Masterclass – Alyra</strong> : <em>La gouvernance discrète de Bitcoin</em>
+                    [ <a href="https://docs.google.com/presentation/d/1Ejqp_0kwnZDbLRGpx2tsZY7kSRP6gXVHhuPd1tSVe9o/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Diapositives</a> ]
+                </div>
+                <div class="talk-entry">
+                    Mars 2023 · <strong>Masterclass « Live Philo » – Alyra</strong> : <em>La gouvernance politique des cryptomonnaies dévoilée par leurs crises</em>
+                    [ <a href="https://docs.google.com/presentation/d/1_UZi4DUcps2GZoF7rXNWJTtDc72QaLwalCedux7V5mA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Diapositives</a> ]
+                </div>
+                <div class="talk-entry"><strong>2020–2022 · ESC Clermont / Strate, École de design</strong> — MSc Strategy &amp; Design for the Anthropocene.<br><em>L’anthropocène au prisme de la monnaie ?</em> (2020–2021) ; <em>Designer l’altérité monétaire : nouveaux monnayeurs contre monoculture monétaire</em> (2021–2022).</div>
+                <div class="talk-entry">
                     2016–2019 – <strong>Séminaire EHESS</strong> : "Espaces monétaires, monnaies parallèles, crypto-monnaies et crises institutionnelles"<br>
-                    <em>Enseignant principal, séminaire central EHESS (24h/an, 6 ECTS – 12 séances annuelles)</em>
-                    [ <a href="https://drive.google.com/file/d/1aqzT3c2XKfXBja_KABpsnHRl-Q2qcVXl/view?usp=sharing" target="_blank">Programme 2016-17 (PDF)</a> ]
-                </p>
-                <p class="talk-entry">
+                    <em>Conception et animation d’un séminaire de centre (24 h/an, 72 h au total ; validation de 6 ECTS possible en 2018–2019)</em>
+                    [ <a href="https://drive.google.com/file/d/1aqzT3c2XKfXBja_KABpsnHRl-Q2qcVXl/view?usp=sharing" target="_blank" rel="noopener noreferrer">Programme 2016-17 (PDF)</a> ]
+                </div>
+                <div class="talk-entry">
                     <strong>Séances :</strong><br>
                     <u>PARTIE I : Quel cadre théorique pour la monnaie ? L'hypothèse de la monnaie comme institution</u><br>
                     Séance 1 – <em>Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes.</em>
-                    [ <a href="https://www.youtube.com/watch?v=w4PWO40s33E" target="_blank">Vidéo 31 oct. 2017</a> ]<br>
+                    
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 31 oct. 2017</summary>
+                        <a href="https://www.youtube.com/watch?v=w4PWO40s33E" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/w4PWO40s33E" allowfullscreen title="Vidéo 31 oct. 2017 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+
                     Séance 2 – <em>La monnaie comme institution et ses invariants : le triptyque dette/confiance/souveraineté.</em><br>
                     Séance 3 – <em>Monnaie, devises et représentations : pratiques et représentations formant des zones monétaires plus ou moins homogènes.</em><br>
                     Séance 4 – <em>L'institutionnalisation contemporaine du système monétaire hiérarchique et la tension au centre de la souveraineté.</em><br>
@@ -190,123 +270,111 @@
                     Séance 8 – <em>Démonétisation en Grèce et Plan B de Varoufakis.</em><br>
                     <u>PARTIE III : La révolution des crypto-monnaies en termes d'arrangements institutionnels</u><br>
                     Séance 9 – <em>Bitcoin, sa blockchain ou l'avènement des crypto-monnaies / La gouvernance socio-politique de Bitcoin en deux séances.</em> –
-                    <a href="https://www.youtube.com/watch?v=rG36P42k_bM" target="_blank">[ Vidéo 28 janv. 2018 ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=KcTEkLEszJg" target="_blank">[ Vidéo 8 janv. 2019 ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=iH8TCS6ZKM4&list=PLNTfo5zaucHGI0P4Q3Z6W0m4GCu3TXRMy&index=7" target="_blank">[ Vidéo partie 1, 21 janv. 2019 ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=LJmj8jcXoxU&list=PLNTfo5zaucHGI0P4Q3Z6W0m4GCu3TXRMy&index=8" target="_blank">[ Vidéo partie 2, 4 fév. 2019 ]</a><br>
+                    
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 28 janv. 2018</summary>
+                        <a href="https://www.youtube.com/watch?v=rG36P42k_bM" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/rG36P42k_bM" allowfullscreen title="Vidéo 28 janv. 2018 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 8 janv. 2019</summary>
+                        <a href="https://www.youtube.com/watch?v=KcTEkLEszJg" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/KcTEkLEszJg" allowfullscreen title="Vidéo 8 janv. 2019 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo partie 1, 21 janv. 2019</summary>
+                        <a href="https://www.youtube.com/watch?v=iH8TCS6ZKM4&amp;list=PLNTfo5zaucHGI0P4Q3Z6W0m4GCu3TXRMy&amp;index=7" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/iH8TCS6ZKM4" allowfullscreen title="Vidéo partie 1, 21 janv. 2019 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo partie 2, 4 fév. 2019</summary>
+                        <a href="https://www.youtube.com/watch?v=LJmj8jcXoxU&amp;list=PLNTfo5zaucHGI0P4Q3Z6W0m4GCu3TXRMy&amp;index=8" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/LJmj8jcXoxU" allowfullscreen title="Vidéo partie 2, 4 fév. 2019 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+
                     Séance 10 – <em>Présentation générale du phénomène des crypto-monnaies et de son évolution / émergence des Altcoins.</em> – 
-                    <a href="https://www.youtube.com/watch?v=cLgVS7AnMsM" target="_blank">[ Vidéo 11 févr. 2018 ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=jJuKANJziK8" target="_blank">[ Vidéo 4 mars 2019 ]</a><br>
+                    
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 11 févr. 2018</summary>
+                        <a href="https://www.youtube.com/watch?v=cLgVS7AnMsM" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/cLgVS7AnMsM" allowfullscreen title="Vidéo 11 févr. 2018 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 4 mars 2019</summary>
+                        <a href="https://www.youtube.com/watch?v=jJuKANJziK8" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/jJuKANJziK8" allowfullscreen title="Vidéo 4 mars 2019 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+
                     Séance 11 – <em>'Code is Law' et le retour du discrétionnaire : le problème des "forks" à travers l'exemple d'Ethereum.</em> – 
-                    <a href="https://www.youtube.com/watch?v=jFyhXjAw-i4" target="_blank">[ Vidéo 27 févr. 2018 ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=4MZQRMVrTEw&list=PLNTfo5zaucHGI0P4Q3Z6W0m4GCu3TXRMy&index=5" target="_blank">[ Vidéo 1er avril 2019 ]</a><br>
+                    
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 27 févr. 2018</summary>
+                        <a href="https://www.youtube.com/watch?v=jFyhXjAw-i4" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/jFyhXjAw-i4" allowfullscreen title="Vidéo 27 févr. 2018 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 1er avril 2019</summary>
+                        <a href="https://www.youtube.com/watch?v=4MZQRMVrTEw&amp;list=PLNTfo5zaucHGI0P4Q3Z6W0m4GCu3TXRMy&amp;index=5" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/4MZQRMVrTEw" allowfullscreen title="Vidéo 1er avril 2019 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+
                     Séance 12 – <em>Conclusion : l'épineuse question de la régulation - entre défiance et confiance / Vers des Cryptomonnaies souveraines ?.</em> – 
-                    <a href="https://www.youtube.com/watch?v=W_FZkmAG35M" target="_blank">[ Vidéo 9 mars 2018 ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=VlA2QjgCqgw&list=PLNTfo5zaucHGI0P4Q3Z6W0m4GCu3TXRMy&index=4" target="_blank">[ Vidéo 8 avril 2019 ]</a>
-                </p>
-                <p class="talk-entry">
-                    2019 – <strong>Enseignement – ESGI</strong> : institutions monétaires & écosystèmes crypto (30h)<br>
-                    [ Modules : Microéconomie, Théorie des jeux, Théorie monétaire institutionnelle ]
-                </p>
-                <p class="talk-entry">
-                    2019 – <strong>Enseignement – ESGI</strong> : institutions monétaires & écosystèmes crypto (30h)<br>
-                    [ Modules : Microéconomie, Théorie des jeux, Théorie monétaire institutionnelle ]
-                </p>
-                <p class="talk-entry">
-                    2018 – <strong>Chargé de cours – ESILV</strong> : Introduction aux cryptomonnaies (18h/an)<br>
-                    [ Cadre théorique appliqué ]
-                </p>
-                <p class="talk-entry">
-                    2018 – <strong>Enseignement – ESGI</strong> : modules crypto & théorie monétaire (15h)<br>
-                    [ Théorie institutionnelle | Économie crypto ]
-                </p>
-                <hr>
-                <h2 class="section-title">Communications académiques & Conférences</h2>
-                <p class="talk-entry">
-                    2025 – <strong>Atelier "De Crésus à Nakamoto" – Lyon</strong><br>
-                    <em>Des rêves libéraux à la monétisation carnavalesque dans Bitcoin</em><br>
-                    <a href="https://docs.google.com/presentation/d/1zTdRov2DScL14BQt9mwuvdr-vWdO1rQWUyz8osG0oLQ/edit?usp=drive_link" target="_blank">[ Diapositives ]</a>
-                </p>
-                <p class="talk-entry">
-                    2022 – <strong>Conférence Crypto & Monnaies Alternatives – Lyon</strong><br>
-                    <em>Gouvernance polycentrique révélée par la crise (Conférence principale)</em><br>
-                    <a href="https://docs.google.com/presentation/d/1zTdRov2DScL14BQt9mwuvdr-vWdO1rQWUyz8osG0oLQ/edit?usp=drive_link" target="_blank">[ Diapositives ]</a>
-                </p>
-                <p class="talk-entry">
-                    2021 – <strong>ACPR – Fintech Risk Suptech</strong><br>
-                    <em>Webinaire sur la gouvernance blockchain</em><br>
-                    <a href="https://docs.google.com/presentation/d/1tOdiXv0vRT7VBLEx_JuDZV37EefC4MnsGNuGnYIWkSY/edit?usp=sharing" target="_blank">[ Diapositives ]</a>
-                </p>
-                <p class="talk-entry">
-                    2019 – <strong>Atelier Monnaies Alternatives – Bruxelles</strong><br>
-                    <em>Des cryptomonnaies aux actifs numériques</em><br>
-                    <a href="https://docs.google.com/presentation/d/153DY7Zpnhy4Fkll54BX9LrmYkzBlFC9AMFCFm1UlO0U/edit?usp=sharing" target="_blank">[ Diapositives ]</a>
-                </p>
-                <p class="talk-entry">
-                    2019 – <strong>Séminaire Franco-russe – Moscou</strong><br>
-                    <em>10 ans après Bitcoin : des crypto-monnaies aux monnaies digitales et actifs numériques</em><br>
-                    <a href="https://docs.google.com/presentation/d/1_11pmCKxsrxqqdx9Rewbh1rcYOZhLWdtcI6FkRmaWFE/edit?usp=sharing" target="_blank">[ Diapositives ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=boBDj_XKmEo" target="_blank">[ Vidéo ]</a> | 
-                    <a href="https://ecfor.ru/publication/kriptovalyuty-kak-tsifrovoj-aktiv/" target="_blank">[ Traduction Russe ]</a>
-                </p>
-                <p class="talk-entry">
-                    2018 – <strong>Séminaire Franco-russe – Moscou</strong><br>
-                    <em>Les Monnaies Digitales entre contestation et réappropriation monétaire</em><br>
-                    <a href="https://drive.google.com/file/d/1AQz7wINKSBAx6ZOcrlDbWIEwm19w5WDd/view?usp=sharing" target="_blank">[ Programme ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=G6a8cJfHvzI" target="_blank">[ Vidéo ]</a> | 
-                    <a href="https://ecfor.ru/publication/kriptovalyuty-i-tsifrovye-dengi/" target="_blank">[ Traduction Russe ]</a>
-                </p>
-                <p class="talk-entry">
-                    2018 – <strong>IV Conférence Internationale sur les Monnaies Complémentaires et Sociales – Barcelone</strong><br>
-                    <em>Les crypto-monnaies à l'aune des monnaies parallèles, sociales et complémentaires : continuité et rupture dans le champ de la gouvernance monétaire</em><br>
-                    <a href="https://drive.google.com/file/d/1R0Owrn3JqKmkhxsuLhFofoKa1Fu5pt7y/view?usp=sharing" target="_blank">[ PDF ]</a> | 
-                    <a href="https://drive.google.com/file/d/1AIXjWGLZPjEf86Jrs4BoVQkiB-CNtHdD/view?usp=drive_link" target="_blank">[ Résumé ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=l9hQdZl0MIY" target="_blank">[ Vidéo 1/2 ]</a> | 
-                    <a href="https://www.youtube.com/watch?v=tBE5I96FUV4" target="_blank">[ Vidéo 2/2 ]</a>
-                </p>
-                <p class="talk-entry">
-                    2016 – <strong>Colloque Institutionnalisme Monétaire Français – Lyon</strong><br>
-                    <em>Bitcoin comme institutionnalisation sans institution</em><br>
-                    <a href="https://drive.google.com/file/d/1L3oesCrMweJQoDjTelko_rXCVfjySSYc/view?usp=sharing" target="_blank">[ Article ]</a> | 
-                    <a href="https://imf2016.sciencesconf.org/conference/imf2016/pages/Programme_ple_nie_res_et_ateliersV2.pdf" target="_blank">[ Programme ]</a>
-                </p>
-                <p class="talk-entry">
-                    2016 – <strong>Conférence de Philosophie Économique – Aix-en-Provence</strong><br>
-                    <em>L'épistémologie monétaire de Simmel</em><br>
-                    <a href="https://drive.google.com/file/d/1tkiQIz514pYPCLbzlTTkDl3p9o2hN5gY/view?usp=sharing" target="_blank">[ Article ]</a>
-                </p>
-                <p class="talk-entry">
-                    2012 – <strong>Doctoriales GDR Économie Sociologie</strong><br>
-                    <em>La liquidité comme bien public global ?</em>
-                </p>
-                <hr>
-                <h2 class="section-title">Médias & Presse</h2>
-                <p class="talk-entry">
-                    2025 – <strong>Meetup – Cercle du Coin (10ème anniversaire)</strong> : <em>Présentation de thèse</em><br>
-                    <a href="https://docs.google.com/presentation/d/14o28Q3QLu-nu8BWPRSxB_yo-AnMQwbk3nZccmKUOFV0/edit?usp=drive_link" target="_blank">[ Diapositives ]</a>
-                </p>
-                <p class="talk-entry">
+                    
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 9 mars 2018</summary>
+                        <a href="https://www.youtube.com/watch?v=W_FZkmAG35M" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/W_FZkmAG35M" allowfullscreen title="Vidéo 9 mars 2018 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo 8 avril 2019</summary>
+                        <a href="https://www.youtube.com/watch?v=VlA2QjgCqgw&amp;list=PLNTfo5zaucHGI0P4Q3Z6W0m4GCu3TXRMy&amp;index=4" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/VlA2QjgCqgw" allowfullscreen title="Vidéo 8 avril 2019 — Introduction : L'analyse économique de la monnaie et la nécessité d'un retour aux théories institutionnalistes."></iframe></template>
+                    </details>
+                </div>
+                <div class="talk-entry"><strong>2018–2023 · ESILV</strong> — Introduction aux cryptomonnaies / Cryptocurrencies Market : Bitcoin, Ethereum, économie des jetons et finance décentralisée.</div>
+                <div class="talk-entry"><strong>2018–2021 · ESGI / Eureka Certification</strong> — Microéconomie, théorie des jeux, institutionnalisme monétaire et actifs numériques ; encadrement de projets de socioéconomie.</div>
+
+                <h2 class="section-title" id="medias">Interventions publiques &amp; médias</h2>
+                <div class="talk-entry"><strong>26 septembre 2026 · Festival Allez Savoir, Musée d’histoire de Marseille</strong> — Table ronde avec Guillaume Bazot, Valentine Floriani et Éric Monnet.<br><em>Enjeux politiques des monnaies numériques</em>.<br><a href="https://amse-aixmarseille.fr/fr/evenements/enjeux-politiques-des-monnaies-numeriques-au-festival-allez-savoir" target="_blank" rel="noopener noreferrer">Programme</a>.</div>
+                <div class="talk-entry"><strong>Février 2026 · Cryptoast</strong> — Entretien avec Robin Berné sur Bitcoin, ses institutions et sa portée politique.<br><a href="https://cryptoast.fr/en-2017-il-donnait-des-cours-sur-bitcoin-a-ses-etudiants-echange-avec-mael-rolland-docteur-economie-sciences-humaines/" target="_blank" rel="noopener noreferrer">Article</a> · 
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo de l’entretien</summary>
+                        <a href="https://www.youtube.com/watch?v=3El7Qa-hXKg" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/3El7Qa-hXKg" allowfullscreen title="Vidéo de l’entretien — Février 2026 · Cryptoast"></iframe></template>
+                    </details></div>
+                <div class="talk-entry"><strong>29 janvier 2026 · Strasbourg</strong> — Table ronde avec Rémy Guichardaz et Lionel Jeannerat.<br><em>Bitcoin, commun numérique ou appeau politique ?</em><br><a href="https://bitcoin.fr/strasbourg-une-conference-consacree-a-bitcoin/" target="_blank" rel="noopener noreferrer">Programme</a>.</div>
+                <div class="talk-entry"><strong>22 novembre 2025 · B-Only, Annecy</strong> — Conférence Bitcoin des Alpes.<br><em>Bitcoin, gouverné malgré lui ?</em><br><a href="https://bitcoin.fr/programme-de-la-conference-b-only-2/" target="_blank" rel="noopener noreferrer">Programme</a>.</div>
+                <div class="talk-entry">
+                    3 mars 2025 · <strong>Cercle du Coin (dixième anniversaire), Paris</strong> : <em>Les cryptomonnaies et leurs institutions : la gouvernance monétaire comme espace institutionnel et politique</em> · <a href="https://le-coin-coin.fr/26858-les-10-ans-du-repas-celebres-lors-du-91eme-repas-du-coin-a-paris-le-3-mars-3025/" target="_blank" rel="noopener noreferrer">Compte rendu</a>.<br>
+                    <a href="https://docs.google.com/presentation/d/14o28Q3QLu-nu8BWPRSxB_yo-AnMQwbk3nZccmKUOFV0/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">[ Diapositives ]</a>
+                </div>
+                <div class="talk-entry"><strong>13 décembre 2024 · Soutenance de thèse, EHESS</strong> — Présentation de la recherche.<br><a href="soutenance-fr.html">Page de soutenance</a> · 
+                    <details class="thesis-media talks-media"><summary>▶ Vidéo de la soutenance</summary>
+                        <a href="https://www.youtube.com/watch?v=dVYihgujyXA" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/dVYihgujyXA" allowfullscreen title="Vidéo de la soutenance — 13 décembre 2024 · Soutenance de thèse, EHESS"></iframe></template>
+                    </details></div>
+                <div class="talk-entry">
                     2019 – <strong>Conférence publique – SQY</strong> (1h30)<br>
                     <em>Monnaie et crypto : défis contemporains</em>
-                    <a href="https://www.youtube.com/watch?v=JqWrgV96nnE" target="_blank">[ Vidéo ]</a>
-                </p>
-                <p class="talk-entry">
+                    
+                    <details class="thesis-media talks-media"><summary>▶ Visionner la vidéo</summary>
+                        <a href="https://www.youtube.com/watch?v=JqWrgV96nnE" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/JqWrgV96nnE" allowfullscreen title="Vidéo — Monnaie et crypto : défis contemporains"></iframe></template>
+                    </details>
+                </div>
+                <div class="talk-entry">
                     2019 – <strong>Université Sorbonne Nouvelle – Table ronde</strong><br>
                     <em>Tout ce que vous vouliez savoir sur les crypto</em>
-                </p>
-                <p class="talk-entry">
+                </div>
+                <div class="talk-entry">
                     2018 – <strong>Radio – France Inter "La tête au carré"</strong><br>
-                    <a href="https://www.youtube.com/watch?v=F7yXMlx2gn4&t=5s" target="_blank">[ Podcast ]</a>
-                </p>
-                <p class="talk-entry">
+                    
+                    <details class="thesis-media talks-media"><summary>▶ Écouter le podcast</summary>
+                        <a href="https://www.youtube.com/watch?v=F7yXMlx2gn4&amp;t=5s" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+                        <template><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/F7yXMlx2gn4?start=5" allowfullscreen title="Podcast — Radio – France Inter &quot;La tête au carré&quot;"></iframe></template>
+                    </details>
+                </div>
+                <div class="talk-entry">
                     2018 – <strong>ISG – Semaine "Nouveaux Mondes"</strong><br>
                     <em>Introduction à Bitcoin & crypto</em>
-                </p>
-                <p class="talk-entry">
+                </div>
+                <div class="talk-entry">
                     2017 – <strong>"Rendez-vous de l'Histoire" – Blois</strong><br>
                     <em>Du bitcoin à la blockchain : peut-on avoir confiance dans une monnaie virtuelle ?</em>
-                    <a href="https://rdv-histoire.com/programme/du-bitcoin-la-blockchain-peut-avoir-confiance-dans-une-monnaie-virtuelle" target="_blank">[ Programme & Audio ]</a>
-                </p>
+                    <a href="https://rdv-histoire.com/programme/du-bitcoin-la-blockchain-peut-avoir-confiance-dans-une-monnaie-virtuelle" target="_blank" rel="noopener noreferrer">[ Programme & Audio ]</a>
+                </div>
+                            <h2 class="section-title" id="activites-scientifiques">Animation et activités scientifiques</h2>
+                <div class="talk-entry"><strong>21 décembre 2026 · Université Paris-Panthéon-Assas</strong> — Membre du jury de soutenance de Maria Sofia Cossar Lambertini ; <em>New Ledgers, Old Challenges: The Politics of Identification on the Blockchain</em>.</div>
+                <div class="talk-entry"><strong>Depuis 2026 · GRISS-CRYPTO</strong> — Co-initiateur et co-coordinateur avec Thomas Brisson du groupe de recherche interdisciplinaire en sciences sociales sur les cryptomonnaies.</div>
             </main>
         </section>
         <div style="text-align: center; margin: 30px 0;">
@@ -383,5 +451,13 @@
             }
         });
     </script>
+<script>
+  document.querySelectorAll('.talks-media').forEach(box => {
+    box.addEventListener('toggle', () => {
+      if (!box.open) box.querySelector('iframe')?.remove();
+      else if (!box.querySelector('iframe')) box.append(box.querySelector('template').content.cloneNode(true));
+    });
+  });
+</script>
 </body>
 </html>
