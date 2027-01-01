@@ -52,6 +52,28 @@
     <h1 class="cv-page-title">Curriculum Vitae</h1>
 
     <p class="cv-date">CVs in French · December 2026<br>Two full versions prepared for the 2027 French national qualification process for university lecturers.</p>
+      <section class="cv-reader" aria-label="Choose a CV to browse">
+        <label for="cv-edition">Choose a CV to browse</label>
+        <select id="cv-edition">
+          <option value="synthese">Short CV (2 pages)</option>
+          <option value="cnu05">Economics · CNU 05 (8 pages)</option>
+          <option value="cnu19">Sociology · CNU 19 (8 pages)</option>
+        </select>
+        <div class="cv-reader-nav">
+          <button type="button" id="cv-previous" disabled>Previous</button>
+          <output id="cv-page-counter" aria-live="polite">Page 1 / 2</output>
+          <button type="button" id="cv-next">Next</button>
+        </div>
+        <a id="cv-page-enlarge" class="cv-reader-page" href="assets/img/cv-preview/synthese-1.webp" target="_blank" rel="noopener" aria-label="Enlarge page">
+          <img id="cv-page-image" src="assets/img/cv-preview/synthese-1.webp" alt="Short CV · page 1 of 2" width="1240" height="1754">
+        </a>
+        <p class="cv-reader-hint">Tap the page to enlarge it.</p>
+        <div class="cv-reader-actions">
+          <a id="cv-pdf-download" href="assets/pdf/CV_Mael_Rolland_Synthese.pdf" download data-initial-cv-sha="76e94aecef788eaa0644f803a4e85968f779fba287d8a20f75d9db55f5cdc6a3">↓ Download this CV (PDF)</a>
+          <a href="assets/Mael_Rolland_CV_Court2026.html">Short CV in accessible HTML</a>
+        </div>
+        <noscript><p>Enable JavaScript to browse pages; PDFs remain available below.</p></noscript>
+      </section>
       <div class="cv-choices"><div class="cv-choice">
           <a class="pixel-button" href="assets/pdf/CV_Mael_Rolland_Synthese.pdf" download>Short CV<span>Research and teaching</span><small>↓ PDF · 2 pages</small></a>
           <details><summary>SHA-256</summary><code>76e94aecef788eaa0644f803a4e85968f779fba287d8a20f75d9db55f5cdc6a3</code></details>
@@ -65,15 +87,6 @@
           <details><summary>SHA-256</summary><code>e236d3414ca186d8327c5622b8c0c7cfefc75720ece661f4bab7b3d2d368f572</code></details>
         </div></div>
     <p class="cv-preview"><a href="curriculum.html#diplomes">Degrees and credentials</a><a href="index.html">Home</a></p>
-    <div class="cv-frame-container">
-      <iframe
-        src="assets/Mael_Rolland_CV_Court2026.html"
-        title="Maël Rolland — Short CV"
-        loading="lazy"
-        scrolling="no"
-        onload="autoResize(this)"
-      ></iframe>
-    </div>
   </div>
 
   <!-- Social Icons -->
@@ -90,17 +103,6 @@
   </div>
 
   <script>
-    // Auto-resize iframe to content height
-    function autoResize(iframe) {
-      // The short CV reflows at mobile widths and after rotating the device.
-      try {
-        const body = iframe.contentDocument.body;
-        const update = () => { iframe.style.height = (body.offsetHeight + 20) + 'px'; };
-        update();
-        new ResizeObserver(update).observe(body);
-      } catch (_) { iframe.removeAttribute('scrolling'); }
-    }
-
     // Theme toggle
     function toggleTheme() {
       const html = document.body;
@@ -123,5 +125,6 @@
       }
     })();
   </script>
+  <script src="cv-preview.js" defer></script>
 </body>
 </html>

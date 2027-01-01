@@ -39,3 +39,69 @@
 .profile .curriculum-section .pixel-button.chapter-button{font-size:20px!important}
 .profile .curriculum-section img[alt="Curriculum Illustration"]{width:min(100%,300px)}
 @media(max-width:520px){.profile .paper-links{padding:0 14px 0 24px}.profile .cv-choices{padding:0 15px}}
+
+/* CV visual reader: locally rendered A4 pages, independent of PDF plugins. */
+.profile .cv-reader {
+  width: min(100% - 24px, 640px);
+  margin: 20px auto 26px;
+  padding: 14px;
+  border: 2px solid var(--text-primary);
+  background: var(--button-bg, #510000);
+  box-sizing: border-box;
+  text-align: center;
+}
+.profile .cv-reader label {
+  display: block;
+  margin-bottom: 6px;
+  font: 20px/1.2 'VT323', monospace;
+}
+.profile .cv-reader select, .profile .cv-reader button {
+  min-height: 44px;
+  padding: 7px 10px;
+  font: 20px/1.2 'VT323', monospace;
+  color: var(--text-primary);
+  background: var(--button-bg, #510000);
+  border: 1px solid var(--text-primary);
+  border-radius: 0;
+  box-sizing: border-box;
+}
+.profile .cv-reader select { width: 100%; max-width: 440px; }
+.profile .cv-reader button:not(:disabled) { cursor: pointer; }
+.profile .cv-reader button:disabled { opacity: .46; }
+.profile .cv-reader button:focus-visible,
+.profile .cv-reader select:focus-visible,
+.profile .cv-reader a:focus-visible { outline: 3px solid var(--text-accent); outline-offset: 3px; }
+.profile .cv-reader-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px auto;
+  font: 20px/1.2 'VT323', monospace;
+}
+.profile .cv-reader-nav button { flex: 0 1 auto; }
+.profile .cv-reader-nav output { white-space: nowrap; }
+.profile .cv-reader-page {
+  display: block;
+  margin: 12px auto;
+  width: 100%;
+  border: 1px solid var(--text-primary);
+  background: white;
+  box-sizing: border-box;
+}
+.profile .cv-reader-page img { display: block; width: 100%; height: auto; }
+.profile .cv-reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font: 20px/1.2 'VT323', monospace;
+}
+.profile .cv-reader-actions a { color: var(--text-accent); text-decoration: underline; }
+.profile .cv-reader-hint { margin: 6px auto; font: 18px/1.2 'VT323', monospace; }
+@media (max-width: 440px) {
+  .profile .cv-reader { width: calc(100% - 16px); padding: 9px; }
+  .profile .cv-reader-nav { gap: 5px; font-size: 18px; }
+  .profile .cv-reader button { padding: 5px 7px; font-size: 18px; }
+}

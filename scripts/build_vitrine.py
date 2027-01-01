@@ -13,12 +13,14 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 from vitrine_discovery import apply_discovery, private_site, TEXT_FILES
 
+from build_cv_previews import preview_paths
+
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("404 collaborate contact crisis curriculum cv index observatoire "
          "rare-pepe soutenance soutenance-edition talks these").split()
 ONE = "atelier graphe lecteur plan-du-site sitemap workshop".split()
 FILES = """style.css profil.css accueil.css rare-pepe.css observatoire.css
-observatoire.js sections.helpers.js story-presets.mjs sitemap.xml
+observatoire.js sections.helpers.js story-presets.mjs sitemap.xml cv-preview.js
 grc20-these-mael-rolland-v115.json narrative-anchors.json
 section-headings-map.json section_entities_map.json section_overrides.json
 favicon_16x16.png favicon_32x32.png assets/Mael_Rolland_CV_Court2026.html
@@ -120,6 +122,7 @@ def build(target, base, compress, offline, private_preview=False, preview_url=No
 
 def assemble(target, base, compress, offline, private_preview):
     paths = set(FILES)
+    paths.update(preview_paths())
     pages = {f"{p}{suffix}.html" for p in PAGES for suffix in ("", "-fr")}
     pages.update(f"{p}.html" for p in ONE)
     paths.update(pages)
@@ -192,6 +195,8 @@ def assemble(target, base, compress, offline, private_preview):
                 shutil.copyfile(source,dest)
         else:
             shutil.copyfile(source,dest)
+    from vitrine_legal import apply_legal
+    apply_legal(target, pages, paths)
     apply_discovery(target, pages, paths, base, private_preview)
     if offline:
         offline_reader(target, paths)
