@@ -52,11 +52,6 @@
     <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/assets/pdf/ROLLAND_Mael_These_Complete.pdf</loc>
   </url>
   <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/atelier.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/workshop.html" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/atelier.html" />
-  </url>
-  <url>
     <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate-fr.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/collaborate-fr.html" />
@@ -193,10 +188,5 @@
     <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/these-fr.html" />
-  </url>
-  <url>
-    <loc>https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/workshop.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/workshop.html" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1/atelier.html" />
   </url>
 </urlset>

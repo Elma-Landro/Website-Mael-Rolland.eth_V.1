@@ -18,7 +18,7 @@ from build_cv_previews import preview_paths
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("404 collaborate contact crisis curriculum cv index observatoire "
          "rare-pepe soutenance soutenance-edition talks these").split()
-ONE = "atelier graphe lecteur plan-du-site sitemap workshop".split()
+ONE = "graphe lecteur plan-du-site sitemap".split()
 FILES = """style.css profil.css accueil.css rare-pepe.css observatoire.css
 observatoire.js sections.helpers.js story-presets.mjs sitemap.xml cv-preview.js
 grc20-these-mael-rolland-v115.json narrative-anchors.json
@@ -28,8 +28,26 @@ assets/MD/lecture.md assets/MD/05_glossary_EN.md assets/MD/05_glossaire_annexes.
 assets/MD/07_bibliographie.md assets/MD/style.css LICENSE robots.txt llms.txt""".split()
 CHAPTERS = "00_introduction 01_chapitre_I 02_chapitre_II 03_chapitre_III 04_conclusion".split()
 BASE = "https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1"
-FORBIDDEN = ("05_glossary_appendix_en.md", "CV_Mael_Rolland.pdf")
+FORBIDDEN = ("05_glossary_appendix_en.md", "CV_Mael_Rolland.pdf",
+             "Plaquette_initiation_cryptoV1.pdf", "atelier-crypto-initiation.png",
+             "atelier.html", "workshop.html")
 PDF = "assets/pdf/ROLLAND_Mael_These_Complete.pdf"
+# Explicitly reviewed published document names; no arbitrary PDFs from links.
+PUBLIC_PDFS = {
+    PDF, "assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf",
+    *["assets/pdf/" + title for title in (
+        "1_Premières_pages.pdf", "2_Tables_des_matieres.pdf",
+        "3_Precautions_ecriture.pdf", "4_Introduction_generale.pdf",
+        "5_Chapitre_1.pdf", "6_Chapitre_2.pdf", "7_Chapitre_3.pdf",
+        "8_Conclusion_Generale.pdf", "9_Bibliographie.pdf", "10_Annexes.pdf",
+        "CV_Mael_Rolland_CNU05.pdf", "CV_Mael_Rolland_CNU19.pdf",
+        "CV_Mael_Rolland_Synthese.pdf", "Exposé_soutenance_RM_2024.pdf",
+        "Rapport-de-soutenance-Maël-Rolland.pdf",
+        "attestation-doctorat-rolland-mael.pdf", "master2institution-rolland.pdf",
+        "master1institution-rolland.pdf", "licence-economie-rolland.pdf",
+        "licence-aes-rolland.pdf",
+    )],
+}
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -163,6 +181,8 @@ def assemble(target, base, compress, offline, private_preview):
             if dest in docs and fragment and fragment not in docs[dest].ids:
                 raise ValueError(f"Unknown anchor: {filename} -> {dest}#{fragment}")
     for name in paths:
+        if name.lower().endswith(".pdf") and name not in PUBLIC_PDFS:
+            raise ValueError(f"Unreviewed PDF: {name}")
         f = ROOT / name
         if not f.is_file() or f.resolve()!=f or f.name.startswith(".") or f.name in FORBIDDEN:
             raise ValueError(f"Invalid file: {name}")

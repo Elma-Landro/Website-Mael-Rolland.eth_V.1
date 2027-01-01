@@ -482,7 +482,6 @@
       "count": 198,
       "status": "structural",
       "readBy": [
-        "atelier.html",
         "collaborate-fr.html",
         "collaborate.html",
         "graphe.ui-entity-forms.js",
@@ -500,8 +499,7 @@
         "soutenance-edition-fr.html",
         "soutenance-edition.html",
         "talks-fr.html",
-        "talks.html",
-        "workshop.html"
+        "talks.html"
       ],
       "vocabulary": [
         "Solidity",
@@ -3111,7 +3109,6 @@
       "count": 2,
       "status": "structural",
       "readBy": [
-        "atelier.html",
         "crisis-fr.html",
         "crisis.html",
         "curriculum-fr.html",
@@ -3123,8 +3120,7 @@
         "soutenance-fr.html",
         "soutenance.html",
         "these-fr.html",
-        "these.html",
-        "workshop.html"
+        "these.html"
       ],
       "vocabulary": null,
       "derivedFrom": null,

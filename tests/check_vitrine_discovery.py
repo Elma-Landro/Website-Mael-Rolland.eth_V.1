@@ -179,6 +179,20 @@ def check_regressions():
         assert (root / "index-fr.html").read_text().count('"@type": "Person"') == 1
 
 
+def check_contact_and_retired_material(root):
+    retired = ("atelier.html", "workshop.html", "Plaquette_initiation_cryptoV1.pdf",
+               "atelier-crypto-initiation.png", "CV_Mael_Rolland.pdf")
+    for path in root.rglob("*"):
+        assert path.name not in retired, path
+        if path.suffix in (".html", ".xml") or path.name == "llms.txt":
+            raw = path.read_text()
+            assert not any(item in raw for item in retired), path
+            assert "formsubmit.co" not in raw.casefold(), path
+    for target in ("contact.html", "contact-fr.html"):
+        raw = (root / target).read_text()
+        assert 'href="mailto:' in raw and "<form" not in raw.casefold(), target
+
+
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("public", type=Path)
@@ -189,6 +203,8 @@ if __name__ == "__main__":
     check_regressions()
     internal, urls = check_public(args.public, args.base_url.rstrip("/"))
     check_private(args.private)
+    check_contact_and_retired_material(args.public)
+    check_contact_and_retired_material(args.private)
     if args.http:
         local_http(args.public, internal, urls, args.base_url.rstrip("/"))
     print(f"Discovery OK: {len(urls)} public URLs, {len(internal)} local llms links; private indexes absent")

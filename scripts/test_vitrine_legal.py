@@ -71,11 +71,11 @@ class LegalTest(unittest.TestCase):
     def test_contact_notice(self):
         for fr in (True, False):
             form = '<form action="https://formsubmit.co/example@invalid.test" method="POST"></form>'
-            decorated = decorate('<html><head></head><body>'+form+'</body></html>', fr)
-            notice = "https://formsubmit.co/privacy.pdf"
-            self.assertIn(notice, legal_page(fr))
-            self.assertIn("30", legal_page(fr))
-            self.assertIn("legal-fr.html" if fr else "legal.html", decorated)
+            with self.assertRaises(ValueError):
+                decorate('<html><head></head><body>'+form+'</body></html>', fr)
+            p = legal_page(fr)
+            self.assertNotIn("formsubmit.co", p)
+            self.assertIn("mailto:", p)
 
     def test_legal_credit(self):
         for fr in (True, False):
