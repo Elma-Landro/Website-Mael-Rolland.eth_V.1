@@ -1,0 +1,38 @@
+{
+  "synthese": {
+    "pdf_filename": "CV_Mael_Rolland_Synthese.pdf",
+    "sha256": "76e94aecef788eaa0644f803a4e85968f779fba287d8a20f75d9db55f5cdc6a3",
+    "images": {
+      "synthese-1.webp": "9e1d9a7579f1d2cfabcdf5b313747336b3db12a173153cd166b3341187d9623c",
+      "synthese-2.webp": "9f9fe9f53d98e293eb7baf60057ea2824d9c896fcf627b8b12a0c334375bf5e5"
+    }
+  },
+  "cnu05": {
+    "pdf_filename": "CV_Mael_Rolland_CNU05.pdf",
+    "sha256": "a9892fc12b2f3680ca99e979f7b6edc2763320863a77d2243e05c8de7cfce5bd",
+    "images": {
+      "cnu05-1.webp": "2e21f52e1c1068a451e8671c33de463b26df4493cb0d23da9a4d0a3606cea706",
+      "cnu05-2.webp": "af7f38e59f870db439a1c7bfb5fc1c29e42081343e7ff6c1cef88fa1e2d208d6",
+      "cnu05-3.webp": "2e445894162d2cf542d5f33981c0bc5a1a710c8470edd02b444776979a73ec25",
+      "cnu05-4.webp": "5ab4317284c469ac7c4bf321cb2f75c8e0bdaa313e8232a7bf914191750ba0f9",
+      "cnu05-5.webp": "1bcedb7c3a5ada297ef37161e490d70dcaac8d0aaaa571c45b54eac5b04228a9",
+      "cnu05-6.webp": "1335d053a4f8e6f140796d06d050e942fa186a9416a6f1ff56ea2e3f096e8569",
+      "cnu05-7.webp": "59d94bcf83bff23b0ce3855dcdc2366dd2cda007ff442d1c9b11c89b7903d325",
+      "cnu05-8.webp": "fe45fd8129462f73124c385a749c9c9e5160ff59c315666b652293fe19990d9e"
+    }
+  },
+  "cnu19": {
+    "pdf_filename": "CV_Mael_Rolland_CNU19.pdf",
+    "sha256": "e236d3414ca186d8327c5622b8c0c7cfefc75720ece661f4bab7b3d2d368f572",
+    "images": {
+      "cnu19-1.webp": "071b11b221662e992304f65be8f4516f3235ff1839c719f314d45a54abc23aac",
+      "cnu19-2.webp": "659ee70e77e4140de731db3ae7e17b46430c371db4c8b15cbc05016611aa8bac",
+      "cnu19-3.webp": "c4d2af1424baa871f65dac76e16a8520ef118cba3d47c79ad86157d67fdfa76b",
+      "cnu19-4.webp": "51a39bc871a27cbc756dae62511ba48547156a6e0fb5e75e23275ec508bbb432",
+      "cnu19-5.webp": "6e1461bd26509899b7d3268728647d7ced7ba2fe40787aabff335272e53e8991",
+      "cnu19-6.webp": "822ff4faaf6c55898dfa34a1e0adcbb3e15d3aea55c9a5a44d18ab7cf2275028",
+      "cnu19-7.webp": "8ee9f8d37ddad40ba2643f3503dc2c13ce8be3c673b2f3c1b1e6b07d786b129b",
+      "cnu19-8.webp": "2d4cb29ab19e136725f4bec2477e5268e607ccb591522297eef87d310bfdb9b7"
+    }
+  }
+}

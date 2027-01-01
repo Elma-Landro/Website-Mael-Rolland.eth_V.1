@@ -214,6 +214,28 @@
 
           <img src="assets/img/avatar-closky-mael-rolland.eth.jpg" alt="Maël Rolland Avatar" class="avatar-icon">
       <p class="cv-date">CVs in French · December 2026<br>Two full versions prepared for the 2027 French national qualification process for university lecturers.</p>
+      <section class="cv-reader" aria-label="Choose a CV to browse">
+        <label for="cv-edition">Choose a CV to browse</label>
+        <select id="cv-edition">
+          <option value="synthese">Short CV (2 pages)</option>
+          <option value="cnu05">Economics · CNU 05 (8 pages)</option>
+          <option value="cnu19">Sociology · CNU 19 (8 pages)</option>
+        </select>
+        <div class="cv-reader-nav">
+          <button type="button" id="cv-previous" disabled>Previous</button>
+          <output id="cv-page-counter" aria-live="polite">Page 1 / 2</output>
+          <button type="button" id="cv-next">Next</button>
+        </div>
+        <a id="cv-page-enlarge" class="cv-reader-page" href="assets/img/cv-preview/synthese-1.webp" target="_blank" rel="noopener" aria-label="Enlarge page">
+          <img id="cv-page-image" src="assets/img/cv-preview/synthese-1.webp" alt="Short CV · page 1 of 2" width="1240" height="1754">
+        </a>
+        <p class="cv-reader-hint">Tap the page to enlarge it.</p>
+        <div class="cv-reader-actions">
+          <a id="cv-pdf-download" href="assets/pdf/CV_Mael_Rolland_Synthese.pdf" download data-initial-cv-sha="76e94aecef788eaa0644f803a4e85968f779fba287d8a20f75d9db55f5cdc6a3">↓ Download this CV (PDF)</a>
+          <a href="assets/Mael_Rolland_CV_Court2026.html">Short CV in accessible HTML</a>
+        </div>
+        <noscript><p>Enable JavaScript to browse pages; PDFs remain available below.</p></noscript>
+      </section>
       <div class="cv-choices"><div class="cv-choice">
           <a class="pixel-button" href="assets/pdf/CV_Mael_Rolland_Synthese.pdf" download>Short CV<span>Research and teaching</span><small>↓ PDF · 2 pages</small></a>
           <details><summary>SHA-256</summary><code>76e94aecef788eaa0644f803a4e85968f779fba287d8a20f75d9db55f5cdc6a3</code></details>
@@ -226,7 +248,7 @@
           <a class="pixel-button" href="assets/pdf/CV_Mael_Rolland_CNU19.pdf" download>Sociology<span>CNU 19</span><small>↓ PDF · 8 pages</small></a>
           <details><summary>SHA-256</summary><code>e236d3414ca186d8327c5622b8c0c7cfefc75720ece661f4bab7b3d2d368f572</code></details>
         </div></div>
-      <p class="cv-preview"><a href="cv.html">Read the short CV online</a><a href="#diplomes">View credentials</a></p>
+      <p class="cv-preview"><a href="cv.html">Open the CV page</a><a href="#diplomes">View credentials</a></p>
     </header>
 
     <section class="curriculum-section" id="diplomes">
@@ -393,5 +415,6 @@
         }
     });
   </script>
+  <script src="cv-preview.js" defer></script>
 </body>
 </html>
