@@ -35,7 +35,7 @@ JS = """<script>
     const load = box.querySelector('[data-media-load]');
     const stop = box.querySelector('[data-media-stop]');
     const decline = box.querySelector('[data-media-decline]');
-    decline.addEventListener('click', () => { deactivate(box); box.open = false; box.querySelector('summary').focus(); });
+    decline.addEventListener('click', () => { deactivate(box); box.open = false; box.firstElementChild.focus(); });
     load.addEventListener('click', () => {
       if (load.hidden) return;
       const template = box.querySelector('template');

@@ -8,7 +8,7 @@ class MediaParser(HTMLParser):
         super().__init__()
         self.inert = 0
         self.external = []
-        self.active = []
+        self.live_sources = []
         self.gates = 0
 
     def handle_starttag(self, tag, attrs):
@@ -20,7 +20,7 @@ class MediaParser(HTMLParser):
         if at.get('src', '').startswith('https://'):
             self.external.append(at['src'])
             if self.inert == 0:
-                self.active.append(at['src'])
+                self.live_sources.append(at['src'])
 
     def handle_endtag(self, tag):
         if tag == 'template':
@@ -35,7 +35,7 @@ class LegalTest(unittest.TestCase):
             parsed = MediaParser()
             parsed.feed(result)
             self.assertEqual(parsed.external, [url])
-            self.assertEqual(parsed.active, [])
+            self.assertEqual(parsed.live_sources, [])
             self.assertEqual(parsed.gates, 1)
             self.assertIn("data-media-load", result)
             self.assertIn("data-media-decline", result)
@@ -47,12 +47,12 @@ class LegalTest(unittest.TestCase):
         parsed = MediaParser()
         parsed.feed(result)
         self.assertEqual(parsed.external, ['https://arweave.net/example'])
-        self.assertEqual(parsed.active, [])
+        self.assertEqual(parsed.live_sources, [])
         self.assertEqual(parsed.gates, 1)
 
     def test_unreviewed_active_source(self):
         with self.assertRaises(ValueError):
-            decorate('<iframe src="https://unknown.example/"></iframe>', False)
+            decorate('<iframe src="https://unreviewed.invalid/"></iframe>', False)
 
     def test_local_frame_untouched(self):
         frame = '<iframe src="assets/cv.html"></iframe>'
@@ -64,7 +64,7 @@ class LegalTest(unittest.TestCase):
             result = decorate(source, fr)
             credit = "Projet de publication IPFS via Kura" if fr else "Planned IPFS publication via Kura"
             self.assertIn('Original joke!<br><span class="kura-tooltip-credit">'+credit, result)
-            self.assertEqual(result.count(credit), 2)
+            self.assertEqual(len(result.split(credit)) - 1, 2)
             self.assertNotIn("Published on IPFS via", result)
             self.assertNotIn("Publié sur IPFS via", result)
 
