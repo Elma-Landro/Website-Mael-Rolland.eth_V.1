@@ -101,7 +101,6 @@ jobs:
             exit 1
           }
       - name: Package exact checked distribution (including .nojekyll)
-        if: inputs.publish
         shell: bash
         run: |
           set -euo pipefail
