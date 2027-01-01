@@ -32,7 +32,6 @@ There is also an applied research lab identity: **TheDyorLab** (`thedyorlab.eth`
 ├── crisis.html / crisis-fr.html                # Bitcoin CVE 2018 + DAO hard fork case studies
 ├── soutenance.html / soutenance-fr.html        # Defense presentation (EN/FR)
 ├── soutenance-edition.html / soutenance-edition-fr.html
-├── atelier.html / workshop.html
 ├── rare-pepe.html / rare-pepe-fr.html
 ├── graphe.html                                 # Interactive GRC-20 knowledge graph (matrix viz)
 ├── lecteur.html                                # Markdown thesis reader
