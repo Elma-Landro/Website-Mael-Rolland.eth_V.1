@@ -25,6 +25,8 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.links, self.metas = [], []
+        self.media_controls = 0
+        self.media_prompts = []
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, attrib):
@@ -33,6 +35,10 @@ class Page(HTMLParser):
             self.links.append((tag, data))
         if tag == "meta":
             self.metas.append(data)
+        if tag == "details" and "data-vitrine-consent" in data:
+            self.media_controls += 1
+        if tag == "dialog" and data.get("id") == "vitrine-media-dialog":
+            self.media_prompts.append(data.get("data-auto-prompt"))
 
     def meta(self, name):
         return [entry.get("content") for entry in self.metas if entry.get("name") == name]
@@ -193,6 +199,20 @@ def check_contact_and_retired_material(root):
         assert 'href="mailto:' in raw and "<form" not in raw.casefold(), target
 
 
+def check_contextual_media_prompt(root):
+    prompted = set()
+    for path in root.glob("*.html"):
+        page = Page(path)
+        # Auto-prompt iff real protected external players exist in the page;
+        # links alone, a local PDF iframe and the footer settings do not count.
+        assert page.media_prompts == ["true" if page.media_controls else "false"], path
+        if page.media_controls:
+            prompted.add(path.name)
+    assert not prompted.intersection({"index.html", "index-fr.html", "legal.html", "legal-fr.html"}), prompted
+    assert {"talks.html", "talks-fr.html", "these.html", "these-fr.html"} <= prompted, prompted
+    print(f"Contextual media prompt: {', '.join(sorted(prompted))}; other pages do not auto-prompt")
+
+
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("public", type=Path)
@@ -205,6 +225,8 @@ if __name__ == "__main__":
     check_private(args.private)
     check_contact_and_retired_material(args.public)
     check_contact_and_retired_material(args.private)
+    check_contextual_media_prompt(args.public)
+    check_contextual_media_prompt(args.private)
     if args.http:
         local_http(args.public, internal, urls, args.base_url.rstrip("/"))
     print(f"Discovery OK: {len(urls)} public URLs, {len(internal)} local llms links; private indexes absent")

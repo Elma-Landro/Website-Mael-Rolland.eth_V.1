@@ -30,12 +30,13 @@ class LegalTest(unittest.TestCase):
     def test_global_dialog_and_theme(self):
         for fr in (True, False):
             source = '<html><head></head><body><footer></footer></body></html>'
-            landing = decorate(source, fr, first_visit_prompt=True)
             regular = decorate(source, fr)
+            media = decorate(source.replace("</body>", '<details><summary>Video</summary><template><iframe src="https://www.youtube-nocookie.com/embed/example"></iframe></template></details></body>'), fr)
             for attr in ('data-media-global-allow', 'data-media-global-decline',
                          'data-media-dialog-close', 'data-media-manage', 'data-media-withdraw'):
-                self.assertIn(attr, landing)
-            self.assertIn('data-auto-prompt="true"', landing)
+                self.assertIn(attr, regular)
+                self.assertIn(attr, media)
+            self.assertIn('data-auto-prompt="true"', media)
             self.assertIn('data-auto-prompt="false"', regular)
             p = legal_page(fr)
             self.assertIn('href="style.css"', p)
@@ -73,6 +74,7 @@ class LegalTest(unittest.TestCase):
             self.assertEqual(parsed.external, [url])
             self.assertEqual(parsed.live_sources, [])
             self.assertEqual(parsed.gates, 1)
+            self.assertIn('data-auto-prompt="true"', result)
             self.assertIn("data-media-load", result)
             self.assertIn("data-media-decline", result)
             self.assertIn("data-media-stop hidden", result)
@@ -85,6 +87,7 @@ class LegalTest(unittest.TestCase):
         self.assertEqual(parsed.external, ['https://arweave.net/example'])
         self.assertEqual(parsed.live_sources, [])
         self.assertEqual(parsed.gates, 1)
+        self.assertIn('data-auto-prompt="true"', result)
 
     def test_unreviewed_active_source(self):
         with self.assertRaises(ValueError):
@@ -92,7 +95,9 @@ class LegalTest(unittest.TestCase):
 
     def test_local_frame_untouched(self):
         frame = '<iframe src="assets/cv.html"></iframe>'
-        self.assertIn(frame, decorate('<html><head></head><body>'+frame+'</body></html>', False))
+        result = decorate('<html><head></head><body>'+frame+'</body></html>', False)
+        self.assertIn(frame, result)
+        self.assertIn('data-auto-prompt="false"', result)
 
     def test_tooltip_credit(self):
         for fr in (True, False):

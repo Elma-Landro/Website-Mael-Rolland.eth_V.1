@@ -86,3 +86,44 @@ localStorage.setItem(key,JSON.stringify({mode:'decline',until:Date.now()+10000})
 windowEvents.storage({key,storageArea:localStorage});
 assert.equal(one.mounted.children.length,0); assert.equal(two.mounted.children.length,0);
 console.log("PASS runtime consent: no mount before click, global/per-player decline and load, revoke, immediate close/reopen, cross-tab withdrawal");
+
+// Recreate the page runtime with the same storage, as on FR/EN navigation.
+function enterPage(name, players, prompt) {
+  global.location.pathname='/ipfs/test/'+name;
+  panel.open=false;
+  panel.dataset.autoPrompt=prompt;
+  const freshBoxes=Array.from({length:players},mediaBox);
+  document.querySelectorAll = s => ({
+    "[data-vitrine-consent]":freshBoxes.map(x=>x.box),
+    "[data-media-manage]":[manage],
+    "[data-media-withdraw]":[withdraw]
+  })[s]||[];
+  eval(script);
+  return freshBoxes;
+}
+localStorage.removeItem(key);
+enterPage('index-fr.html',0,'false');
+assert.equal(panel.open,false,'home must not interrupt first visit');
+assert.equal(localStorage.getItem(key),null,'home must not record a decision');
+enterPage('cv-fr.html',0,'true');
+assert.equal(panel.open,false,'runtime must reject auto-prompt without actual players');
+let initial = enterPage('talks-fr.html',2,'true');
+assert.equal(panel.open,true,'first page with players prompts');
+assert.equal(initial.every(x=>x.mounted.children.length===0),true);
+close.click();
+assert.equal(panel.open,false);
+assert.equal(JSON.parse(localStorage.getItem(key)).mode,'decline');
+let afterRefusal=enterPage('these.html',1,'true');
+assert.equal(panel.open,false,'choice persists across languages');
+assert.equal(afterRefusal[0].mounted.children.length,0);
+manage.click(); allow.click();
+assert.equal(afterRefusal[0].mounted.children.length,1);
+enterPage('index.html',0,'false');
+assert.equal(panel.open,false,'home remains unobstructed with stored consent');
+let afterAllow=enterPage('talks.html',2,'true');
+assert.equal(panel.open,false);
+assert.equal(afterAllow.every(x=>x.mounted.children.length===1),true);
+withdraw.click();
+assert.equal(afterAllow.every(x=>x.mounted.children.length===0),true);
+assert.equal(JSON.parse(localStorage.getItem(key)).mode,'decline');
+console.log("PASS contextual prompt runtime: plain pages, first media page, dismissal, bilingual persistence, explicit settings and withdrawal");
