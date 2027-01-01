@@ -40,6 +40,7 @@ import argparse
 import json
 import os
 import sys
+import html
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -66,6 +67,11 @@ FICHIERS_LECTEUR = [
     ('ccl',   'conclu', '04_conclusion.md',      'fr'),
     ('ccl',   'conclu', '04_conclusion_EN.md',   'en'),
 ]
+# Historical research files remain unchanged, including the line numbers used
+# by build_anchor_weights. The new public French reading files have distinct
+# entries but must retain the same canonical section-key order.
+FICHIERS_LECTEUR += [(ch, num, nom.replace('.md', '_FR_depot.md'), lang)
+                     for ch, num, nom, lang in FICHIERS_LECTEUR if lang == 'fr']
 
 LETTRES = 'abcdefghij'
 
@@ -175,6 +181,8 @@ def construit(chemin_graphe):
         # Le lecteur ne compte que h1-h4 (les ##### sont retires au rendu,
         # les rangs plus profonds ne sont pas observes).
         arbre = [t for t in titres(chemin) if t[0] <= 4]
+        if '_FR_depot' in nom:
+            arbre = [(niveau, html.unescape(texte), ligne) for niveau, texte, ligne in arbre]
         lignes = numerote(arbre, cle_num)
         assert len(lignes) == len(arbre), f'{nom}: numerote a change de forme'
         if chapitre == 'intro':
@@ -195,6 +203,15 @@ def construit(chemin_graphe):
                 'key': cle,
             })
         fichiers[nom] = {'chapter': chapitre, 'lang': langue, 'headings': headings}
+    for _, _, nom, langue in FICHIERS_LECTEUR:
+        if langue != 'fr' or '_FR_depot' in nom:
+            continue
+        public = nom.replace('.md', '_FR_depot.md')
+        if nom in fichiers and public in fichiers:
+            old = [h['key'] for h in fichiers[nom]['headings'] if h['key']]
+            new = [h['key'] for h in fichiers[public]['headings'] if h['key']]
+            if old != new:
+                raise ValueError(f'Ordre des clés de section modifié : {public}')
     return fichiers, inconnues
 
 

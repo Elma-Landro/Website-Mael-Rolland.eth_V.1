@@ -24,8 +24,8 @@ observatoire.js sections.helpers.js story-presets.mjs sitemap.xml cv-preview.js
 grc20-these-mael-rolland-v115.json narrative-anchors.json
 section-headings-map.json section_entities_map.json section_overrides.json
 favicon_16x16.png favicon_32x32.png assets/Mael_Rolland_CV_Court2026.html
-assets/MD/lecture.md assets/MD/05_glossary_EN.md assets/MD/05_glossaire_annexes.md assets/MD/06_resume.md
-assets/MD/07_bibliographie.md assets/MD/style.css LICENSE robots.txt llms.txt""".split()
+assets/MD/lecture.md assets/MD/05_glossary_EN.md assets/MD/05_glossaire_annexes_FR_depot.md assets/MD/06_resume_FR_depot.md
+assets/MD/07_bibliographie_FR_depot.md assets/MD/style.css LICENSE robots.txt llms.txt""".split()
 CHAPTERS = "00_introduction 01_chapitre_I 02_chapitre_II 03_chapitre_III 04_conclusion".split()
 BASE = "https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1"
 FORBIDDEN = ("05_glossary_appendix_en.md", "CV_Mael_Rolland.pdf",
@@ -144,7 +144,7 @@ def assemble(target, base, compress, offline, private_preview):
     pages = {f"{p}{suffix}.html" for p in PAGES for suffix in ("", "-fr")}
     pages.update(f"{p}.html" for p in ONE)
     paths.update(pages)
-    paths.update(f"assets/MD/{c}{suffix}.md" for c in CHAPTERS for suffix in ("","_EN"))
+    paths.update(f"assets/MD/{c}{suffix}.md" for c in CHAPTERS for suffix in ("_FR_depot","_EN"))
     paths.update(p.name for p in ROOT.glob("graphe.*.js"))
     vendor = ROOT / "assets/vendor"
     for line in (vendor / "SHA256SUMS").read_text().splitlines():
@@ -171,6 +171,16 @@ def assemble(target, base, compress, offline, private_preview):
         paths.update("assets/" + m for m in re.findall(r"\(\.\./(img/these-en/p[0-9]{3}\.png)\)", md))
     if sum(name.startswith("assets/img/these-en/") for name in paths) != 20:
         raise ValueError("Check the 14 English figures and six timelines")
+    # French facsimiles are from the immutable French PDF, not the translations.
+    old_reader = {f"assets/MD/{c}.md" for c in CHAPTERS}
+    old_reader.update(f"assets/MD/{name}.md" for name in ("05_glossaire_annexes", "06_resume", "07_bibliographie"))
+    if paths & old_reader:
+        raise ValueError("Old French working corpus is excluded from publication")
+    for chapter in CHAPTERS:
+        md = (ROOT / f"assets/MD/{chapter}_FR_depot.md").read_text()
+        paths.update("assets/" + m for m in re.findall(r"\(\.\./(img/these-fr/p[0-9]{3}\.png)\)", md))
+    if sum(name.startswith("assets/img/these-fr/") for name in paths) != 35:
+        raise ValueError("Check 20 French illustrations, 11 tables and four encadrés")
     for name in ("Moon.jpg", "Sun.jpg", "bitcoinwiki.jpg", "cvedata.jpg"):
         paths.add(f"assets/icons/{name}")
     for filename, doc in docs.items():

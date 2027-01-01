@@ -146,6 +146,13 @@ jobs:
           (cd "$RUNNER_TEMP/vitrine-public" && sha256sum -c SHA256SUMS --quiet)
           (cd "$RUNNER_TEMP/vitrine-prive" && sha256sum -c SHA256SUMS --quiet)
 
+      - name: Lecteur français — dépôt, ressources et rendu
+        run: |
+          python3 scripts/build_section_headings_map.py --check
+          python3 tests/check_french_reader_release.py "$RUNNER_TEMP/vitrine-public" "$RUNNER_TEMP/vitrine-prive"
+          node tests/check_french_reader.cjs "$RUNNER_TEMP/vitrine-public"
+          node tests/check_french_reader.cjs "$RUNNER_TEMP/vitrine-prive"
+
       - name: Recapitulatif
         if: always()
         run: |

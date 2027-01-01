@@ -20,7 +20,7 @@ Les liens relatifs se résolvent à partir de ce fichier ; ils restent utilisabl
 - [Dissertation EN](these.html): presentation and reading edition.
 - [PDF français intégral](assets/pdf/ROLLAND_Mael_These_Complete.pdf): version originale, référence pour les citations.
 - [Complete English PDF](assets/pdf/ROLLAND_Mael_Beyond_the_Codes_EN.pdf): December 2026 reading translation, revised with Subterranean's contribution; for quotations use the French original.
-- [Index Markdown FR/EN](assets/MD/lecture.md): introduction, trois chapitres, conclusion, glossaire, bibliographie et liens vers les annexes. The bilingual text index supplies direct Markdown links without running JavaScript.
+- [Index Markdown FR/EN](assets/MD/lecture.md): introduction, trois chapitres, conclusion, glossaire, bibliographie et liens vers les annexes. The bilingual text index supplies direct Markdown links without running JavaScript. Les textes français suffixés `_FR_depot.md` sont une transcription du PDF de dépôt, pas l’ancien corpus de travail du graphe ; utiliser les pages PDF pour vérifier les citations.
 - [Lecteur interactif](lecteur.html): français par défaut; English reading mode via [English reader](lecteur.html?lang=en).
 
 ## Graphes et événements / Knowledge graph and events

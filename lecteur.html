@@ -392,7 +392,12 @@ body::before {
   line-height: 1.5;
 }
 .reader-source a, .reader-content a.figure-pdf { color: var(--gold); text-underline-offset: .2em; }
-.reader-source .translation { flex-basis: 100%; }
+ .reader-source .translation { flex-basis: 100%; }
+.depot-page { margin: 2rem 0 1rem; border-top: 1px solid var(--border); padding-top: .55rem; font-size: .82em; }
+.depot-page a { color: var(--gold2); }
+.depot-transcription { border: 1px solid var(--border); padding: .65rem .9rem; margin: .8rem 0 1.5rem; }
+.depot-transcription summary { cursor: pointer; font-size: .95em; color: var(--gold); }
+.depot-transcription > p { font-size: .92em; }
 .reader-content a.figure-pdf {
   display: block;
   border-left: 2px solid currentColor;
@@ -1173,17 +1178,17 @@ let panelLabMode = 'legacy';  // 'legacy' | 'verified-first' | 'direct-count' | 
 
 const CHAPTERS_DEF = [
   { id: 'intro',    labelFR: 'Intro',      labelEN: 'Intro',
-    fileFR: '00_introduction.md',      fileEN: '00_introduction_EN.md' },
+    fileFR: '00_introduction_FR_depot.md',      fileEN: '00_introduction_EN.md' },
   { id: 'ch1',      labelFR: 'Chap. I',   labelEN: 'Ch. I',
-    fileFR: '01_chapitre_I.md',        fileEN: '01_chapitre_I_EN.md' },
+    fileFR: '01_chapitre_I_FR_depot.md',        fileEN: '01_chapitre_I_EN.md' },
   { id: 'ch2',      labelFR: 'Chap. II',  labelEN: 'Ch. II',
-    fileFR: '02_chapitre_II.md',       fileEN: '02_chapitre_II_EN.md' },
+    fileFR: '02_chapitre_II_FR_depot.md',       fileEN: '02_chapitre_II_EN.md' },
   { id: 'ch3',      labelFR: 'Chap. III', labelEN: 'Ch. III',
-    fileFR: '03_chapitre_III.md',      fileEN: '03_chapitre_III_EN.md' },
+    fileFR: '03_chapitre_III_FR_depot.md',      fileEN: '03_chapitre_III_EN.md' },
   { id: 'ccl',      labelFR: 'Conclusion',labelEN: 'Conclusion',
-    fileFR: '04_conclusion.md',        fileEN: '04_conclusion_EN.md' },
+    fileFR: '04_conclusion_FR_depot.md',        fileEN: '04_conclusion_EN.md' },
   { id: 'glossaire',labelFR: 'Glossaire', labelEN: 'Glossary',
-    fileFR: '05_glossaire_annexes.md', fileEN: '05_glossary_EN.md' },
+    fileFR: '05_glossaire_annexes_FR_depot.md', fileEN: '05_glossary_EN.md' },
 ];
 const THESIS_PDF = 'assets/pdf/ROLLAND_Mael_These_Complete.pdf';
 // Vues du PDF de dépôt (455 pages), indépendantes des fascicules.
@@ -2074,6 +2079,11 @@ function updateReaderSource(def) {
     add(ENGLISH_PDF + '#page=342', 'Bibliography', 'en');
     add(ENGLISH_PDF + '#page=393', 'Appendices', 'en');
   } else {
+    const notice = document.createElement('span');
+    notice.className = 'translation';
+    notice.textContent = 'Transcription du PDF français déposé. Les liens et pondérations du graphe proviennent encore du corpus de travail antérieur ; ils ne constituent pas une validation des passages.';
+    source.appendChild(notice);
+    add(BASE + def.fileFR, 'Markdown du PDF déposé', 'fr');
     add(ENGLISH_PDF + '#page=' + PDF_START[def.id], 'Traduction anglaise · PDF', 'en');
   }
   add(THESIS_PDF + '#page=' + PDF_START[def.id], en ? 'French original · PDF' : 'Texte original · PDF', 'fr');
@@ -2131,8 +2141,10 @@ async function loadChapter(chapterId, hash = '') {
     return;
   }
   if (state.cy) activateChapterGraph();
-  if (/^#fn(ref)?-\d+(-\d+)?$/.test(hash)) {
-    document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  if (/^#(?:fn(?:ref)?-\d+(-\d+)?|page-\d+)$/.test(hash)) {
+    const target = document.getElementById(hash.slice(1));
+    if (target?.closest('details')) target.closest('details').open = true;
+    target?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }
 }
 
@@ -2201,9 +2213,10 @@ function renderSimpleTable(_, header, ruler, body) {
 }
 
 function renderMarkdown(md) {
+  const deposit = state.lang !== 'en' && md.startsWith('<!-- lecteur-fr-depot:');
   // La conversion des annexes comporte des tableaux illisibles et des
   // figures manquantes. Leur sommaire cliquable reste dans le PDF intégral.
-  if (state.currentChapter === 'glossaire' && state.lang !== 'en') {
+  if (!deposit && state.currentChapter === 'glossaire' && state.lang !== 'en') {
     md = '# Glossaire\n\n' + md.split(/^Annexes\s*$|^# Table des matières\s*$/m, 1)[0].trim();
   }
   const en = state.lang === 'en';
@@ -2211,8 +2224,12 @@ function renderMarkdown(md) {
   // directories relative to assets/MD when reading from the site root.
   if (state.lang === 'en') {
     md = md.replace(/\(\.\.\/(pdf|img\/these-en)\//g, '(assets/$1/');
+  } else if (deposit) {
+    md = md.replace(/\(\.\.\/(pdf|img\/these-fr)\//g, '(assets/$1/')
+           .replace(/((?:href|src)=\")\.\.\/(pdf|img\/these-fr)\//g, '$1assets/$2/');
   }
-  let cleaned = md
+  // Legacy conversion workarounds must not remove or reformat deposited text.
+  let cleaned = deposit ? md : md
     .replace(/\{[^}]*width=[^}]*\}/g, '')
     .replace(/!\[[^\]]*\]\(media\/image(\d+)\.\w+\)/g, (_, num) => {
       const page = FIGURE_PAGES[state.currentChapter]?.[num];
@@ -2232,7 +2249,7 @@ function renderMarkdown(md) {
     else footnoteDefs[n] = text.trim();
     return '';
   });
-  cleaned = cleaned.replace(/^#{5}\s+.+$/gm, '');
+  if (!deposit) cleaned = cleaned.replace(/^#{5}\s+.+$/gm, '');
   cleaned = cleaned.replace(/\[\^(\d+)\]/g, (_, n) => {
     const refs = calls[n] ||= [];
     const id = 'fnref-' + n + (refs.length ? '-' + (refs.length + 1) : '');
@@ -2246,14 +2263,14 @@ function renderMarkdown(md) {
     const q = encodeURIComponent(text.replace(/[()[\]]/g, '').trim());
     return `[${text}](https://scholar.google.com/scholar?q=${q})`;
   };
-  cleaned = cleaned.replace(zoteroRe, zoteroFn);
+  if (!deposit) cleaned = cleaned.replace(zoteroRe, zoteroFn);
 
   // Pandoc superscripts
-  cleaned = cleaned.replace(/\^([^^]+?)\^/g, '<sup>$1</sup>');
+  if (!deposit) cleaned = cleaned.replace(/\^([^^]+?)\^/g, '<sup>$1</sup>');
 
   marked.setOptions({ breaks: true, gfm: true });
-  cleaned = cleaned.replace(/^\+[-=+]+\n(?:[+|].*\n){2,}/gm, renderGrid);
-  if (state.currentChapter === 'ch3') {
+  if (!deposit) cleaned = cleaned.replace(/^\+[-=+]+\n(?:[+|].*\n){2,}/gm, renderGrid);
+  if (!deposit && state.currentChapter === 'ch3') {
     cleaned = cleaned.replace(/^  -{8,}\n(.+)\n(  -{4,} (?:-{4,} ?)+)\n([\s\S]+?)^  -{8,}$/gm, renderSimpleTable)
                      .replace(/^ {4,}(?=\S)/gm, '');
   }
@@ -2266,7 +2283,7 @@ function renderMarkdown(md) {
     for (const n of fnNums) {
       const txt = conflicts.has(String(n))
         ? `<a class="note-original" href="?lang=fr&amp;chapter=${state.currentChapter}#fn-${n}" target="_blank" rel="noopener" hreflang="fr">Read note ${n} in French</a>`
-        : marked.parseInline(footnoteDefs[n].replace(zoteroRe, zoteroFn));
+        : marked.parseInline(deposit ? footnoteDefs[n] : footnoteDefs[n].replace(zoteroRe, zoteroFn));
       const back = (calls[n] || []).map((id, i) =>
         `<a href="#${id}" class="fn-back" aria-label="${en ? 'Back to reference' : 'Retour à l’appel'} ${n} (${i + 1})">↩</a>`).join(' ');
       fnHtml += `<li id="fn-${n}" value="${n}">${txt} ${back}</li>`;
@@ -2278,12 +2295,12 @@ function renderMarkdown(md) {
   // Inject HTML first — then walk DOM safely for entity highlighting
   const container = document.getElementById('reader-content');
   container.innerHTML = html;
-  if (state.lang === 'en') {
-    for (const a of container.querySelectorAll('a[href^="assets/pdf/"], a[href^="assets/img/these-en/"]')) {
+  if (state.lang === 'en' || deposit) {
+    for (const a of container.querySelectorAll('a[href^="assets/pdf/"], a[href^="assets/img/these-en/"], a[href^="assets/img/these-fr/"]')) {
       a.target = '_blank';
       a.rel = 'noopener';
     }
-    for (const img of container.querySelectorAll('img[src^="assets/img/these-en/"]')) {
+    for (const img of container.querySelectorAll('img[src^="assets/img/these-en/"], img[src^="assets/img/these-fr/"]')) {
       img.loading = 'lazy';
       img.decoding = 'async';
     }
@@ -2292,6 +2309,12 @@ function renderMarkdown(md) {
   for (const h of container.querySelectorAll('h1,h2')) {
     h.dataset.section = h.textContent;
     h.id = 'section-' + slugify(h.textContent);
+  }
+  if (deposit) for (const back of container.querySelectorAll('a.fn-back')) {
+    back.addEventListener('click', () => {
+      const target = document.getElementById(back.hash.slice(1));
+      if (target?.closest('details')) target.closest('details').open = true;
+    });
   }
   for (const table of container.querySelectorAll('table')) {
     const scroll = document.createElement('div');

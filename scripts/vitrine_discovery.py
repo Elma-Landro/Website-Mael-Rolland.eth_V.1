@@ -31,9 +31,9 @@ TEXT_FILES = [
     *[f"assets/MD/{chapter}{lang}.md"
       for chapter in ("00_introduction", "01_chapitre_I", "02_chapitre_II",
                       "03_chapitre_III", "04_conclusion")
-      for lang in ("", "_EN")],
-    "assets/MD/05_glossaire_annexes.md", "assets/MD/05_glossary_EN.md",
-    "assets/MD/06_resume.md", "assets/MD/07_bibliographie.md",
+      for lang in ("_FR_depot", "_EN")],
+    "assets/MD/05_glossaire_annexes_FR_depot.md", "assets/MD/05_glossary_EN.md",
+    "assets/MD/06_resume_FR_depot.md", "assets/MD/07_bibliographie_FR_depot.md",
 ]
 
 # Defaults supplement pages with no description; existing copy is retained.
