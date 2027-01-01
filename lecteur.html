@@ -387,14 +387,73 @@ body::before {
   display: flex;
   flex-wrap: wrap;
   gap: .45rem 1rem;
-  margin-bottom: 1.4rem;
+  align-items: baseline;
+  margin-bottom: 1rem;
   font-size: .92em;
   line-height: 1.5;
 }
 .reader-source a, .reader-content a.figure-pdf { color: var(--gold); text-underline-offset: .2em; }
- .reader-source .translation { flex-basis: 100%; }
-.depot-page { margin: 2rem 0 1rem; border-top: 1px solid var(--border); padding-top: .55rem; font-size: .82em; }
+.reader-source details { flex: 1 1 11rem; min-width: 0; }
+.reader-source summary { cursor: pointer; color: var(--gold2); }
+.reader-source .reader-source-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  padding: .6rem 0 .4rem;
+}
+.reader-source .translation { flex-basis: 100%; }
+.reader-source .reader-editorial-note {
+  flex-basis: 100%;
+  margin: .2rem 0;
+  padding: .3rem .6rem;
+  border-left: 1px solid var(--border);
+}
+.reader-content p.depot-page {
+  margin: .4rem 0;
+  padding: 0;
+  border: 0;
+  font-size: .78em;
+  line-height: 1.4;
+  text-align: right;
+}
 .depot-page a { color: var(--gold2); }
+.reader-content p:has(+ .depot-page) { margin-bottom: .3em; }
+.reader-content .depot-page + :is(h1,h2,h3,h4) { margin-top: 1.4rem; }
+.reader-content[lang="fr"] > blockquote:first-child {
+  font-size: .82em;
+  margin: .75rem 0 1rem;
+  padding: .25rem .7rem;
+}
+/* No inert sidebar in the public reading edition. Retain the full
+   contextual panel only in the explicitly enabled owner review build. */
+.main-layout.graph-unavailable .graph-col { display: none; }
+.main-layout.graph-unavailable :is(.reader-source,.reader-content) {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+/* Keep the original marker ID and PDF link exactly at the page boundary.
+   On wide reading panes, place the label in the margin rather than a
+   full-width separator. Consecutive (blank-page) labels never overlap. */
+@media (min-width: 1100px) {
+  .main-layout.graph-unavailable .reader-col { padding-inline: 7rem 3rem; }
+  .main-layout.graph-unavailable .reader-content p.depot-page {
+    position: relative;
+    min-height: 1px;
+    margin: .15rem 0;
+  }
+  .main-layout.graph-unavailable .depot-page a {
+    position: absolute;
+    top: 0;
+    right: calc(100% + .8rem);
+    width: 6rem;
+    text-align: right;
+    overflow-wrap: normal;
+    font-size: 1em;
+    line-height: 1.2;
+  }
+  .main-layout.graph-unavailable .depot-page:has(+ .depot-page) { min-height: 4rem; }
+}
+.depot-page:target a { outline: 1px solid var(--gold); outline-offset: .2rem; }
 .depot-transcription { border: 1px solid var(--border); padding: .65rem .9rem; margin: .8rem 0 1.5rem; }
 .depot-transcription summary { cursor: pointer; font-size: .95em; color: var(--gold); }
 .depot-transcription > p { font-size: .92em; }
@@ -958,12 +1017,15 @@ body::before {
 /* ═══ MOBILE (≤ 768px) ══════════════════════════════════ */
 @media (max-width: 768px) {
   :root { --header-h: 92px; }
+  body { display: flex; flex-direction: column; }
   .ch-btn, .lang-btn, .back-link { min-height: 32px; font-size: .55em; }
   .back-link { display: inline-flex; align-items: center; }
   /* Header : scrollable horizontalement, hauteur auto */
   .site-header {
+    position: relative;
+    flex: none;
     height: auto;
-    min-height: var(--header-h);
+    min-height: 0;
     padding: 8px 12px;
     flex-wrap: wrap;
     gap: 6px;
@@ -983,17 +1045,25 @@ body::before {
     gap: 3px;
     flex-wrap: nowrap;
   }
-  /* Layout : pas de padding-top fixe, laisser espace au header */
+  /* La hauteur réelle du header détermine l'espace du lecteur, même
+     lorsque le contrôle de confidentialité ajoute une ligne. */
+  .reading-progress { position: relative; top: auto; left: 0; right: auto; flex: none; }
   .main-layout {
+    flex: 1 1 0;
+    min-height: 0;
     padding-top: 0;
-    margin-top: var(--header-h);
-    height: calc(100vh - var(--header-h));
-    height: calc(100dvh - var(--header-h));
+    margin-top: 0;
+    height: auto;
   }
   /* Reader : padding réduit */
   .reader-col {
-    padding: 20px 16px 60px;
+    padding: 12px 16px 60px;
   }
+  .reader-source { gap: .35rem .7rem; margin-bottom: .65rem; font-size: .85em; }
+  .reader-source details { flex: 0 1 auto; }
+  .reader-source details[open] { flex-basis: 100%; }
+  .reader-source .reader-source-extra { gap: .35rem .7rem; }
+  .reader-content[lang="fr"] > blockquote:first-child { margin-block: .5rem .75rem; }
   /* Texte : éviter les espaces irréguliers sur écrans étroits */
   .reader-content p {
     text-align: left;
@@ -1009,7 +1079,7 @@ body::before {
   .reader-content h3 { font-size: 0.45em; }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 420px) {
   .site-logo { display: none; }
   .site-header { gap: 3px; }
 }
@@ -1048,7 +1118,7 @@ body::before {
 <div class="reading-progress" id="reading-progress"></div>
 
 <!-- ══ MAIN ══════════════════════════════════════════════ -->
-<div class="main-layout">
+<div class="main-layout graph-unavailable">
 
   <!-- TOC -->
   <nav class="toc-sidebar" id="toc-sidebar">
@@ -1295,6 +1365,7 @@ async function init() {
   if (OWNER_GRAPH) {
     loadAnnotations();
     document.getElementById('reader-col').addEventListener('mouseup', handleReaderMouseUp);
+    document.querySelector('.main-layout').classList.remove('graph-unavailable');
   } else {
     graphUnavailable();
   }
@@ -1318,8 +1389,9 @@ async function init() {
 
 function graphUnavailable() {
   state.cy = null;
-  // Keep the side-panel's alternate route; the reader remains functional on
-  // desktop and mobile, but no raw graph or local annotations are activated.
+  // Use the compact consultation link in the reader toolbar instead of
+  // reserving an inactive column. No raw graph or local annotation is loaded.
+  document.querySelector('.main-layout').classList.add('graph-unavailable');
   document.getElementById('graph-readonly').hidden = false;
   for (const id of ['graph-filters','cy-reader','annot-mode-btn','graph-section-name','graph-section-total']) {
     document.getElementById(id).style.display = 'none';
@@ -2074,40 +2146,45 @@ function updateReaderSource(def) {
   const en = state.lang === 'en';
   const source = document.getElementById('reader-source');
   source.replaceChildren();
-  const add = (href, text, lang) => {
+  const add = (parent, href, text, lang) => {
     const a = document.createElement('a');
     a.href = href;
     a.textContent = text;
     a.hreflang = lang;
     a.target = '_blank';
     a.rel = 'noopener';
-    source.appendChild(a);
+    parent.appendChild(a);
   };
-  add("assets/MD/lecture.md", "Index Markdown FR/EN", "fr");
-  if (!OWNER_GRAPH) add(en ? 'graphe.html?lang=en' : 'graphe.html',
-      en ? 'Graph · partial consultation' : 'Graphe · consultation partielle', en ? 'en' : 'fr');
+  if (en) add(source, ENGLISH_PDF + '#page=' + PDF_START[def.id], 'This section · PDF', 'en');
+  else add(source, THESIS_PDF + '#page=' + PDF_START[def.id], 'Texte original · PDF', 'fr');
+  add(source, en ? 'graphe.html?lang=en' : 'graphe.html',
+      en ? 'Graph (partial)' : 'Graphe (partiel)', en ? 'en' : 'fr');
+
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = en ? 'Sources and reading notes' : 'Sources et repères';
+  const extra = document.createElement('div');
+  extra.className = 'reader-source-extra';
+  details.append(summary, extra);
+  source.appendChild(details);
+  const notice = document.createElement('span');
+  notice.className = 'translation';
+  notice.textContent = en
+    ? 'Revised English translation · December 2026 · With a contribution from Subterranean. Please cite the French original.'
+    : 'Transcription du PDF français déposé. Les liens et pondérations du graphe proviennent encore du corpus de travail antérieur ; ils ne constituent pas une validation des passages.';
+  extra.appendChild(notice);
+  add(extra, "assets/MD/lecture.md", "Index Markdown FR/EN", "fr");
   if (en) {
-    const notice = document.createElement('span');
-    notice.className = 'translation';
-    notice.textContent = 'Revised English translation · December 2026 · With a contribution from Subterranean. Please cite the French original.';
-    source.appendChild(notice);
-    add(ENGLISH_PDF + '#page=' + PDF_START[def.id], 'This section · PDF', 'en');
-    add(BASE + def.fileEN, 'Markdown', 'en');
-    add(ENGLISH_PDF + '#page=332', 'Editorial note', 'en');
-    add(ENGLISH_PDF + '#page=342', 'Bibliography', 'en');
-    add(ENGLISH_PDF + '#page=393', 'Appendices', 'en');
+    add(extra, BASE + def.fileEN, 'Markdown', 'en');
+    add(extra, ENGLISH_PDF + '#page=332', 'Editorial note', 'en');
+    add(extra, ENGLISH_PDF + '#page=342', 'Bibliography', 'en');
+    add(extra, ENGLISH_PDF + '#page=393', 'Appendices', 'en');
+    add(extra, THESIS_PDF + '#page=' + PDF_START[def.id], 'French original · PDF', 'fr');
   } else {
-    const notice = document.createElement('span');
-    notice.className = 'translation';
-    notice.textContent = 'Transcription du PDF français déposé. Les liens et pondérations du graphe proviennent encore du corpus de travail antérieur ; ils ne constituent pas une validation des passages.';
-    source.appendChild(notice);
-    add(BASE + def.fileFR, 'Markdown du PDF déposé', 'fr');
-    add(ENGLISH_PDF + '#page=' + PDF_START[def.id], 'Traduction anglaise · PDF', 'en');
-  }
-  add(THESIS_PDF + '#page=' + PDF_START[def.id], en ? 'French original · PDF' : 'Texte original · PDF', 'fr');
-  if (!en) {
-    add(THESIS_PDF + '#page=342', 'Bibliographie', 'fr');
-    add(THESIS_PDF + '#page=393', 'Annexes', 'fr');
+    add(extra, BASE + def.fileFR, 'Markdown du PDF déposé', 'fr');
+    add(extra, ENGLISH_PDF + '#page=' + PDF_START[def.id], 'Traduction anglaise · PDF', 'en');
+    add(extra, THESIS_PDF + '#page=342', 'Bibliographie', 'fr');
+    add(extra, THESIS_PDF + '#page=393', 'Annexes', 'fr');
   }
 }
 
@@ -2149,6 +2226,16 @@ async function loadChapter(chapterId, hash = '') {
     const md = await res.text();
     if (request !== chapterRequest) return; // changer d'onglet pendant le chargement
     renderMarkdown(md);
+    // The deposited Markdown's leading editorial block is not thesis text.
+    // Move that exact DOM node (not any thesis paragraph) to the reading
+    // notes disclosure, so it remains accessible without delaying reading.
+    if (!en && md.startsWith('<!-- lecteur-fr-depot:')) {
+      const editorial = reader.firstElementChild;
+      if (editorial?.tagName === 'BLOCKQUOTE' && editorial.textContent.trim().startsWith('Édition de lecture du texte déposé.')) {
+        editorial.classList.add('reader-editorial-note');
+        document.querySelector('#reader-source .reader-source-extra').appendChild(editorial);
+      }
+    }
     buildTOC();
     reader.dataset.ready = 'true';
   } catch (error) {

@@ -4,7 +4,7 @@ Maël Rolland · 13 January 2026
 
 First published by [Samouraï Coop](https://www.samourai.world/blog/cooperative-web3-glossary-v-0-1/).
 
-[Bruegel-inspired Tower of Babel filled with Bitcoin and Ethereum symbols, illustrating the challenge of translation between Web3 and cooperative vocabularies. — Illustration: see the original publication at Samouraï Coop (reproduction rights to be confirmed).](https://www.samourai.world/blog/cooperative-web3-glossary-v-0-1/)
+[Bruegel-inspired Tower of Babel filled with Bitcoin and Ethereum symbols, illustrating the challenge of translation between Web3 and cooperative vocabularies. — Illustration: see the original publication at Samouraï Coop.](https://www.samourai.world/blog/cooperative-web3-glossary-v-0-1/)
 
 That's it, the first version of the Cooperative & Web3 glossary is online! Incomplete, but necessary, it lays the foundations for a living tool, designed to evolve with you.
 

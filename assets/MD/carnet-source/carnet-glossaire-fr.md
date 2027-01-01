@@ -4,7 +4,7 @@ Maël Rolland · 13 janvier 2026
 
 Première publication chez [Samouraï Coop](https://www.samourai.world/fr/blog/glossaire-coop%C3%A9rative-web3-v-0-1/).
 
-[Tour de Babel inspirée de Bruegel, peuplée de symboles Bitcoin et Ethereum, illustrant le défi de traduction entre vocabulaires Web3 et coopératifs. — Illustration : voir la publication originale chez Samouraï Coop (droits de reproduction à confirmer).](https://www.samourai.world/fr/blog/glossaire-coop%C3%A9rative-web3-v-0-1/)
+[Tour de Babel inspirée de Bruegel, peuplée de symboles Bitcoin et Ethereum, illustrant le défi de traduction entre vocabulaires Web3 et coopératifs. — Illustration : voir la publication originale chez Samouraï Coop.](https://www.samourai.world/fr/blog/glossaire-coop%C3%A9rative-web3-v-0-1/)
 
 Ça y est, la première version du glossaire Coopérative & Web3 est en ligne ! Incomplète, mais nécessaire, elle pose les fondations d'un outil vivant, conçu pour évoluer avec vous.
 

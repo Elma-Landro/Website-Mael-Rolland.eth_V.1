@@ -4,6 +4,8 @@ from argparse import ArgumentParser
 from datetime import date
 from pathlib import Path
 import json
+import hashlib
+import html
 import re
 import shutil
 import sys
@@ -28,7 +30,70 @@ def asserts_withheld(root, slug):
         assert f'assets/img/carnet/{slug}' not in raw
 
 
+# Normalized scholarly body and ordered hyperlink fingerprints from #141.
+# The baseline removes only the 66 erroneous formatting asterisks and the
+# staging-only reproduction-rights fragment in illustration link labels.
+# These fixtures protect quotations, headings, note text and link targets.
+MIRROR_BODY_FINGERPRINTS = {
+    'carnet-communs-fr.html': (
+        '31f97f6a016b613af202e244c0c31831e0253cba00f70118d9684dcbe80d0635',
+        '13d0e7d381978a84254a4d8e802ee996fe43e5319cb97799b503d69b57f34a67',
+    ),
+    'carnet-communs.html': (
+        '45bd0f7fb6be89893e571e7ce784ba07e18fd457790cdb2eb5a3114d844e4c66',
+        'b4328c89d62b95821a3466b0259d75fa788ad124377d447382379901006ffae0',
+    ),
+    'carnet-glossaire-fr.html': (
+        '0767d188ded8189d1b606ca0fec9c65f9a5c4ed23c5c69e358c177810c57077a',
+        '1c48f0b389b1531241d9c34a66bfefb45b9e776d59606aacd59557c78d1a7960',
+    ),
+    'carnet-glossaire.html': (
+        '9a01f57060933acf8b52edd868f35f2086cbdbc95aa2c8414faff50672ae056c',
+        'b0cc013c1925641a0623941c45d9d94b03c5acb1b7852a2b3806f8b072fd7f90',
+    ),
+    'carnet-paris8-fr.html': (
+        '79246c3b2ca6b7114d66dbe3cf1301ba4a171619aae89a6544e001961e6b1323',
+        '1354bf272505f8927e3b70b4992497a66f0f5da61b3a0b1a69c030e02ffe6cd3',
+    ),
+    'carnet-paris8.html': (
+        '6119d0d768b8b46bcdf58fafa52e033a4c85540c463743272c17d453841a7735',
+        '7ff2f0aa689e9bb96265c7c620eaa20605fa6322ead49082751116c05a70b29a',
+    ),
+    'carnet-phil-h-fr.html': (
+        '17aef8bffe7570363ba067a8ad4b16d3d83daf64a328ac7df1193456766788e2',
+        '5933b30fcca3953fba2508b600b71a2521ba95f4a70f3fe9e3c2478e324f2959',
+    ),
+    'carnet-phil-h.html': (
+        '4280a33139e9c5fe74a890f8a65ff2ba1592365e6c1a79e259d7122b354fcb36',
+        'd8ee1a7594f1e1eedcdae22960ebae2180dfbeac32feafedec1979f53789e905',
+    ),
+    'carnet-presentation-fr.html': (
+        'ff752e6174fb089daa50920fb118a02366dac56a9df7e0aab3bbe92256fcb081',
+        'a6bc3f959838af57704474374c40ed614fe505cd55ea7a9bb29a563f938e2324',
+    ),
+    'carnet-presentation.html': (
+        '155e5bca744d7a0662d6158203b9cf207b6c9aeaea754abb37e7e238891ac106',
+        'cfa0c0f69822391dc61be4d637003d96d1e2a8724b4bce4a03de067bda1c6635',
+    ),
+}
+
+def verify_mirror_rendering(root):
+    for name,(expected_text,expected_links) in MIRROR_BODY_FINGERPRINTS.items():
+        raw=(root/name).read_text()
+        body=raw.split('<article class="prose">',1)[1].split('</article>',1)[0]
+        text=' '.join(html.unescape(re.sub(r'<[^>]+>','',body)).split())
+        links='\n'.join(re.findall('href="([^"]+)"',body))
+        assert hashlib.sha256(text.encode()).hexdigest()==expected_text, name
+        assert hashlib.sha256(links.encode()).hexdigest()==expected_links, name
+        assert '*' not in text, name
+        markdown=(root/'assets/MD/carnet'/name.replace('.html','.md')).read_text()
+        for data in (raw,markdown):
+            assert not re.search(r'(?:crédits? à confirmer|droits de reproduction à confirmer|credits? to be confirmed|reproduction rights to be confirmed)',data,re.I), name
+    cap=re.search(r'<figcaption>(.*?)</figcaption>',(root/'carnet-communs.html').read_text(),re.S)
+    assert cap and '*' not in cap[1] and cap[1].count('<em>')==2
+
 def verify_package(root, private=False):
+    verify_mirror_rendering(root)
     records=load_catalog(SOURCE)
     pages=set(root.glob('carnet*.html'))
     assert {root/'carnet.html', root/'carnet-fr.html'}<=pages
@@ -58,7 +123,7 @@ def verify_package(root, private=False):
     expected_images={image for item in records if mirror_allowed(item,today_paris()) for image in item['images']}
     assert {f.name for f in (root/'assets/img/carnet').glob('*')}==expected_images
     if 'paris8.png' not in expected_images and (root/'carnet-paris8-fr.html').exists():
-        assert 'droits de reproduction à confirmer' in (root/'carnet-paris8-fr.html').read_text()
+        assert 'voir la publication originale chez Samouraï Coop' in (root/'carnet-paris8-fr.html').read_text()
 
 
 def mock_site(root):

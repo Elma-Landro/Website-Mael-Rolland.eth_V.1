@@ -254,6 +254,8 @@ EXCLUSIONS_READ_BY.setdefault('description', set()).add('these-fr.html')
 EXCLUSIONS_READ_BY.setdefault('critical', set()).add('crisis.html')
 EXCLUSIONS_READ_BY.setdefault('title', set()).add('graphe.story-helpers.js')
 EXCLUSIONS_READ_BY.setdefault('url', set()).add('scripts/check_graph_panels.mjs')
+# Lecteur : createElement('summary') est une balise HTML, pas un attribut du graphe.
+EXCLUSIONS_READ_BY.setdefault('summary', set()).add('lecteur.html')
 
 # Carnet : ce constructeur lit un catalogue éditorial indépendant, jamais le graphe.
 for _cle in ('slug', 'year', 'title', 'date', 'source', 'summary', 'count'):

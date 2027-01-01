@@ -2,7 +2,7 @@
   "schema": "consultation-public-review-v1",
   "sourceSha256": "eac0d62a7c0b0ced2672b20c83317335a1d0670dd9295e1dac53a88d1fd4de43",
   "sourcePdfSha256": "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652",
-  "scope": "Sélection contextuelle de liens historiques publics relus dans le PDF déposé. Aucun attribut, témoignage, texte cité, identité privée ni correction canonique. Les affiliations sont historiques, non actuelles. Les relations orientées conservent leur direction v115.",
+  "scope": "Sélection contextuelle de liens historiques publics relus dans le PDF déposé. Aucun attribut, témoignage, texte cité, identité privée ni correction canonique. Les affiliations sont historiques, non actuelles. Les relations orientées conservent leur direction v115. Les parcours d’ouverture comprennent aussi des relations de structure, d’application conceptuelle et d’exemplification relues dans le PDF.",
   "nodes": [
     {
       "id": "44e842cde307496fb3701b6570386316",
@@ -1327,6 +1327,216 @@
       "target": "728bc85a162d4419b31672b06ce8e96a",
       "pages": [
         205
+      ]
+    },
+    {
+      "id": "PSuhLhyUJg6yf6frqDXVzM",
+      "source": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "predicate": "part of",
+      "target": "923f4b0fd9894482a767e69a115b2799",
+      "pages": [
+        33,
+        334
+      ]
+    },
+    {
+      "id": "bhVc5rQ7x1LXpjS1GnPLr7",
+      "source": "a22f20aea49d4f86ab927e9c71d0a850",
+      "predicate": "exemplified by",
+      "target": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "pages": [
+        34,
+        334
+      ]
+    },
+    {
+      "id": "C4dnt6ocySMeC8mYtH7UDw",
+      "source": "e2cdb978bbdd4119aa946a271051a753",
+      "predicate": "part of",
+      "target": "923f4b0fd9894482a767e69a115b2799",
+      "pages": [
+        33,
+        334
+      ]
+    },
+    {
+      "id": "9QrVpWxuRHASVnH6iAmrKs",
+      "source": "73b638dd42ef432fbc15fe98026e65e3",
+      "predicate": "exemplified by",
+      "target": "e2cdb978bbdd4119aa946a271051a753",
+      "pages": [
+        34,
+        334
+      ]
+    },
+    {
+      "id": "TCZn8uuRdzo2w4uyy5wXez",
+      "source": "a078b1b274f74818a8c7f1abcfb3097f",
+      "predicate": "studies case",
+      "target": "e2cdb978bbdd4119aa946a271051a753",
+      "pages": [
+        33,
+        334
+      ]
+    },
+    {
+      "id": "njihxmown5YyRmarvMK8gd",
+      "source": "6baa805952d145bc9c4b1b14eede3c33",
+      "predicate": "applied to",
+      "target": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "pages": [
+        52,
+        335
+      ]
+    },
+    {
+      "id": "SALVheACL4vwwWtZUdxnBr",
+      "source": "6baa805952d145bc9c4b1b14eede3c33",
+      "predicate": "applied to",
+      "target": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "pages": [
+        52,
+        335
+      ]
+    },
+    {
+      "id": "fPtp6JUen5LzWY3HGF7FMV",
+      "source": "a078b1b274f74818a8c7f1abcfb3097f",
+      "predicate": "has concept",
+      "target": "6baa805952d145bc9c4b1b14eede3c33",
+      "pages": [
+        4,
+        335
+      ]
+    },
+    {
+      "id": "1YVYhqK97SfCCm2ChSCwKq",
+      "source": "a078b1b274f74818a8c7f1abcfb3097f",
+      "predicate": "has concept",
+      "target": "de6da7fa28334c408e51269ba447a482",
+      "pages": [
+        168,
+        337
+      ]
+    },
+    {
+      "id": "MfiTWg2jXzBmxYi8pDeB89",
+      "source": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "predicate": "applied to",
+      "target": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "pages": [
+        335,
+        336
+      ]
+    },
+    {
+      "id": "QU1H8UknYjFyN9KHejMVdD",
+      "source": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "predicate": "applied to",
+      "target": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "pages": [
+        335,
+        336
+      ]
+    },
+    {
+      "id": "hLP7YZAuP86BAZqEhAsAUL",
+      "source": "a078b1b274f74818a8c7f1abcfb3097f",
+      "predicate": "has concept",
+      "target": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "pages": [
+        4,
+        33
+      ]
+    },
+    {
+      "id": "iRRan69PmbTJ9FTqTxiVuQ",
+      "source": "a078b1b274f74818a8c7f1abcfb3097f",
+      "predicate": "has chapter",
+      "target": "df405dcd975b406486a260da72f1ad4a",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "Q89FmGpZpwWHTruFrA22AT",
+      "source": "df405dcd975b406486a260da72f1ad4a",
+      "predicate": "chapter of",
+      "target": "a078b1b274f74818a8c7f1abcfb3097f",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "C8dazGgyhRbZifnv66eL94",
+      "source": "a078b1b274f74818a8c7f1abcfb3097f",
+      "predicate": "has chapter",
+      "target": "a2c452a77b394a9d836eed0e16ed5851",
+      "pages": [
+        52
+      ]
+    },
+    {
+      "id": "UD7NFuBkc38vmTfQxb6zZP",
+      "source": "a2c452a77b394a9d836eed0e16ed5851",
+      "predicate": "chapter of",
+      "target": "a078b1b274f74818a8c7f1abcfb3097f",
+      "pages": [
+        52
+      ]
+    },
+    {
+      "id": "vxvQhWsA7QhZFAAAcJbR1x",
+      "source": "a078b1b274f74818a8c7f1abcfb3097f",
+      "predicate": "has chapter",
+      "target": "5b5935bc3ede49028b7dfbdaa4f34b6d",
+      "pages": [
+        142
+      ]
+    },
+    {
+      "id": "jUPFrHXHumK9sNhDymZdTj",
+      "source": "5b5935bc3ede49028b7dfbdaa4f34b6d",
+      "predicate": "chapter of",
+      "target": "a078b1b274f74818a8c7f1abcfb3097f",
+      "pages": [
+        142
+      ]
+    },
+    {
+      "id": "SZorrJoKhSuGBMvvcJK8om",
+      "source": "a078b1b274f74818a8c7f1abcfb3097f",
+      "predicate": "has chapter",
+      "target": "444d654ce38c41c7a277d883c77ba41b",
+      "pages": [
+        220
+      ]
+    },
+    {
+      "id": "USVsZJ1VRm4gd7W9w1Ld3u",
+      "source": "444d654ce38c41c7a277d883c77ba41b",
+      "predicate": "chapter of",
+      "target": "a078b1b274f74818a8c7f1abcfb3097f",
+      "pages": [
+        220
+      ]
+    },
+    {
+      "id": "ZjhYZYn3j8o99nYfp3AEUL",
+      "source": "a078b1b274f74818a8c7f1abcfb3097f",
+      "predicate": "has chapter",
+      "target": "6b64e26836434471917262334655952c",
+      "pages": [
+        332
+      ]
+    },
+    {
+      "id": "scNz6fy6cAsNR1rqWXvpjN",
+      "source": "6b64e26836434471917262334655952c",
+      "predicate": "chapter of",
+      "target": "a078b1b274f74818a8c7f1abcfb3097f",
+      "pages": [
+        332
       ]
     }
   ]

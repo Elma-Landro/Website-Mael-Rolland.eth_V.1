@@ -135,7 +135,7 @@ def audit(data, inputs):
     packaged={tuple(row) for row in data["links"]}
     assert expected==packaged and len(packaged)==len(data["links"])
     reviewed_packaged={tuple(row[:3]):row[3] for row in data["reviewedLinks"]}
-    assert len(reviewed_packaged)==len(data["reviewedLinks"])==len(reviewed)==44
+    assert len(reviewed_packaged)==len(data["reviewedLinks"])==len(reviewed)==66
     assert reviewed_packaged=={(node_indices[a],node_indices[b],p):pages for (a,p,b),pages in reviewed.items()}
     for i,j,p in packaged:
         if p in STRONG_CAUSAL|PROOF_LABELS or "Person" in (data["nodes"][i][1],data["nodes"][j][1]):

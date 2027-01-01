@@ -9,7 +9,7 @@
   },
   "cnu05": {
     "pdf_filename": "CV_Mael_Rolland_CNU05.pdf",
-    "sha256": "967099ef47f5511d6c2de22019188fdcbfe9a1da24feba5b921268bf6ed467d2",
+    "sha256": "7b51df1d798c9e405f0da83b63801adbd79ad4b8a564910d1f278e5e799fafee",
     "images": {
       "cnu05-1.webp": "2e21f52e1c1068a451e8671c33de463b26df4493cb0d23da9a4d0a3606cea706",
       "cnu05-2.webp": "af7f38e59f870db439a1c7bfb5fc1c29e42081343e7ff6c1cef88fa1e2d208d6",
@@ -17,13 +17,13 @@
       "cnu05-4.webp": "5ab4317284c469ac7c4bf321cb2f75c8e0bdaa313e8232a7bf914191750ba0f9",
       "cnu05-5.webp": "1bcedb7c3a5ada297ef37161e490d70dcaac8d0aaaa571c45b54eac5b04228a9",
       "cnu05-6.webp": "1335d053a4f8e6f140796d06d050e942fa186a9416a6f1ff56ea2e3f096e8569",
-      "cnu05-7.webp": "158e687ed75ca254ac9e2b729e8a58e0e2c7d0d95adabf314451a4e3a8b179af",
+      "cnu05-7.webp": "0642ac7673ae45a6b006ce36cbac6ca48b2ca682af2b9190a1d27003496dc70d",
       "cnu05-8.webp": "fe45fd8129462f73124c385a749c9c9e5160ff59c315666b652293fe19990d9e"
     }
   },
   "cnu19": {
     "pdf_filename": "CV_Mael_Rolland_CNU19.pdf",
-    "sha256": "d6541ece00150a9bdae8864fc6982ba424d07fa5299beff47679b7c72e51624d",
+    "sha256": "72548159b6b8496cc30d8017b64f71817eded91bcb7125893a03f0c27c7e8d8b",
     "images": {
       "cnu19-1.webp": "071b11b221662e992304f65be8f4516f3235ff1839c719f314d45a54abc23aac",
       "cnu19-2.webp": "659ee70e77e4140de731db3ae7e17b46430c371db4c8b15cbc05016611aa8bac",
@@ -31,7 +31,7 @@
       "cnu19-4.webp": "51a39bc871a27cbc756dae62511ba48547156a6e0fb5e75e23275ec508bbb432",
       "cnu19-5.webp": "6e1461bd26509899b7d3268728647d7ced7ba2fe40787aabff335272e53e8991",
       "cnu19-6.webp": "822ff4faaf6c55898dfa34a1e0adcbb3e15d3aea55c9a5a44d18ab7cf2275028",
-      "cnu19-7.webp": "3eca8bb311366b7053f5fe5fdb72be42a8799a11a662ad60e6c2f770679b51b6",
+      "cnu19-7.webp": "7a38ea9571644508541d8a81dee007d934e9a820ca28cb6d3b41f4181e30e1cd",
       "cnu19-8.webp": "2d4cb29ab19e136725f4bec2477e5268e607ccb591522297eef87d310bfdb9b7"
     }
   }

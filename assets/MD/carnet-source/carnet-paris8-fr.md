@@ -4,9 +4,9 @@ Maël Rolland · 20 janvier 2026
 
 Première publication chez [Samouraï Coop](https://www.samourai.world/fr/blog/event-report-journ%C3%A9e-d-%C3%A9tudes-sur-les-communs-num%C3%A9riques-bilan-et-perspectives/).
 
-[Illustration historique du billet chez Samouraï Coop — Illustration : voir la publication originale chez Samouraï Coop (droits de reproduction à confirmer).](https://www.samourai.world/fr/blog/event-report-journ%C3%A9e-d-%C3%A9tudes-sur-les-communs-num%C3%A9riques-bilan-et-perspectives/)
+[Illustration historique du billet chez Samouraï Coop — Illustration : voir la publication originale chez Samouraï Coop.](https://www.samourai.world/fr/blog/event-report-journ%C3%A9e-d-%C3%A9tudes-sur-les-communs-num%C3%A9riques-bilan-et-perspectives/)
 
-_Illustration historique de la publication chez Samouraï Coop. Crédit à confirmer avant republication._
+_Illustration de la publication originale chez Samouraï Coop._
 
 C’est à la suite d’[un post LinkedIn de Sébastien Shulz](https://www.linkedin.com/posts/sebastien-shulz_journ%C3%A9e-d%C3%A9tudes-i-communs-num%C3%A9riques-activity-7397229701506801665-jxBP), chercheur rencontré lors de ma participation au Symposium New Governance en juin 2025, que j’ai découvert la journée d’études Recherche sur les communs numériques: bilan et perspectives, qu’il coorganisait avec Sébastien Broca. Le programme résonnait avec mes recherche: y assister me permettait, au-delà de cet intérêt personnel, de vous en proposer un compte rendu analytique.
 

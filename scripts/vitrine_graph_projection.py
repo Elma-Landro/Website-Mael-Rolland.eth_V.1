@@ -104,7 +104,8 @@ PROOF_LABELS = set("""demonstrates|demonstrated by|refuted by|evidenced by|suppo
 # Only a manually reviewed relation can override family or newly-reviewed-node gating.
 ALLOWED_REVIEW_PREDICATES = {"initiated by","participates in","mentions actor","affiliated with",
                              "has governance process","governed object","held in","alternative proposal",
-                             "part of","appears in section","has section","chapter of","section of","cited in"}
+                             "part of","appears in section","has section","chapter of","section of","cited in",
+                             "exemplified by","studies case","applied to","has concept","has chapter"}
 def publication_predicate(predicate, source_kind, target_kind, triplet, reviewed):
     if triplet in reviewed:
         return predicate

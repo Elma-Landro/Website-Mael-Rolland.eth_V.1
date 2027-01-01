@@ -4,9 +4,9 @@ Maël Rolland · 12 décembre 2025
 
 Première publication chez [Samouraï Coop](https://www.samourai.world/fr/blog/insight-report-entretien-externe-n-1-phil-h/).
 
-[Illustration historique du billet chez Samouraï Coop — Illustration : voir la publication originale chez Samouraï Coop (droits de reproduction à confirmer).](https://www.samourai.world/fr/blog/insight-report-entretien-externe-n-1-phil-h/)
+[Illustration historique du billet chez Samouraï Coop — Illustration : voir la publication originale chez Samouraï Coop.](https://www.samourai.world/fr/blog/insight-report-entretien-externe-n-1-phil-h/)
 
-_Illustration historique de la publication chez Samouraï Coop. Crédit à confirmer avant republication._
+_Illustration de la publication originale chez Samouraï Coop._
 
 « *A la naissance, les projets sont tous morts-nés. Il faut leur ajouter de l’existence continûment, pour qu’ils prennent corps,pour qu’ils imposent leur cohérence grandissante à ceux qui les discutaient ou qui s’y opposent* » (Latour, 1992 : 71-72)
 

@@ -26,14 +26,30 @@ assert.equal(packed.collapsedRelations,22);
 assert.equal(packed.projectionFormat,'consultation-projection-v2');
 const first = select(model,new URLSearchParams()).node;
 const routes=['923f4b0f','6baa8059','de6da7fa','a444085b','a078b1b2'];
+const expectedOpening={'923f4b0f':[6,0], '6baa8059':[3,1], de6da7fa:[1,3], a444085b:[3,3], a078b1b2:[5,0]};
+let openingLines=0,openingShortcuts=0;
 for (const key of routes) {
   const n = model.byKey.get(key);
   assert.ok(n,key);
-  assert.ok(scene(n,true).lines.length>=2,key);
-  assert.ok(scene(n,false).lines.length>=2,key);
+  for(const mobile of [false,true]){
+    const view=scene(n,mobile);
+    assert.ok(view.lines.every(l=>l.reviewed),key);
+    assert.ok(view.points.filter(p=>p.shortcut).every(p=>!view.lines.some(l=>l.to===p||l.from===p)),key);
+    if(!mobile){
+      const shortcuts=view.points.filter(p=>p.shortcut).length;
+      assert.deepEqual([view.lines.length,shortcuts],expectedOpening[key],key);
+      openingLines+=view.lines.length;openingShortcuts+=shortcuts;
+      if(shortcuts){
+        assert.match(ui(model,false).detail(n),/raccourcis de lecture sans relation affirmée/);
+        assert.match(ui(model,true).drawing(view),/reading shortcut, no claimed relation/);
+      }
+    }
+  }
   assert.match(ui(model,false).detail(n),/Thèse · p\. \d+/);
   assert.match(ui(model,true).detail(n),/Thesis · p\. \d+/);
 }
+assert.equal(openingLines,18);
+assert.equal(openingShortcuts,7);
 assert.ok(scene(first,true).lines.length>=2);
 assert.ok(scene(first,false).lines.length>=2);
 assert.equal(search(model,'monetisation')[0].key,'de6da7fa');
@@ -42,7 +58,7 @@ assert.equal(search(model,'THE DAO')[0].key,'ed7b68ee');
 assert.deepEqual(search(model,'<no-result-000000>'),[]);
 assert.equal(search(model,'Awemany')[0].name,'Awemany');
 assert.equal(search(model,'Ostrom 1990')[0].name,'Ostrom 1990');
-assert.equal(packed.reviewedLinks.length,44);
+assert.equal(packed.reviewedLinks.length,66);
 const awemany=search(model,'Awemany')[0];
 assert.match(ui(model,false).detail(awemany),/Contexte dans le PDF · p\. 224/);
 assert.match(ui(model,false).relations(awemany),/Relation relue dans le contexte historique/);
@@ -91,11 +107,11 @@ for (const n of model.nodes) {
   }
   for (const small of [true,false]) {
     const view=scene(n,small);
-    assert.equal(view.points.length,view.lines.length+1);
+    assert.equal(view.points.length,view.lines.length+1+view.points.filter(p=>p.shortcut).length);
     assert.equal(new Set(view.points.map(p=>p.n.id)).size,view.points.length,n.id);
     for(const {from,to} of view.lines) assert.ok(from.n.edges.some(e=>e.other===to.n));
     const html=render.drawing(view);
-    assert.equal((html.match(/data-node=/g)||[]).length,view.lines.length);
+    assert.equal((html.match(/data-node=/g)||[]).length,view.points.length-1);
     assert.doesNotMatch(html,/undefined|NaN/);
     const minHeight=small?362:350;
     const boxes=view.points.map(p=>{
