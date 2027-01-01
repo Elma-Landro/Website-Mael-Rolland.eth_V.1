@@ -17,3 +17,14 @@ Ce changement s'applique **au package généré** par `python scripts/build_vitr
 - Recette automatisée de consentement sur package construit : `python tests/test_vitrine_media_browser.py <package> --chromium <chromium-existant>`. Le test intercepte toutes les requêtes des fournisseurs et ne récupère aucun contenu protégé. Il vérifie absence de requêtes externes avant consentement, refus, autorisation, retrait, fermeture-réouverture dans la même tâche et absence de pageerror ; teste aussi les liens vers l'information de confidentialité du formulaire.
 
 - Test JavaScript sans navigateur : `node tests/test_vitrine_media_runtime.cjs` exécute le script réel sur un modèle de DOM et vérifie le montage, le refus, le retrait et la fermeture rapide. Il ne remplace pas la recette Playwright.
+
+## Recette navigateur réelle — 1er janvier 2027
+
+Vérification de la vitrine combinée (PR #136, commit `d40e57fc62575e2b8717d6083e5030109ac5deea`, et PR #137, commit `ae83d13`), sur un aperçu privé du package construit. Pour la seule copie de recette, les sources externes des médias ont été substituées par un stub local ; le script de consentement et les contrôles sont restés intacts. Aucun média externe récupéré ni requête de soumission de formulaire effectuée.
+
+- Publications FR : 24 lecteurs. Aucun iframe monté au chargement, à l'ouverture du lecteur ou après un refus ; un iframe après autorisation ; aucun après retrait ; nouvelle autorisation possible ; aucun iframe après fermeture et réouverture.
+- Publications EN : 24 lecteurs ; le PeerTube passe de zéro iframe à un après autorisation, puis zéro après retrait.
+- Page Contact FR : information FormSubmit et alternative de contact visibles.
+- Console : aucune erreur de la page ; seul un message d'extension du navigateur, sans rapport avec le site.
+
+Cette recette interactive confirme le fonctionnement local des contrôles, pas la lecture effective chez les hébergeurs tiers ni la livraison du formulaire. La suite Playwright fournie reste disponible mais n'a pas été exécutée dans cet environnement (Chromium local indisponible). Les réserves juridiques et contractuelles de prépublication ci-dessus restent applicables.
