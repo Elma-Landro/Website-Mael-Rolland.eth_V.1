@@ -1,0 +1,62 @@
+[
+  {
+    "lot": "monetisation",
+    "item": 63,
+    "kind": "relations",
+    "reason": "Distinction typologique ou citation groupée ne justifie pas ce prédicat individuel ; ancrage documentaire retenu lorsqu’il existe.",
+    "from": "b8200b7c29ef4db1a0540db4dc4dd7b9",
+    "to": "1d1b45041cca495ba26776849494903e",
+    "type": "d8a4252d50c6428282d32a0c9566d899",
+    "printed_pages": [
+      200
+    ]
+  },
+  {
+    "lot": "monetisation",
+    "item": 64,
+    "kind": "relations",
+    "reason": "Distinction typologique ou citation groupée ne justifie pas ce prédicat individuel ; ancrage documentaire retenu lorsqu’il existe.",
+    "from": "e842404ac62041138262f6fb317485f8",
+    "to": "db419acfd006a7b945dd7aa78626d596",
+    "type": "d8a4252d50c6428282d32a0c9566d899",
+    "printed_pages": [
+      200
+    ]
+  },
+  {
+    "lot": "monetisation",
+    "item": 65,
+    "kind": "relations",
+    "reason": "Distinction typologique ou citation groupée ne justifie pas ce prédicat individuel ; ancrage documentaire retenu lorsqu’il existe.",
+    "from": "e842404ac62041138262f6fb317485f8",
+    "to": "1d1b45041cca495ba26776849494903e",
+    "type": "d8a4252d50c6428282d32a0c9566d899",
+    "printed_pages": [
+      200
+    ]
+  },
+  {
+    "lot": "monetisation",
+    "item": 66,
+    "kind": "relations",
+    "reason": "Distinction typologique ou citation groupée ne justifie pas ce prédicat individuel ; ancrage documentaire retenu lorsqu’il existe.",
+    "from": "b8200b7c29ef4db1a0540db4dc4dd7b9",
+    "to": "db419acfd006a7b945dd7aa78626d596",
+    "type": "d8a4252d50c6428282d32a0c9566d899",
+    "printed_pages": [
+      200
+    ]
+  },
+  {
+    "lot": "monetisation",
+    "item": 67,
+    "kind": "relations",
+    "reason": "Distinction typologique ou citation groupée ne justifie pas ce prédicat individuel ; ancrage documentaire retenu lorsqu’il existe.",
+    "from": "8ddd0e5970c34cbc918f21fb612e994b",
+    "to": "1d1b45041cca495ba26776849494903e",
+    "type": "d8a4252d50c6428282d32a0c9566d899",
+    "printed_pages": [
+      200
+    ]
+  }
+]

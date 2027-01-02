@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "source_graph": "grc20-these-mael-rolland-v116.json",
+    "source_graph": "grc20-these-mael-rolland-v117.json",
     "date": "2026-08-07",
     "generated_by": "scripts/build_properties_registry.py",
     "id_scheme": "md5('grc20-property-v1|' + key), 32 hexa minuscules",
@@ -84,6 +84,7 @@
         "narrative-anchors-build.mjs",
         "observatoire-recherche-data.js",
         "observatoire-recherche.js",
+        "scripts/audit_chapter_coverage.py",
         "scripts/build_section_headings_map.py",
         "scripts/make_section_creation_patch.py",
         "scripts/observatoire_research_gate.py",
@@ -164,6 +165,7 @@
       "domain": [
         "ActorGroup",
         "ActorNonHuman",
+        "AnalyticClaim",
         "ChapterSection",
         "CodeRepository",
         "Concept",
@@ -185,20 +187,20 @@
         "Reference",
         "SecondaryConcept",
         "SmartContract",
+        "StakeholderCategory",
+        "StakeholderGroup",
         "TechnicalConcept",
         "TheoreticFramework",
         "ThesisSection"
       ],
-      "count": 332,
+      "count": 356,
       "status": "structural",
       "readBy": [
         "graphe-atelier.html",
         "lecteur.html"
       ],
       "vocabulary": null,
-      "derivedFrom": [
-        "sourcePages"
-      ],
+      "derivedFrom": null,
       "notes": ""
     },
     {
@@ -209,6 +211,7 @@
       "domain": [
         "ActorGroup",
         "ActorNonHuman",
+        "AnalyticClaim",
         "ChapterSection",
         "CodeRepository",
         "Concept",
@@ -230,11 +233,13 @@
         "Reference",
         "SecondaryConcept",
         "SmartContract",
+        "StakeholderCategory",
+        "StakeholderGroup",
         "TechnicalConcept",
         "TheoreticFramework",
         "ThesisSection"
       ],
-      "count": 332,
+      "count": 353,
       "status": "editorial",
       "readBy": [],
       "vocabulary": null,
@@ -301,6 +306,7 @@
         "lecteur.html",
         "observatoire-recherche-data.js",
         "observatoire-recherche.js",
+        "scripts/audit_chapter_coverage.py",
         "scripts/audit_section_page_start.py",
         "scripts/build_favier_2021_label_correction.py",
         "scripts/build_section_headings_map.py",
@@ -399,6 +405,7 @@
         "scripts/make_v107_wire_chapter_I_tree.py",
         "scripts/make_v112_apply_chronology_dates_patch.py",
         "scripts/make_v116_apply_documentary_revision.py",
+        "scripts/make_v117_apply_coverage_revision.py",
         "scripts/match_chronology_events.py",
         "scripts/polish_v105_editorial.py",
         "scripts/preflight_candidate_patches.py",
@@ -467,9 +474,10 @@
       "key": "evidenceStatus",
       "id": "40dd1d2b10c4c52883ab8077e45006df",
       "valueType": "TEXT",
-      "language": "fr",
+      "language": "en",
       "domain": [
         "AcademicWork",
+        "AnalyticClaim",
         "Argument",
         "Chapter",
         "ChapterSection",
@@ -481,9 +489,11 @@
         "ProtocolChange",
         "Reference",
         "SourceQuote",
+        "StakeholderCategory",
+        "StakeholderGroup",
         "ThesisSection"
       ],
-      "count": 200,
+      "count": 213,
       "status": "structural",
       "readBy": [
         "graphe.panel-render.js",
@@ -614,7 +624,7 @@
         "scripts/make_v99_wire_maturation_phase.py",
         "scripts/match_chronology_events.py",
         "scripts/release_vitrine.py",
-        "scripts/vitrine_graph_projection.py"
+        "scripts/vitrine_graph_projection_v116.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -781,6 +791,7 @@
         "lecteur.html",
         "narrative-anchors-build.mjs",
         "observatoire-recherche.js",
+        "scripts/audit_chapter_coverage.py",
         "scripts/audit_graph.py",
         "scripts/audit_section_page_start.py",
         "scripts/check_graph_integrity.py",
@@ -806,6 +817,7 @@
         "scripts/make_v114_apply_bibliography_authorship_relations.py",
         "scripts/make_v115_apply_favier_2021_label_correction.py",
         "scripts/make_v116_apply_documentary_revision.py",
+        "scripts/make_v117_apply_coverage_revision.py",
         "scripts/make_v97_remove_truncated_broken_relations.py",
         "scripts/make_v98_add_missing_chronology_events.py",
         "scripts/make_v99_wire_maturation_phase.py",
@@ -815,7 +827,8 @@
         "scripts/remap_section_keys.py",
         "scripts/sourcequote-migration/apply.mjs",
         "scripts/verif_doublons.py",
-        "scripts/vitrine_graph_projection.py"
+        "scripts/vitrine_graph_projection.py",
+        "scripts/vitrine_graph_projection_v116.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -901,6 +914,7 @@
       "readBy": [
         "graphe-atelier.html",
         "lecteur.html",
+        "scripts/audit_chapter_coverage.py",
         "scripts/audit_section_page_start.py",
         "scripts/build_anchor_weights.py",
         "scripts/build_section_headings_map.py",
@@ -1875,6 +1889,42 @@
       "notes": ""
     },
     {
+      "key": "status",
+      "id": "26d9593472405463ac33d317429477c5",
+      "valueType": "TEXT",
+      "language": "en",
+      "domain": [
+        "AnalyticClaim",
+        "Concept",
+        "Organization",
+        "Person",
+        "ProtocolProposal"
+      ],
+      "count": 16,
+      "status": "structural",
+      "readBy": [
+        "export/scripts/export-workshop-to-public.mjs",
+        "graphe-atelier.html",
+        "grc20-publish.mjs",
+        "lecteur.html",
+        "observatoire-recherche.html",
+        "scripts/apply-sourcequote-phases.mjs",
+        "scripts/check_graph_integrity.py",
+        "scripts/generate_corrective_patch_batch3.mjs",
+        "scripts/make_v110_apply_bib_and_attribute_patches.py",
+        "scripts/make_v111_apply_section_page_start_patch.py",
+        "scripts/make_v97_remove_truncated_broken_relations.py",
+        "scripts/resolve_entity_names.py",
+        "scripts/sourcequote-migration/apply.mjs",
+        "scripts/sourcequote-migration/resolve.mjs",
+        "workshop/scripts/build-export-dry-run.mjs",
+        "workshop/scripts/lint-workshop-artifacts.mjs"
+      ],
+      "vocabulary": null,
+      "derivedFrom": null,
+      "notes": ""
+    },
+    {
       "key": "origin",
       "id": "e9eabd89fbd74434c9a0fc85da9b68e8",
       "valueType": "TEXT",
@@ -1959,49 +2009,6 @@
       "status": "editorial",
       "readBy": [],
       "vocabulary": null,
-      "derivedFrom": null,
-      "notes": ""
-    },
-    {
-      "key": "status",
-      "id": "26d9593472405463ac33d317429477c5",
-      "valueType": "TEXT",
-      "language": "en",
-      "domain": [
-        "Concept",
-        "Organization",
-        "Person",
-        "ProtocolProposal"
-      ],
-      "count": 13,
-      "status": "structural",
-      "readBy": [
-        "export/scripts/export-workshop-to-public.mjs",
-        "graphe-atelier.html",
-        "grc20-publish.mjs",
-        "lecteur.html",
-        "observatoire-recherche.html",
-        "scripts/apply-sourcequote-phases.mjs",
-        "scripts/check_graph_integrity.py",
-        "scripts/generate_corrective_patch_batch3.mjs",
-        "scripts/make_v110_apply_bib_and_attribute_patches.py",
-        "scripts/make_v111_apply_section_page_start_patch.py",
-        "scripts/make_v97_remove_truncated_broken_relations.py",
-        "scripts/resolve_entity_names.py",
-        "scripts/sourcequote-migration/apply.mjs",
-        "scripts/sourcequote-migration/resolve.mjs",
-        "workshop/scripts/build-export-dry-run.mjs",
-        "workshop/scripts/lint-workshop-artifacts.mjs"
-      ],
-      "vocabulary": [
-        "Claim / contested",
-        "Dissoute / Marginalisée après 2014",
-        "Pseudonym / Identity unknown",
-        "activated",
-        "active",
-        "implemented",
-        "rejected"
-      ],
       "derivedFrom": null,
       "notes": ""
     },
@@ -2531,6 +2538,7 @@
         "scripts/make_v114_apply_bibliography_authorship_relations.py",
         "scripts/make_v115_apply_favier_2021_label_correction.py",
         "scripts/make_v116_apply_documentary_revision.py",
+        "scripts/make_v117_apply_coverage_revision.py",
         "scripts/make_v98_add_missing_chronology_events.py",
         "scripts/make_v99_wire_maturation_phase.py",
         "scripts/polish_v105_editorial.py",
@@ -3242,7 +3250,7 @@
       "key": "count",
       "id": "12ce9a75544bd6a01ba344bef64d30dd",
       "valueType": "TEXT",
-      "language": "en",
+      "language": null,
       "domain": [
         "Corpus"
       ],
@@ -3523,7 +3531,8 @@
         "observatoire-recherche.js",
         "scripts/check_graph_consultation.mjs",
         "scripts/observatoire_research_gate.py",
-        "scripts/vitrine_graph_projection.py"
+        "scripts/vitrine_graph_projection.py",
+        "scripts/vitrine_graph_projection_v116.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -3660,7 +3669,8 @@
       "count": 2,
       "status": "structural",
       "readBy": [
-        "observatoire-recherche.js"
+        "observatoire-recherche.js",
+        "scripts/audit_chapter_coverage.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -3888,7 +3898,7 @@
       "count": 1,
       "status": "structural",
       "readBy": [
-        "scripts/vitrine_graph_projection.py"
+        "scripts/vitrine_graph_projection_v116.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -4609,7 +4619,8 @@
       "status": "structural",
       "readBy": [
         "observatoire-recherche.js",
-        "scripts/make_v116_apply_documentary_revision.py"
+        "scripts/make_v116_apply_documentary_revision.py",
+        "scripts/make_v117_apply_coverage_revision.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -5293,10 +5304,12 @@
         "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
         "lecteur.html",
+        "scripts/audit_chapter_coverage.py",
         "scripts/check_graph_consultation.mjs",
         "scripts/observatoire_research_gate.py",
         "scripts/release_vitrine.py",
-        "scripts/vitrine_graph_projection.py"
+        "scripts/vitrine_graph_projection.py",
+        "scripts/vitrine_graph_projection_v116.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,

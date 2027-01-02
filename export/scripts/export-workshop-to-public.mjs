@@ -14,7 +14,7 @@ const getArg = (name, fallback) => {
   return (idx >= 0 && args[idx + 1] !== undefined) ? args[idx + 1] : fallback;
 };
 
-const inputCanonical = getArg('--canonical', './grc20-these-mael-rolland-v116.json');
+const inputCanonical = getArg('--canonical', './grc20-these-mael-rolland-v117.json');
 const outputDir = getArg('--out', './public-data');
 
 const PUBLIC_ALLOWED = new Set(['legacy_canonical', 'validated']);

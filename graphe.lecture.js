@@ -1,4 +1,4 @@
-// Une vue de lecture sans écriture sur la v116. Les clés courtes des parcours
+// Une vue de lecture sans écriture sur la v117. Les clés courtes des parcours
 // sont contrôlées au démarrage. Les liens publics utilisent les ID complets.
 (function (env) {
   'use strict';
@@ -71,7 +71,7 @@
     return 'work';
   }
   function prepare(data) {
-    if (data.version !== 'v116' || data.projectionFormat !== 'consultation-projection-v2' || data.reviewOmitted !== 42 || data.supplementOmitted !== 563)
+    if (data.version !== 'v117' || data.projectionFormat !== 'consultation-projection-v2' || data.reviewOmitted !== 42 || data.supplementOmitted !== 511)
       throw Error('Index de consultation incompatible');
     const byId = new Map(), byKey = new Map();
     const nodes = data.nodes.map(([id,kind,name,basis,extra=[],page]) => {
@@ -188,6 +188,7 @@
     ActorGroup:'Groupe d’acteurs',AnalyticClaim:'Proposition analytique',GovernanceArena:'Arène de gouvernance'
   };
   const verbs={
+    repositoryFor:'dépôt de', instanceOfCategory:'relève de la catégorie', 'uses method':'mobilise la méthode',
     'appears in section':'mention dans la section','cited in':'citation dans','part of':'fait partie de',
     'source of':'source de','belongs to domain':'relève du domaine','contributes to':'contribue à',
     'applied to':'appliqué à','has concept':'mobilise le concept','occurs in':'survient dans',
@@ -327,7 +328,7 @@
       loading:'Loading the graph…','search-label':'Search entries in French',
       back:'← Back',
       'catalogue-title':'Public actors, historical markers and bibliographic mentions',
-      method:'GRC20 · v116 · Partial consultation projection. Reviewed links have page pointers. Other working links need checking. The deposited thesis is the reference.'
+      method:'GRC20 · v117 · Partial consultation projection. Reviewed links have page pointers. Other working links need checking. The deposited thesis is the reference.'
     })) $(id).textContent=value;
     if ($('advanced')) $('advanced').textContent='Advanced workshop · private review';
   }

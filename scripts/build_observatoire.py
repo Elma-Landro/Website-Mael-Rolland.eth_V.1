@@ -3,7 +3,7 @@
 
 Run from any directory: python scripts/build_observatoire.py [--check]
 Only explicitly reviewed entries can leave the workshop. The dates retain the
-precision of v3-5. Page numbers refer to the printed thesis, not the PDF view.
+precision of v3-6. Page numbers refer to the printed thesis, not the PDF view.
 """
 import argparse
 import csv
@@ -13,7 +13,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CSV = ROOT / "docs/research/catalogue-evenements/catalogue-evenements-v3-5.csv"
+CSV = ROOT / "docs/research/catalogue-evenements/catalogue-evenements-v3-6.csv"
 PDF = Path("assets/pdf/ROLLAND_Mael_These_Complete.pdf")
 
 # Index, printed page, short labels and editorial paraphrases in both languages.
@@ -118,7 +118,7 @@ MONTHS = {
 
 def sources():
     for path, digest in (
-        (CSV, "f9f97799b6143ea0d50fc84734b0ecacae696c12eb559a72f2c96447b9773f1c"),
+        (CSV, "eb6ff250914ee1fa5982ca2674e3a1e565bb2421cf158e5b6e0cefb3f7858fc0"),
         (ROOT / PDF, "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652"),
     ):
         if sha256(path.read_bytes()).hexdigest() != digest:
@@ -164,8 +164,8 @@ def render(lang):
     heading = tr("Observatoire", "Observatory")
     teaser = tr("Comment les usages, les marchés et les crises ont-ils façonné Bitcoin et Ethereum ?",
                 "How did users, markets and crises shape Bitcoin and Ethereum?")
-    intro = tr(f"Le catalogue de travail v3-5 compte {total} entrées, dont {validated} anciennement validées. Cet aperçu en retient {len(rows)} pour suivre la formation des marchés, les usages du bitcoin et deux crises étudiées dans la thèse.",
-               f"The working catalogue v3-5 contains {total} entries, of which {validated} were previously validated. This selection of {len(rows)} traces the emergence of markets, uses of bitcoin and two crises examined in the thesis.")
+    intro = tr(f"Le catalogue de travail v3-6 compte {total} entrées, dont {validated} anciennement validées. Cet aperçu en retient {len(rows)} pour suivre la formation des marchés, les usages du bitcoin et deux crises étudiées dans la thèse.",
+               f"The working catalogue v3-6 contains {total} entries, of which {validated} were previously validated. This selection of {len(rows)} traces the emergence of markets, uses of bitcoin and two crises examined in the thesis.")
     note = tr("Cette sélection ne permet pas de comparer la fréquence des crises. Les dates conservent la précision du catalogue. Chaque lien ouvre le PDF français à la page indiquée dans la thèse.",
               "The selection cannot be used to compare how often crises occur. Dates retain the precision of the catalogue. Links open the original French PDF at the cited page.")
     return f'''<!doctype html>
@@ -197,7 +197,7 @@ def render(lang):
       <p>{intro}</p>
       <p><a href="observatoire-recherche.html" hreflang="fr">{tr("Explorer la matrice des huit domaines · travail en cours", "Explore the eight-domain matrix · French work in progress")}</a></p>
       <details>
-        <summary>{tr("À propos du catalogue v3-5", "About catalogue v3-5")}</summary>
+        <summary>{tr("À propos du catalogue v3-6", "About catalogue v3-6")}</summary>
         <p>{note}</p>
       </details>
     </header>

@@ -43,7 +43,7 @@
 
       const typeName = State.getEntityTypeName(entity);
       const color = TYPE_COLORS[typeName] || '#64748b';
-      const quote = typeName === 'SourceQuote' && State.data.space?.version === 'v116' && !State.dirty;
+      const quote = typeName === 'SourceQuote' && State.data.space?.version === 'v117' && !State.dirty;
       const matchedPage = quote ? window.GrapheCitations.printedPage(id) : null;
       const desc = quote
         ? (matchedPage

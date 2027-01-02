@@ -92,7 +92,7 @@ function checkIndependentMatrix(implementation, projection=d, sourceRows=rawRows
 }
 const {cells, allCells} = checkIndependentMatrix(core);
 
-// Frozen reference landmarks in the v3-5 reviewed selection, checked separately
+// Frozen reference landmarks in the v3-6 reviewed selection, checked separately
 // from the automatic oracle so a changed input cannot silently hide regressions.
 assert.deepEqual(m.x, ['2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020']);
 assert.deepEqual(m.x.map(y => m.rowTotals.get(y)), [3,7,24,20,25,32,29,20,16,17,11,8,1]);

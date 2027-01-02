@@ -12,7 +12,7 @@ const { createGrapheState, GrapheHelpers: { escHtml }, GraphePanelRender,
   createGrapheUiPanel, GrapheCitations, GrapheStoryHelpers } = window;
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
 const State = createGrapheState();
-State.load(read('grc20-these-mael-rolland-v116.json'));
+State.load(read('grc20-these-mael-rolland-v117.json'));
 const { buildPanelBodyHtml } = createGrapheUiPanel({ State, GraphePanelRender, escHtml, TYPE_COLORS: {} });
 const { regularAttrs } = GraphePanelRender.splitPanelAttributes({
   n: { value: 0 }, b: { value: false }, empty: null, empty2: { value: null },
@@ -33,7 +33,7 @@ for (const entity of State.data.entities) {
     links++;
   }
 }
-assert.equal(links, 566);
+assert.equal(links, 590);
 const anchors = read('narrative-anchors.json').anchors;
 for (const a of anchors) {
   assert.equal(a.quoteText, State.maps.entities[a.sourceQuoteId].attributes.quoteText.value);
