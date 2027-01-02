@@ -64,8 +64,10 @@ def private_site(base, requested):
     return requested or host == "chatgpt.site" or host.endswith(".chatgpt.site")
 
 
+WIP_PAGES = {"observatoire-recherche.html", "graphe-observatoire.html"}
+
 def public_pages(pages):
-    return set(pages) - {"404.html", "404-fr.html"}
+    return set(pages) - ({"404.html", "404-fr.html"} | WIP_PAGES)
 
 
 def alternate_pages(page, pages):
@@ -127,7 +129,7 @@ def update_head(html, page, pages, base, private):
     head = strip_meta(head, {"robots", "googlebot", "bingbot"})
     # Use the existing explicit public metadata when present; don't claim
     # private preview URLs as canonical or advertise them in share metadata.
-    if private or page.startswith("404"):
+    if private or page.startswith("404") or page in WIP_PAGES:
         head = strip_meta(head, {"og:url", "og:image", "twitter:url", "twitter:image"})
         head = re.sub(r"<script\b[^>]*type=[\x22\x27]application/ld\+json[\x22\x27][^>]*>.*?</script>",
                       "", head, flags=re.I | re.S)
@@ -146,7 +148,7 @@ def update_head(html, page, pages, base, private):
             head += f'  <meta name=description content="{escape(DESCRIPTIONS[page], quote=True)}">\n'
         head = strip_meta(head, {"og:url", "twitter:url"})
         head += f'  <meta property="og:url" content="{url}">\n  <meta name="twitter:url" content="{url}">\n'
-    if private:
+    if private or page in WIP_PAGES:
         # Keep HTML links useful, but do not expose public discovery indexes
         # through private previews. Authentication is still the actual barrier.
         body = re.sub(r'<a\b[^>]*href="(?:llms\.txt|sitemap\.xml)"[^>]*>.*?</a>', "", body, flags=re.I | re.S)

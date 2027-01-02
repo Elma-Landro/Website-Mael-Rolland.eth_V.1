@@ -98,9 +98,9 @@ def audit(data, inputs):
     by_id={e["id"]:e for e in graph["entities"]}
     assert data["projectionFormat"]==SCOPE
     dec_excluded=resolve_exclusions(graph,trace)
-    jan_excluded=resolve_exclusions(graph,supplement,expected=92)
+    jan_excluded=resolve_exclusions(graph,supplement,expected=563)
     excluded=dec_excluded|jan_excluded
-    assert len(excluded)==134
+    assert len(excluded)==605
     allowed_ids={e[0] for e in data["nodes"]}
     raw=Counter(kinds[e["types"][0]] for e in graph["entities"])
     retained=Counter(e[1] for e in data["nodes"])
@@ -161,10 +161,10 @@ def audit(data, inputs):
         else:
             assert e[2]==by_id[e[0]]["name"]
     assert len(dec_excluded)==data["reviewOmitted"]==42
-    assert len(jan_excluded)==data["supplementOmitted"]==92
-    assert data["policyOmitted"]==643 and data["collapsedRelations"]==22
-    assert len(data["nodes"])==535 and len(data["links"])==2493 and len(data["anchors"])==25
-    assert retained["Person"]==16 and retained["Reference"]==32 and retained["SourceQuote"]==112
+    assert len(jan_excluded)==data["supplementOmitted"]==563
+    assert data["policyOmitted"]==658 and data["collapsedRelations"]==29
+    assert len(data["nodes"])==547 and len(data["links"])==2534 and len(data["anchors"])==23
+    assert retained["Person"]==16 and retained["Reference"]==32 and retained["SourceQuote"]==120
     actor="2cc2e87266524c59bfd887bd0280661a"
     person=data["nodes"][node_indices[actor]]
     assert person[1:] == ["Person","Awemany","acteur-public-revu",[],224]

@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "source_graph": "grc20-these-mael-rolland-v115.json",
+    "source_graph": "grc20-these-mael-rolland-v116.json",
     "date": "2026-08-07",
     "generated_by": "scripts/build_properties_registry.py",
     "id_scheme": "md5('grc20-property-v1|' + key), 32 hexa minuscules",
-    "entry_count": 338,
+    "entry_count": 337,
     "conventions": "Le registre decrit le graphe source tel qu'il est : `count` et `domain` sont mesures sur lui. Si le graphe source n'a pas encore integre patch_19_attribute_normalisation.json (detection par les donnees), `valueType`, `language` et `vocabulary` sont calcules apres application en memoire de ce patch (etat normatif) ; sinon l'etape est sans objet. Les trois cles que ce patch a retirees restent inscrites avec status='deprecated', count 0, `supersededBy` nommant la cle qui les remplace et leurs comptes historiques v109 dans `notes` — trace d'audit explicite (arbitrage Q2-b du 2026-08-07). `language` est la langue majoritaire des options (null si aucune ou egalite). `vocabulary` est la liste close des valeurs si <= 8 valeurs distinctes ET >= 10 porteurs, sinon null. `status` vaut 'structural' si la cle est nommee dans un fichier de code du depot (*.html, *.js, *.mjs, scripts/ — critere lexical : cle citee entre guillemets ou en acces de propriete ; ce script est exclu du balayage car il nomme les cles depreciees, et les scripts d'ENUMERATION le sont pour la meme raison, cf. SCRIPTS_ENUMERANTS — un inventaire qui parcourt une famille entiere de cles les nomme toutes par construction et les rendrait 'structural' sans que rien n'en depende ; les faux positifs constates fichier par fichier sont retires apres detection, cf. EXCLUSIONS_READ_BY dans le generateur), sinon 'editorial'. `readBy` liste ces fichiers. `derivedFrom` n'est pose que si la derivation se verifie dans 100 % des cas sur le graphe."
   },
   "entries": [
@@ -82,8 +82,11 @@
         "graphe.panel-render.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
+        "observatoire-recherche-data.js",
+        "observatoire-recherche.js",
         "scripts/build_section_headings_map.py",
         "scripts/make_section_creation_patch.py",
+        "scripts/observatoire_research_gate.py",
         "scripts/sourcequote-migration/normalize.mjs",
         "scripts/verif_doublons.py",
         "soutenance-edition-fr.html",
@@ -118,6 +121,8 @@
       "readBy": [
         "crisis-fr.html",
         "crisis.html",
+        "observatoire-recherche.html",
+        "observatoire-recherche.js",
         "scripts/match_chronology_events.py",
         "scripts/release_vitrine.py",
         "scripts/verif_doublons.py"
@@ -260,7 +265,7 @@
         "SourceQuote",
         "ThesisSection"
       ],
-      "count": 292,
+      "count": 293,
       "status": "structural",
       "readBy": [
         "graphe.panel-render.js",
@@ -290,14 +295,56 @@
         "crisis-fr.html",
         "crisis.html",
         "graphe-atelier.html",
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
         "graphe.panels.js",
         "lecteur.html",
+        "observatoire-recherche-data.js",
+        "observatoire-recherche.js",
         "scripts/audit_section_page_start.py",
         "scripts/build_favier_2021_label_correction.py",
         "scripts/build_section_headings_map.py",
+        "scripts/observatoire_research_gate.py",
         "scripts/sourcequote-migration/apply.mjs",
         "scripts/sourcequote-migration/normalize.mjs"
+      ],
+      "vocabulary": null,
+      "derivedFrom": null,
+      "notes": ""
+    },
+    {
+      "key": "date",
+      "id": "3c74ce3c6643a40248da903054b13712",
+      "valueType": "TEXT",
+      "language": "fr",
+      "domain": [
+        "CrisisEvent",
+        "GreyLiterature",
+        "InfrastructureEvent",
+        "Organization",
+        "PriceWindow",
+        "PrimarySource",
+        "ProtocolChange",
+        "Reference",
+        "SourceQuote"
+      ],
+      "count": 242,
+      "status": "structural",
+      "readBy": [
+        "crisis-fr.html",
+        "crisis.html",
+        "graphe-observatoire-index.js",
+        "graphe-observatoire.lecture.js",
+        "observatoire-recherche.js",
+        "scripts/add_statut_ligne.py",
+        "scripts/make_v104_ethereum_hard_forks.py",
+        "scripts/make_v112_apply_chronology_dates_patch.py",
+        "scripts/make_v3_3_catalogue.py",
+        "scripts/match_chronology_events.py",
+        "scripts/observatoire_research_gate.py",
+        "scripts/release_vitrine.py",
+        "scripts/verif_doublons.py",
+        "workshop/scripts/lint-workshop-artifacts.mjs"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -332,6 +379,7 @@
         "cv.html",
         "graph-worker.mjs",
         "graphe-atelier.html",
+        "graphe-observatoire.html",
         "graphe.html",
         "graphe.state.js",
         "graphe.ui-entity-forms.js",
@@ -339,6 +387,7 @@
         "index-fr.html",
         "index.html",
         "lecteur.html",
+        "observatoire-recherche.html",
         "plan-du-site.html",
         "rare-pepe-fr.html",
         "rare-pepe.html",
@@ -349,6 +398,7 @@
         "scripts/make_v104_ethereum_hard_forks.py",
         "scripts/make_v107_wire_chapter_I_tree.py",
         "scripts/make_v112_apply_chronology_dates_patch.py",
+        "scripts/make_v116_apply_documentary_revision.py",
         "scripts/match_chronology_events.py",
         "scripts/polish_v105_editorial.py",
         "scripts/preflight_candidate_patches.py",
@@ -359,40 +409,6 @@
       "vocabulary": null,
       "derivedFrom": null,
       "notes": "Collision avec le champ d'enveloppe `description` de l'entite GRC-20 et avec la propriete systeme homonyme de grc20-publish.mjs ; les occurrences code comptees dans readBy designent le plus souvent l'enveloppe, pas cet attribut."
-    },
-    {
-      "key": "date",
-      "id": "3c74ce3c6643a40248da903054b13712",
-      "valueType": "TEXT",
-      "language": "fr",
-      "domain": [
-        "CrisisEvent",
-        "GreyLiterature",
-        "InfrastructureEvent",
-        "Organization",
-        "PriceWindow",
-        "PrimarySource",
-        "ProtocolChange",
-        "Reference",
-        "SourceQuote"
-      ],
-      "count": 236,
-      "status": "structural",
-      "readBy": [
-        "crisis-fr.html",
-        "crisis.html",
-        "scripts/add_statut_ligne.py",
-        "scripts/make_v104_ethereum_hard_forks.py",
-        "scripts/make_v112_apply_chronology_dates_patch.py",
-        "scripts/make_v3_3_catalogue.py",
-        "scripts/match_chronology_events.py",
-        "scripts/release_vitrine.py",
-        "scripts/verif_doublons.py",
-        "workshop/scripts/lint-workshop-artifacts.mjs"
-      ],
-      "vocabulary": null,
-      "derivedFrom": null,
-      "notes": ""
     },
     {
       "key": "quoteText",
@@ -428,14 +444,16 @@
         "PriceWindow",
         "SourceQuote"
       ],
-      "count": 233,
+      "count": 235,
       "status": "structural",
       "readBy": [
         "graphe-atelier.html",
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
         "graphe.story-helpers.js",
         "lecteur.html",
         "narrative-anchors-build.mjs",
+        "observatoire-recherche.js",
         "scripts/check_citation_pages.py",
         "scripts/check_graph_consultation.mjs",
         "scripts/sourcequote-migration/apply.mjs",
@@ -492,6 +510,8 @@
       "readBy": [
         "collaborate-fr.html",
         "collaborate.html",
+        "graphe-observatoire.html",
+        "graphe-observatoire.lecture.js",
         "graphe.html",
         "graphe.lecture.js",
         "graphe.ui-entity-forms.js",
@@ -569,6 +589,7 @@
       "status": "structural",
       "readBy": [
         "graphe-atelier.html",
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
         "scripts/add_statut_ligne.py",
         "scripts/check_graph_consultation.mjs",
@@ -695,6 +716,27 @@
       "notes": ""
     },
     {
+      "key": "dateSource",
+      "id": "2bb03125830514440c63eab644defe3d",
+      "valueType": "TEXT",
+      "language": "fr",
+      "domain": [
+        "InfrastructureEvent",
+        "Organization",
+        "PrimarySource",
+        "ProtocolChange"
+      ],
+      "count": 107,
+      "status": "structural",
+      "readBy": [
+        "scripts/make_v104_ethereum_hard_forks.py",
+        "scripts/verif_doublons.py"
+      ],
+      "vocabulary": null,
+      "derivedFrom": null,
+      "notes": ""
+    },
+    {
       "key": "communityRole",
       "id": "502f837e9b870d11c33d0fb88cc46ee7",
       "valueType": "TEXT",
@@ -738,6 +780,7 @@
         "grc20-publish.mjs",
         "lecteur.html",
         "narrative-anchors-build.mjs",
+        "observatoire-recherche.js",
         "scripts/audit_graph.py",
         "scripts/audit_section_page_start.py",
         "scripts/check_graph_integrity.py",
@@ -762,9 +805,11 @@
         "scripts/make_v113_apply_bibliography_retypes.py",
         "scripts/make_v114_apply_bibliography_authorship_relations.py",
         "scripts/make_v115_apply_favier_2021_label_correction.py",
+        "scripts/make_v116_apply_documentary_revision.py",
         "scripts/make_v97_remove_truncated_broken_relations.py",
         "scripts/make_v98_add_missing_chronology_events.py",
         "scripts/make_v99_wire_maturation_phase.py",
+        "scripts/observatoire_research_gate.py",
         "scripts/plan_section_migration.py",
         "scripts/preflight_candidate_patches.py",
         "scripts/remap_section_keys.py",
@@ -775,27 +820,6 @@
       "vocabulary": null,
       "derivedFrom": null,
       "notes": "Collision avec le champ `type` de l'enveloppe de valeur GRC-20 et avec le champ `type` des ops ; readBy surestime son usage reel."
-    },
-    {
-      "key": "dateSource",
-      "id": "2bb03125830514440c63eab644defe3d",
-      "valueType": "TEXT",
-      "language": "fr",
-      "domain": [
-        "InfrastructureEvent",
-        "Organization",
-        "PrimarySource",
-        "ProtocolChange"
-      ],
-      "count": 95,
-      "status": "structural",
-      "readBy": [
-        "scripts/make_v104_ethereum_hard_forks.py",
-        "scripts/verif_doublons.py"
-      ],
-      "vocabulary": null,
-      "derivedFrom": null,
-      "notes": ""
     },
     {
       "key": "relevance",
@@ -855,6 +879,7 @@
       "readBy": [
         "graph-worker.mjs",
         "index.html",
+        "observatoire-recherche.js",
         "scripts/dump_story_presets.mjs"
       ],
       "vocabulary": null,
@@ -1049,6 +1074,8 @@
       "count": 59,
       "status": "structural",
       "readBy": [
+        "graphe-observatoire.lecture.js",
+        "observatoire-recherche.js",
         "scripts/audit_graph.py",
         "scripts/make_section_creation_patch.py",
         "scripts/resolve_entity_names.py"
@@ -1132,8 +1159,11 @@
         "ThesisSection"
       ],
       "count": 49,
-      "status": "editorial",
-      "readBy": [],
+      "status": "structural",
+      "readBy": [
+        "observatoire-recherche.html",
+        "observatoire-recherche.js"
+      ],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": "Cle mixte : 45 valeurs NUMBER, 4 valeurs TEXT entieres ('0'..'3') hors perimetre du repli tout-TEXT de patch_19 (point 3) — a convertir lors d'un arbitrage ulterieur."
@@ -1146,26 +1176,9 @@
       "domain": [
         "CrisisEvent"
       ],
-      "count": 46,
+      "count": 44,
       "status": "editorial",
       "readBy": [],
-      "vocabulary": null,
-      "derivedFrom": null,
-      "notes": ""
-    },
-    {
-      "key": "crisisNumber",
-      "id": "f07e8c931096c5e72449983de66f5c43",
-      "valueType": "TEXT",
-      "language": "en",
-      "domain": [
-        "CrisisEvent"
-      ],
-      "count": 42,
-      "status": "structural",
-      "readBy": [
-        "scripts/verif_doublons.py"
-      ],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": ""
@@ -1183,6 +1196,23 @@
       "count": 42,
       "status": "editorial",
       "readBy": [],
+      "vocabulary": null,
+      "derivedFrom": null,
+      "notes": ""
+    },
+    {
+      "key": "crisisNumber",
+      "id": "f07e8c931096c5e72449983de66f5c43",
+      "valueType": "TEXT",
+      "language": "en",
+      "domain": [
+        "CrisisEvent"
+      ],
+      "count": 41,
+      "status": "structural",
+      "readBy": [
+        "scripts/verif_doublons.py"
+      ],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": ""
@@ -1238,7 +1268,8 @@
       "valueType": "URL",
       "language": null,
       "domain": [
-        "CrisisEvent"
+        "CrisisEvent",
+        "ProtocolChange"
       ],
       "count": 38,
       "status": "editorial",
@@ -1876,7 +1907,9 @@
       "count": 15,
       "status": "structural",
       "readBy": [
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
+        "observatoire-recherche.js",
         "scripts/make_v104_ethereum_hard_forks.py"
       ],
       "vocabulary": [
@@ -1898,8 +1931,12 @@
       "count": 14,
       "status": "structural",
       "readBy": [
+        "observatoire-recherche-data.js",
+        "observatoire-recherche.html",
+        "observatoire-recherche.js",
         "scripts/add_statut_ligne.py",
-        "scripts/match_chronology_events.py"
+        "scripts/match_chronology_events.py",
+        "scripts/observatoire_research_gate.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -1943,6 +1980,7 @@
         "graphe-atelier.html",
         "grc20-publish.mjs",
         "lecteur.html",
+        "observatoire-recherche.html",
         "scripts/apply-sourcequote-phases.mjs",
         "scripts/check_graph_integrity.py",
         "scripts/generate_corrective_patch_batch3.mjs",
@@ -2116,7 +2154,8 @@
       "valueType": "TEXT",
       "language": "en",
       "domain": [
-        "CrisisEvent"
+        "CrisisEvent",
+        "ProtocolChange"
       ],
       "count": 11,
       "status": "editorial",
@@ -2400,7 +2439,8 @@
       "language": "fr",
       "domain": [
         "DevelopmentPhase",
-        "GovernanceProcess"
+        "GovernanceProcess",
+        "InfrastructureEvent"
       ],
       "count": 6,
       "status": "editorial",
@@ -2476,7 +2516,10 @@
       "count": 6,
       "status": "structural",
       "readBy": [
+        "graphe-observatoire.html",
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
+        "observatoire-recherche.html",
         "scripts/derive_section_tree.py",
         "scripts/make_v107_wire_chapter_I_tree.py",
         "scripts/make_v108_realign_relation_section_keys.py",
@@ -2487,6 +2530,7 @@
         "scripts/make_v113_apply_bibliography_retypes.py",
         "scripts/make_v114_apply_bibliography_authorship_relations.py",
         "scripts/make_v115_apply_favier_2021_label_correction.py",
+        "scripts/make_v116_apply_documentary_revision.py",
         "scripts/make_v98_add_missing_chronology_events.py",
         "scripts/make_v99_wire_maturation_phase.py",
         "scripts/polish_v105_editorial.py",
@@ -2878,6 +2922,8 @@
       "count": 3,
       "status": "structural",
       "readBy": [
+        "observatoire-recherche.html",
+        "observatoire-recherche.js",
         "scripts/preflight_candidate_patches.py"
       ],
       "vocabulary": null,
@@ -2900,21 +2946,6 @@
         "scripts/preflight_candidate_patches.py",
         "scripts/verif_doublons.py"
       ],
-      "vocabulary": null,
-      "derivedFrom": null,
-      "notes": ""
-    },
-    {
-      "key": "fixDeployment",
-      "id": "d6c0f4932a5328ca8fd2a12fd9204bb7",
-      "valueType": "TEXT",
-      "language": "en",
-      "domain": [
-        "CrisisEvent"
-      ],
-      "count": 3,
-      "status": "editorial",
-      "readBy": [],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": ""
@@ -3100,21 +3131,6 @@
       "notes": ""
     },
     {
-      "key": "activationMechanism",
-      "id": "54207780a7897f2a3501c3132cbd1f4c",
-      "valueType": "TEXT",
-      "language": "fr",
-      "domain": [
-        "CrisisEvent"
-      ],
-      "count": 2,
-      "status": "editorial",
-      "readBy": [],
-      "vocabulary": null,
-      "derivedFrom": null,
-      "notes": ""
-    },
-    {
       "key": "active",
       "id": "ae5ce91914bfc83078702b88e85e241d",
       "valueType": "TEXT",
@@ -3233,6 +3249,7 @@
       "count": 2,
       "status": "structural",
       "readBy": [
+        "observatoire-recherche.js",
         "scripts/add_statut_ligne.py",
         "scripts/apply-sourcequote-phases.mjs",
         "scripts/audit_graph.py",
@@ -3259,6 +3276,7 @@
       "status": "structural",
       "readBy": [
         "graphe-atelier.html",
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
         "scripts/apply-sourcequote-phases.mjs",
         "scripts/sourcequote-migration/apply.mjs",
@@ -3498,8 +3516,13 @@
       "count": 2,
       "status": "structural",
       "readBy": [
+        "graphe-observatoire-index.js",
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
+        "observatoire-recherche-data.js",
+        "observatoire-recherche.js",
         "scripts/check_graph_consultation.mjs",
+        "scripts/observatoire_research_gate.py",
         "scripts/vitrine_graph_projection.py"
       ],
       "vocabulary": null,
@@ -3536,9 +3559,13 @@
         "crisis-fr.html",
         "crisis.html",
         "graphe-atelier.html",
+        "observatoire-recherche-data.js",
+        "observatoire-recherche.html",
+        "observatoire-recherche.js",
         "scripts/add_statut_ligne.py",
         "scripts/apply-sourcequote-phases.mjs",
-        "scripts/match_chronology_events.py"
+        "scripts/match_chronology_events.py",
+        "scripts/observatoire_research_gate.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,
@@ -3631,8 +3658,10 @@
         "Concept"
       ],
       "count": 2,
-      "status": "editorial",
-      "readBy": [],
+      "status": "structural",
+      "readBy": [
+        "observatoire-recherche.js"
+      ],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": ""
@@ -3735,6 +3764,21 @@
       "language": "fr",
       "domain": [
         "Concept"
+      ],
+      "count": 1,
+      "status": "editorial",
+      "readBy": [],
+      "vocabulary": null,
+      "derivedFrom": null,
+      "notes": ""
+    },
+    {
+      "key": "activationMechanism",
+      "id": "54207780a7897f2a3501c3132cbd1f4c",
+      "valueType": "TEXT",
+      "language": "fr",
+      "domain": [
+        "CrisisEvent"
       ],
       "count": 1,
       "status": "editorial",
@@ -4509,10 +4553,10 @@
       "notes": ""
     },
     {
-      "key": "firstPublication",
-      "id": "5ad79ca9877d69a8dade1abd95a3d758",
+      "key": "fixDeployment",
+      "id": "d6c0f4932a5328ca8fd2a12fd9204bb7",
       "valueType": "TEXT",
-      "language": "fr",
+      "language": "en",
       "domain": [
         "CrisisEvent"
       ],
@@ -4562,8 +4606,11 @@
         "GovernanceArena"
       ],
       "count": 1,
-      "status": "editorial",
-      "readBy": [],
+      "status": "structural",
+      "readBy": [
+        "observatoire-recherche.js",
+        "scripts/make_v116_apply_documentary_revision.py"
+      ],
       "vocabulary": null,
       "derivedFrom": null,
       "notes": ""
@@ -4654,6 +4701,7 @@
       "count": 1,
       "status": "structural",
       "readBy": [
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
         "story-presets.mjs"
       ],
@@ -5241,9 +5289,12 @@
       "status": "structural",
       "readBy": [
         "graphe-atelier.html",
+        "graphe-observatoire-index.js",
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js",
         "lecteur.html",
         "scripts/check_graph_consultation.mjs",
+        "scripts/observatoire_research_gate.py",
         "scripts/release_vitrine.py",
         "scripts/vitrine_graph_projection.py"
       ],
@@ -5623,6 +5674,7 @@
       "status": "structural",
       "readBy": [
         "graphe-atelier.html",
+        "graphe-observatoire.lecture.js",
         "graphe.lecture.js"
       ],
       "vocabulary": null,
@@ -5747,7 +5799,12 @@
       "readBy": [
         "crisis-fr.html",
         "crisis.html",
-        "graphe.lecture.js"
+        "graphe-observatoire-index.js",
+        "graphe-observatoire.lecture.js",
+        "graphe.lecture.js",
+        "observatoire-recherche-data.js",
+        "observatoire-recherche.js",
+        "scripts/observatoire_research_gate.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,

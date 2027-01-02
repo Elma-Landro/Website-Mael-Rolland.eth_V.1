@@ -1,7 +1,7 @@
 {
  "_comment": "Cles de section par POSITION pour lecteur.html. Genere par scripts/build_section_headings_map.py — ne pas editer a la main ; regenerer apres tout changement des titres de assets/MD/ ou des section_key du graphe.",
  "generated_by": "scripts/build_section_headings_map.py",
- "source_graph": "grc20-these-mael-rolland-v115.json",
+ "source_graph": "grc20-these-mael-rolland-v116.json",
  "files": {
   "00_introduction.md": {
    "chapter": "intro",

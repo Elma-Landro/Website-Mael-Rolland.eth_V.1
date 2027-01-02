@@ -12,7 +12,7 @@ const { createGrapheState, GrapheHelpers: { escHtml }, GraphePanelRender,
   createGrapheUiPanel, GrapheCitations, GrapheStoryHelpers } = window;
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
 const State = createGrapheState();
-State.load(read('grc20-these-mael-rolland-v115.json'));
+State.load(read('grc20-these-mael-rolland-v116.json'));
 const { buildPanelBodyHtml } = createGrapheUiPanel({ State, GraphePanelRender, escHtml, TYPE_COLORS: {} });
 const { regularAttrs } = GraphePanelRender.splitPanelAttributes({
   n: { value: 0 }, b: { value: false }, empty: null, empty2: { value: null },
@@ -33,13 +33,13 @@ for (const entity of State.data.entities) {
     links++;
   }
 }
-assert.equal(links, 564);
+assert.equal(links, 566);
 const anchors = read('narrative-anchors.json').anchors;
 for (const a of anchors) {
   assert.equal(a.quoteText, State.maps.entities[a.sourceQuoteId].attributes.quoteText.value);
 }
 const located = anchors.filter(a => GrapheCitations.printedPage(a.sourceQuoteId));
-assert.equal(located.length, 52);
+assert.equal(located.length, 57);
 assert.equal(GrapheCitations.printedPage(anchors.find(a => a.id === 'anchor-fb610652').sourceQuoteId), 335);
 assert.equal(GrapheCitations.printedPage(anchors.find(a => a.id === 'anchor-7c595e5b').sourceQuoteId), null);
 const steps = STORY_PRESETS.stories.flatMap(story => story.steps);

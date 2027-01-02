@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Matrice de recherche des repères documentaires de la thèse de Maël Rolland, selon les huit domaines de développement infrastructurel. Travail en cours.">
+  <link rel="icon" href="favicon_32x32.png">
+  <title>Observatoire des événements · Repères documentaires · Maël Rolland</title>
+  <link rel="preload" as="style" href="observatoire-recherche.css">
+  <link rel="stylesheet" href="observatoire-recherche.css">
+  <script defer src="observatoire-recherche-data.js"></script>
+  <script defer src="observatoire-recherche.js"></script>
+</head>
+<body>
+  <a class="skip" href="#filtres">Aller à la sélection</a>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <nav class="crumbs" aria-label="Navigation">
+        <a href="index-fr.html">Accueil</a><span aria-hidden="true">/</span>
+        <a href="these-fr.html">Thèse</a><span aria-hidden="true">/</span><span>Observatoire</span>
+      </nav>
+      <button id="theme" class="theme-switch" type="button" aria-pressed="false">Thème sombre</button>
+    </div>
+    <div class="page-width intro">
+      <p class="private-badge"><span aria-hidden="true">◈</span> WORKING PAPER · TRAVAIL EN COURS</p>
+      <h1>Observatoire des événements</h1>
+      <p class="lead">Les huit domaines de développement infrastructurel, leurs temporalités et leurs articulations.</p>
+      <p><a href="observatoire-fr.html">← Sélection de 18 repères</a> · <a href="observatoire.html" lang="en" hreflang="en">English selection</a></p>
+      <details class="method">
+        <summary>À propos de l'observatoire</summary>
+        <p>Cette vue de travail s'appuie sur le catalogue d'événements et la thèse déposée. Elle ne constitue pas un inventaire exhaustif ni une mesure de fréquence historique. La date retenue dépend de l'acte décrit ; une annonce, une activation et un usage peuvent être distincts.</p>
+        <p>Un même acte peut relever de plusieurs des huit domaines de la thèse (p. 87–88). Chaque paire événement–domaine compte une fois ; le total compte les fiches distinctes, après les rapprochements documentés. Les relations du graphe donnent à voir les articulations qui ne se réduisent pas à ces appartenances.</p>
+        <p>La matrice et la chronologie présentent le même sous-ensemble de repères documentaires datés. Le périmètre couvre les repères datés de 2008 à 2020. Seuls les repères documentaires retenus sont représentés ici ; les autres entrées du catalogue de travail ne sont pas incluses.</p>
+      </details>
+    </div>
+  </header>
+  <main class="page-width">
+    <section class="filter-panel" id="filtres" aria-labelledby="titre-filtres">
+      <div class="section-title"><h2 id="titre-filtres">Explorer</h2><button id="reset" type="button" class="quiet">Réinitialiser</button></div>
+      <div class="quick-filters">
+        <label class="search">Recherche<input id="search" type="search" autocomplete="off" placeholder="Titre, page ou date…"></label>
+        <label>Réseau<select id="system"></select></label>
+        <label>Année<select id="year"></select></label>
+        <label>Domaine<select id="domain"></select></label>
+      </div>
+      <details class="filter-details"><summary>Autres critères</summary>
+        <div class="filters">
+          <label>Arène<select id="arena"></select></label>
+          <label>Nature<select id="nature"></select></label>
+          <label>Type d’acte<select id="act"></select></label>
+          <label>Phase<select id="phase"></select></label>
+          <label class="check" hidden><input id="outside" type="checkbox"> Inclure les repères hors 2008–2020</label>
+        </div>
+      </details>
+      <div id="active-cell" class="active-cell" hidden><span id="active-cell-label"></span><button id="clear-cell" type="button" class="quiet">Retirer ce filtre</button></div>
+    </section>
+    <nav class="view-tabs" aria-label="Modes de consultation">
+      <button type="button" data-view="matrices" aria-pressed="true" aria-controls="matrices">Matrice</button>
+      <button type="button" data-view="timeline" aria-pressed="false" aria-controls="timeline">Chronologie</button>
+    </nav>
+    <div id="selection-count" class="selection-count" role="status" aria-live="polite"></div>
+
+    <section id="matrices" aria-labelledby="titre-matrice">
+      <div class="section-title"><h2 id="titre-matrice">Années et domaines</h2><label class="group-by">Comparer par <select id="group-by"><option value="year">Année</option><option value="system">Réseau</option><option value="arena">Arène</option><option value="nature">Nature</option><option value="phase">Phase</option><option value="act">Type d’acte</option></select></label></div>
+      <p class="note matrix-intro">Touchez une case pour explorer ses événements.</p>
+      <p id="matrix-coverage" class="coverage-line"></p>
+      <div id="matrix-wrap" class="matrix-wrap" tabindex="0" aria-label="Matrice comparative">
+        <table id="matrix"></table>
+      </div>
+      <div id="domain-legend"></div>
+      <p id="matrix-note" class="note"></p>
+      <p id="matrix-hold" class="note" hidden></p>
+    </section>
+
+    <section id="timeline" aria-labelledby="titre-chrono" hidden>
+      <div class="section-title"><h2 id="titre-chrono">Chronologie</h2><label class="order">Ordre
+        <select id="order"><option value="asc">Anciennes d’abord</option><option value="desc">Récentes d’abord</option></select>
+      </label></div>
+      <div class="chronogram" id="histogram" aria-label="Répartition des fiches de la sélection par année"></div>
+      <p class="note">Cliquer une année pour la retrouver. Chaque fiche est rattachée à l’année de début de l’acte décrit.</p>
+      <div id="events" class="events"></div>
+      <div id="pager" class="pager"></div>
+    </section>
+  </main>
+  <footer class="page-width">
+    <span>Observatoire de la thèse · Maël Rolland</span>
+    <a href="graphe-observatoire.html">Graphe de recherche</a><a href="lecteur.html?lang=fr">Lecteur de thèse</a>
+  </footer>
+  <noscript><p class="page-width">L'Observatoire interactif nécessite JavaScript local.</p></noscript>
+</body>
+</html>

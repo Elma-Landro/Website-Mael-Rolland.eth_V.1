@@ -1,0 +1,5560 @@
+{
+  "format": "grc20-v116-documentary-delta-v1",
+  "source_sha256": "eac0d62a7c0b0ced2672b20c83317335a1d0670dd9295e1dac53a88d1fd4de43",
+  "target_sha256": "9752bcea40ab1c420b2cebd0c1438eede1bfd1fbf9e0633fdb59cccba0011472",
+  "space_updates": {
+    "note": {
+      "before": "V115 — 1 libelle corrige, et rien d autre. La fiche 7f0f9cc4 attribuait l item Favier 2021 au blog « La voie du Bitcoin » alors que l unique entree Favier 2021 de la bibliographie (assets/MD/07_bibliographie.md:472) donne un podcast parlonsbitcoin.com ; « La voie du Bitcoin » est l editeur de l entree :474 (Tulipes), qui a sa propre fiche b84f59ac. L identite de l oeuvre n etait pas en cause, seul son support. Applique apres arbitrage de l auteur du 2026-08-11 (forme A). Les 20 libelles denormalises des cartes d ancrage sont corrigés dans le meme lot par substitution ciblee : aucun chemin de generation ne rafraichit ce champ. Aucune entite creee, aucune relation, aucun authored, aucun attribut, aucun type, aucune fusion, aucune SourceQuote. Voir docs/audits/grc20-v115-favier-2021-label-application.md. V114 — 4 relations `authored` ajoutees, et rien d autre. Jacques Favier (53525938) vers ses 3 oeuvres e19babe5, b84f59ac et 7f0f9cc4 ; Adli Takkal Bataille (ec901513) vers l ouvrage co-signe e19babe5. Les deux fiches etaient des Person depuis v113 sans lien vers leur propre oeuvre. Chaque paternite est attestee dans assets/MD/07_bibliographie.md (l.472, 474, 476). Applique apres […]",
+      "after": "V116 — corrections documentaires ciblées (Argos/Mnémosyne/Thot/Chronos, 2027-01-02), citations, dates, relations et nomenclature ; voir docs/audits/grc20-v116-revision-documentaire.md. La version v115 et ses opérations historiques restent inchangées."
+    },
+    "version": {
+      "before": "v115",
+      "after": "v116"
+    },
+    "entity_count": {
+      "before": 2293,
+      "after": 2297
+    },
+    "relation_count": {
+      "before": 20211,
+      "after": 20204
+    }
+  },
+  "entity_updates": [
+    {
+      "index": 255,
+      "id": "6b444dfd2cfe4786a214e3edef593d35",
+      "before_sha256": "c6a2cf8c8f90c57158d28ed188d4876cc4de97d65bd65b0f58cbd5dc39098648",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Campagne de vente de DAO Tokens du 30 avril au 28 mai 2016 ; environ 12 millions d’ETH collectés, pour une valorisation proche de 150 millions USD à la clôture. Les jetons sont créés et assignés au versement, la transférabilité intervient à la fin de la campagne.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "types": [
+          "49a98b36b4a94099a4d35ee6ca46f629"
+        ],
+        "attributes": {
+          "slug": {
+            "type": "TEXT",
+            "value": "the-dao-ico",
+            "options": {
+              "language": "en"
+            }
+          },
+          "date": {
+            "type": "TEXT",
+            "value": "2016-04-30",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateEnd": {
+            "type": "TEXT",
+            "value": "2016-05-28",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://bitcointalk.org/index.php?topic=1393209.100 ; https://www.sec.gov/litigation/investreport/34-81207.pdf#page=6",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 257,
+      "id": "e2cdb978bbdd4119aa946a271051a753",
+      "before_sha256": "c5c01765aeaedceb1093bd23c0f7a31d31348c84f368dbaf2c6d5278c1d9d4e2",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Hard fork Ethereum le 20 juillet 2016 au bloc 1920000. Changement irrégulier et ciblé de l’état : transfert des fonds concernés de The DAO vers le contrat de réclamation, sans rollback général des blocs ou transactions. Les opérateurs qui conservent les anciennes règles maintiennent un registre distinct ; la différenciation des UCN précède la stabilisation économique et nominale.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 258,
+      "id": "4d915f21188945fbb8c5b856f1362640",
+      "before_sha256": "637dd167b9bcbf7282a2a6f84bc3de9b0ae57f4a8e5d30fc5955ce17daa54c43",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Processus de sécession d’Ethereum Classic : dépôt annoncé en amont du fork, bifurcation des historiques/UCN le 20 juillet, maintien de nœuds, nouvelles désignations et paires de marchés, recrutement, principes et usages à documenter. Le ticker ETC est adopté le 22 juillet ; ni le ticker ni le fork ne démontrent seuls une monétisation effective.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 579,
+      "id": "f979ff6cc3cd4861b1de30ec72463c7c",
+      "before_sha256": "0078ecded365a6f31b70e0914a3afed1c287081e034fbf901c88694d8ff09dd2",
+      "fields": {
+        "name": "BIP148 — attribution de la proposition UASF (12 mars 2017)",
+        "description": {
+          "type": "TEXT",
+          "value": "Proposition de mécanisme UASF, attribuée le 12 mars 2017. Dans la Chronologie 4, n°32 en bleu, modification proposée comme solution. Distincte de l’échéance conditionnelle du 1er août et de l’activation SegWit au bloc 481824. Le libellé Fake Conf. relève du codage de la frise, pas d’un incident de fausse confirmation ce jour.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 583,
+      "id": "eeece02d7bd2411f94b4cffa2d816367",
+      "before_sha256": "06190378b3f9d3a023ae61a4f34f2dbed7ba7db3cad193c702a8d90deebddc11",
+      "fields": {
+        "name": "Déploiement de BIP34 — dernier bloc v1 (24 mars 2013)",
+        "description": {
+          "type": "TEXT",
+          "value": "Solution protocolaire non numérotée, représentée en bleu dans la chronologie de la thèse (p. 246) : obligation de la hauteur du bloc dans la transaction coinbase. Le 24 mars 2013 correspond au dernier bloc v1 ; ce jalon de déploiement ne constitue pas la crise n°34.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "types": [
+          "8623fe278d21402ea17bc6e5e0110f96"
+        ],
+        "attributes": {
+          "bipId": {
+            "type": "TEXT",
+            "value": "BIP-0034",
+            "options": {
+              "language": "en"
+            }
+          },
+          "date": {
+            "type": "TEXT",
+            "value": "2013-03-24",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "wikiUrl": {
+            "type": "URL",
+            "value": "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#BIP-0034"
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "BIP34 : https://github.com/bitcoin/bips/blob/master/bip-0034.mediawiki ; thèse, p. 246. Dernier bloc v1.",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 585,
+      "id": "d25e5ffe06df4701bfc3755bdc9d1b31",
+      "before_sha256": "ebde14a4d152dc03255ec48b6615ff83b9a0a0ecc27d3368d27e7c00fe3b831d",
+      "fields": {
+        "name": "Bitcoin Core 0.13.1 — publication du code SegWit (27 octobre 2016)",
+        "description": {
+          "type": "TEXT",
+          "value": "Publication de Bitcoin Core 0.13.1, qui contient le code permettant le signalement et la validation SegWit si ce changement est activé. Le changement de règles effectif est ultérieur : bloc 481824 le 24 août 2017. Le 27 octobre apparaît par ailleurs pour une crise distincte CVE-2016-8889 dans la Chronologie 4.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "bipId": {
+            "type": "TEXT",
+            "value": "BIPs 141, 143, 147",
+            "options": {
+              "language": "en"
+            }
+          },
+          "date": {
+            "type": "TEXT",
+            "value": "27/10/2016",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "wikiUrl": {
+            "type": "URL",
+            "value": "https://en.bitcoin.it/wiki/BIP_0141"
+          }
+        }
+      }
+    },
+    {
+      "index": 601,
+      "id": "fb6106526ebd4d8caa5d9eb4ea39e080",
+      "before_sha256": "0568f0eae2c17b87c291a53f762a1122519ba9c156ba3d202b06d573f7d7b4e4",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Notre approche montre que, au-delà d’une gouvernance par l’infrastructure, la gouvernance sur l’infrastructure des CM est conflictuelle et polycentrique, révélant l’hétérogénéité des représentations au sein des communautés de coiners* et la manière dont les propriétés des CM sont renégociées.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Conclusion générale",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Conclusion générale > De l’acéphalisme apolitique des CM à l’épreuve d’une sociologie des crises",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "335",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 604,
+      "id": "f53402db59184c11bb7a2e8ff43cc1f4",
+      "before_sha256": "62b38416ae9e08110adc60efcb97d60c8596553c9bbef69bfae3b244ccfc0377",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "le consensus social (espace de la discrétion) prime toujours face aux c odes irrespectueux de l’esprit communautaire (espace de la règle).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Résumé (front matter / abstract)",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Résumé > Mots clés / thèse (règle vs discrétion)",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "4",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 605,
+      "id": "8b341a25361d4682b55d3dd8b4c68bcd",
+      "before_sha256": "612533c184628ca856b9de92d2ed4e876e566969c0447d41f2e4795fd861dbbe",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "une gouvernance de crise à deux volets : de huis clos , routinièr e à consensus local , ou publique , conflictuelle et à consensus global .",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Résumé (front matter / abstract)",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Résumé > Typologie des crises & gouvernance de crise",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "4",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 606,
+      "id": "62b6a07afc6d45b694b2a75cd18545f2",
+      "before_sha256": "a19281061c5755a01899faceff9001a04be705c4e729c12f1a6b419fc931d81e",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "chacun des choix techniques est une cristallisation de compromis sociopolitiques.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre I > I.2 Quand le “monde redéfinit” Bitcoin de manière carnavalesque",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "84",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 607,
+      "id": "a5278302a3b54db891aa5d8b546b0459",
+      "before_sha256": "f56de077e0612e411b69cef004be30c4bdeea14b277e5cebe488ded8d3b01556",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "le bogue CVE 2018 #17144 pour Bitcoin et la crise ouverte par l'attaque de « The DAO »",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Introduction générale",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Introduction générale > Construction du terrain > Choix des crises étudiées",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "33",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 608,
+      "id": "c6fadcf486a54b64ad07f6652e49fb53",
+      "before_sha256": "6d66c19aaeaef7b5430696257b0ea426274ea5461b493919e4e1a258f50976a1",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Les CM représentent une épreuve d’explicitation de la monnaie",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre II",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre II > II.1.2 Les CM comme épreuve d’explicitation de l’argent",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "49",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 632,
+      "id": "0b39eebac0c94fc7a2f210e800a6ac59",
+      "before_sha256": "dbc94ee9b4c1da0a17e950ecda58c65b5f25ab1290320ae61f9c004f7fd2dc5e",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "le processus de découverte et de divulgation a permis une résolution silencieuse et confidentielle, grâce à un travail « off chain* » coordonné par une poignée d’acteurs de confiance.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre III",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre III > III.1 Crise Bitcoin CVE 2018 17144 : d’une crise à de nombreuses autres…",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "224",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 633,
+      "id": "c54092da200441519f388c649307c386",
+      "before_sha256": "3ef0ace08f0e367f813c99820985ec18c2b82eb92484392ac86a0f98cd00d061",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "cette vulnérabilité ne sera pas « activée », ni par exploitation volontaire, ni par occurrence fortuite",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre III",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre III > III.1 Crise Bitcoin CVE 2018 17144 : d’une crise à de nombreuses autres…",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "224",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 634,
+      "id": "acb5bee92b384b1eadda87025039abd7",
+      "before_sha256": "53d837c29efcd962f51595cf63d00759f15e2d7bd24611ac8e18cfefc760209f",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "il s’engage dans une « divulgation responsable » : il limite l’accès à cette information cruciale à un petit nombre d’acteurs reconnus",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre III",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre III > III.1.1 Présentation périodisée > D’un déclenchement confidentiel par « divulgation responsable »",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "233",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 635,
+      "id": "7e848d1ec0cc48b99712469d666395bf",
+      "before_sha256": "5f7d77519ff35ea0a7e14a0a2e984b35b7cd46168f17195e2143bc69bb197cf6",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "l’exploitation est considérée comme maligne, relevant de chapeau noir (ou « Black Hat ») ; dans le cas inverse, la qualification de chapeau blanc (ou « White Hat ») est retenue",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre III",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre III > III.1.1 Présentation périodisée > D’un déclenchement confidentiel par « divulgation responsable »",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "233",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 639,
+      "id": "0e566bb4f5184257a66c5b005b25c3b0",
+      "before_sha256": "c2e54c247976aa672e2dd9ad67532a74c6a1f6aaabf88587b38d89096de9fcab",
+      "fields": {
+        "name": "Moratorium — draft (Sirer, Mark & Zamfir, 26 mai 2016)",
+        "description": {
+          "type": "TEXT",
+          "value": "Draft de recherche référencé au 26 mai dans le dépôt, identifiant des problèmes de design et d’incitations du vote de The DAO ; billet public cité par la SEC le 27 mai. URL du draft tirée de la bibliographie ; consultation directe non obtenue.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "url": {
+            "type": "TEXT",
+            "value": "https://docs.google.com/document/d/10kTyCmGPhvZy94F7VWyS-dQ4lsBacR2dUgGTtV98C40/edit",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "en",
+            "options": {
+              "language": "en"
+            }
+          },
+          "evidenceStatus": {
+            "type": "TEXT",
+            "value": "confirmed_in_pdf",
+            "options": {
+              "language": "en"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre III, III.3.1, p.299",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 651,
+      "id": "d47c813a4d0c424cb80422ff6e6109f9",
+      "before_sha256": "951d462e76a5cb01c88c9bfa65e73609d422fd9d622703dd96d8bc9f3351f935",
+      "fields": {
+        "name": "Sphère d’usage réelle et financière"
+      }
+    },
+    {
+      "index": 652,
+      "id": "55b5215088664257819b56a918ec67fd",
+      "before_sha256": "e51334d6e4ce2c7f5c38a5def1c9ca951ca89f8be591179678ca9565d8fc6ef4",
+      "fields": {
+        "name": "Portefeuilles et paiements"
+      }
+    },
+    {
+      "index": 654,
+      "id": "3960e7b3294c4364bca1b046734ef886",
+      "before_sha256": "7e5e0d22548b67408ee5f74901d0b77766c4ec8c8d71692ba51cbfe28cf578a9",
+      "fields": {
+        "name": "Conformité aux réglementations nationales"
+      }
+    },
+    {
+      "index": 655,
+      "id": "3b17f5b612b54376963e5aa7fe13fff8",
+      "before_sha256": "205c8b8f0b268fd1caa0322b7ba0d9a6276b599ddcca64bdcaaa9f8a07a968cf",
+      "fields": {
+        "name": "Protocole Bitcoin"
+      }
+    },
+    {
+      "index": 656,
+      "id": "bb565b2132f5430eac529b953711be41",
+      "before_sha256": "0dea1b1ff89842182890c749b95ad21f2a4d8d643659bd109bb9767bb4bcc43b",
+      "fields": {
+        "name": "Altcoins"
+      }
+    },
+    {
+      "index": 657,
+      "id": "273dcf0b4f784d78afc99c800c4a3be6",
+      "before_sha256": "37fa47901843e45ee12ab5794e76976d046bb861ddf79113d009391451e4da82",
+      "fields": {
+        "name": "Autres",
+        "attributes": {
+          "source": {
+            "type": "TEXT",
+            "value": "Chapitre I, section I.2",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Domaine (viii) « autres » (violet), pour des éléments plus événementiels, non couverts par les domaines précédents (thèse, p.87).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "color": {
+            "type": "TEXT",
+            "value": "violet",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "fromRauchs": {
+            "type": "CHECKBOX",
+            "value": false
+          },
+          "taxonomyOrigin": {
+            "type": "TEXT",
+            "value": "originalContribution",
+            "options": {}
+          }
+        }
+      }
+    },
+    {
+      "index": 687,
+      "id": "78dda096c4364121988bd3fb9757c53e",
+      "before_sha256": "b406ecdf1e6bd464404f93de1d9577ab0fdda5602895210e42e51d4aee395969",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "WikiLeaks annonce le 14 juin 2011 UTC l’acceptation des dons en bitcoins, acte distinct de la controverse de décembre 2010.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre I, section I.2",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "WikiLeaks annonce le 14 juin 2011 UTC l’acceptation des dons en bitcoins, acte distinct de la controverse de décembre 2010.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "date": {
+            "type": "TEXT",
+            "value": "2011-06-14",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://bitcoin-institute.org/entries/tweets/wikileaks/2011-06-14-accepts-bitcoin/ ; https://bitcointalk.org/index.php?topic=2216.msg29280 ; https://publications.banque-france.fr/sites/default/files/medias/documents/focus-10_2013-12-05_fr.pdf#page=4",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 692,
+      "id": "c80f819dcb99461daccbd6220853d816",
+      "before_sha256": "b15bbdd206ef1f0be36146adbf9f311b574ca2d2e395a8eca1219247e4732173",
+      "fields": {
+        "name": "Quote — Spécialisation GPU du minage — p.104",
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait de la thèse p.104, relatif à la spécialisation du minage GPU, sans datation du premier emploi.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Une carte graphique, dédiées à l’origine aux jeux vidéo, dispose d’une puissance GPU déjà bien supérieure en termes de Hash* par seconde. Alors plusieurs GPU reliées à une même machine...",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "104",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre I, section I.2",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          },
+          "evidenceStatus": {
+            "type": "TEXT",
+            "value": "PAGE_CONFIRMED",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 743,
+      "id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
+      "before_sha256": "b355b63bb2f8a93dbf539b71b5b86f23e865901f16f2845a243d79f9e68fd33c",
+      "fields": {
+        "name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
+        "description": {
+          "type": "TEXT",
+          "value": "Le 11 juin 2010 Gavin Andresen annonce son service de distribution gratuite de bitcoins à raison de 5 BTC par visiteur au démarrage (et non 50).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre I, section I.2",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "date": {
+            "type": "TEXT",
+            "value": "2010-06-11",
+            "options": {
+              "language": "en"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Le 11 juin 2010 Gavin Andresen annonce son service de distribution gratuite de bitcoins à raison de 5 BTC par visiteur au démarrage (et non 50).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://bitcointalk.org/index.php?topic=183.0 ; https://news.bitcoin.com/bitcoin-history-part-3-turning-on-the-faucet/",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 771,
+      "id": "92481a368bd24325a8990decb62e666b",
+      "before_sha256": "85edc6a5b927bba528d0b00684a27c752a967fc8f756933872c18f1f05556a21",
+      "fields": {
+        "name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
+        "description": {
+          "type": "TEXT",
+          "value": "Enregistrement du nom de domaine bitcoin.org le 18 août 2008.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2008-08-18",
+            "options": {
+              "language": "en"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://bitcoin.org/en/posts/ten-year-anniversary",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateAuthority": {
+            "type": "TEXT",
+            "value": "EXTERNAL_VERIFICATION",
+            "options": {
+              "language": "en"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Enregistrement du nom de domaine bitcoin.org le 18 août 2008.",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 774,
+      "id": "6c92b4f54bb54499b7e2d2c0625fccf7",
+      "before_sha256": "8a08bdd202fd9838295d5f72b9276775163df7e8f47e11a4c74e854766e2e419",
+      "fields": {
+        "name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
+        "description": {
+          "type": "TEXT",
+          "value": "Annonce de la première version du logiciel Bitcoin sur la liste cryptography le 8 janvier 2009.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2009-01-08",
+            "options": {
+              "language": "en"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://www.metzdowd.com/pipermail/cryptography/2009-January/014994.html",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateAuthority": {
+            "type": "TEXT",
+            "value": "EXTERNAL_VERIFICATION",
+            "options": {
+              "language": "en"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Annonce de la première version du logiciel Bitcoin sur la liste cryptography le 8 janvier 2009.",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 782,
+      "id": "09d15bd8d03c4fa38ecbd33cf5862f9b",
+      "before_sha256": "1f0250b00ba615f18c2ff62a132affff944f9f5462b0e709ff54d5b7d9228312",
+      "fields": {
+        "name": "InfrastructureEvent — Échange de 10 000 BTC contre deux pizzas",
+        "description": {
+          "type": "TEXT",
+          "value": "Annonce le 22 mai 2010 de la réalisation de l’échange de 10 000 BTC contre deux pizzas ; offre initiale publiée le 18 mai.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2010-05-22",
+            "options": {
+              "language": "en"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://bitcointalk.org/index.php?topic=137.0 ; https://bitcointalk.org/index.php?topic=137.msg1195#msg1195",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateAuthority": {
+            "type": "TEXT",
+            "value": "EXTERNAL_VERIFICATION",
+            "options": {
+              "language": "en"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Annonce le 22 mai 2010 de la réalisation de l’échange de 10 000 BTC contre deux pizzas ; offre initiale publiée le 18 mai.",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 789,
+      "id": "e2c89bd57671472cb2f471d04c34bf76",
+      "before_sha256": "6d8b6d41736befc38c1287e58a44383b8fc6e678695bdf45a313f048184a4570",
+      "fields": {
+        "name": "InfrastructureEvent — Correction du bogue d’inflation Bitcoin (15 août 2010)",
+        "description": {
+          "type": "TEXT",
+          "value": "Correctif Bitcoin 0.3.10 publié le 15 août 2010 pour le bogue d’inflation (CVE-2010-5139), distinct de l’incident et de la vulnérabilité de juillet.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2010-08-15",
+            "options": {
+              "language": "en"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://bitcointalk.org/index.php?topic=827.0 ; https://github.com/bitcoin/bitcoin/commit/d4c6b90ca3f9b47adb1b2724a0c3514f80635c84",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateAuthority": {
+            "type": "TEXT",
+            "value": "EXTERNAL_VERIFICATION",
+            "options": {
+              "language": "en"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Correctif Bitcoin 0.3.10 publié le 15 août 2010 pour le bogue d’inflation (CVE-2010-5139), distinct de l’incident et de la vulnérabilité de juillet.",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 832,
+      "id": "4f57a750014849e6b8676b66ef2aadd2",
+      "before_sha256": "41b7d1e80390ad97f6ac4d33509132e86c245c1a07600f0cb528cb1d292dac4d",
+      "fields": {
+        "name": "InfrastructureEvent — Flash crash Mt. Gox à 0,01 $ (juin 2011)",
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2011-06-19",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Flash crash sur Mt. Gox le 19 juin 2011 UTC (20 juin au Japon) : un compte compromis provoque une vente massive et le cours chute jusqu’à 0,01 $. Épisode distinct des incidents ultérieurs de Mt. Gox.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://bitcointalk.org/index.php?topic=24727.0 ; https://bitcointalk.org/index.php?topic=20250.0 ; https://news.bitcoin.com/bitcoin-history-part-16-the-first-mt-gox-hack/ ; https://news.bitcoin.com/bitcoin-history-part-17-that-time-mt-gox-destroyed-2609-btc/ ; https://blog.bitmex.com/the-june-2011-flash-crash-to-0-01/",
+            "options": {
+              "language": "fr"
+            }
+          }
+        },
+        "description": {
+          "type": "TEXT",
+          "value": "Flash crash sur Mt. Gox le 19 juin 2011 UTC (20 juin au Japon) : un compte compromis provoque une vente massive et le cours chute jusqu’à 0,01 $. Épisode distinct des incidents ultérieurs de Mt. Gox.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 873,
+      "id": "28ed228eed8c48fab1e63d381096e357",
+      "before_sha256": "c462188d9b2f279421b5d761d032124c9a6a793363808a31c95119cf0c196c55",
+      "fields": {
+        "name": "InfrastructureEvent — Dark Wallet : alpha publique (1er mai 2014)",
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2014-05-01",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Mise à disposition de la version alpha de Dark Wallet le 1er mai 2014, distincte de la campagne de financement de 2013.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://github.com/darkwallet/darkwallet/releases/tag/0.1.0",
+            "options": {
+              "language": "fr"
+            }
+          }
+        },
+        "description": {
+          "type": "TEXT",
+          "value": "Mise à disposition de la version alpha de Dark Wallet le 1er mai 2014, distincte de la campagne de financement de 2013.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 924,
+      "id": "318b090059f34be4b52d389f0b38c3a7",
+      "before_sha256": "d9c07689bc287435d297f4f3e2fda834789732a969d96127ddec0dec06da84b7",
+      "fields": {
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2017-08-01",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Schisme protocolaire issu du scaling debate : majorite conserve Bitcoin (SegWit), minorite forke pour Bitcoin Cash (BCH). Evenement majeur de gouvernance (Chap. III).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          }
+        },
+        "description": {
+          "type": "TEXT",
+          "value": "Fork contentieux BTC/BCH le 1er août 2017 ; dernier bloc commun 478558, deux blocs 478559. Historiques et UCN se distinguent au niveau des règles et des nœuds ; marchés, dénominations, capacités de transfert, maintenance et usages sont des dimensions ultérieures et distinctes à documenter.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 926,
+      "id": "7cda4562e3ee4e9c8bf969bdf639994a",
+      "before_sha256": "14dad1a9561f2fa1c24271ce00eb88747c02d7957d2072fcdceb48ea901dfe80",
+      "fields": {
+        "name": "InfrastructureEvent — Annonce de levée de fonds Coinbase Series C 75 M USD",
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2015-01-20",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Annonce par Coinbase de la levée de 75 millions USD (Series C), le 20 janvier 2015, sur le blog officiel ; exemple de financement et de croissance de l’écosystème. Distinct des jalons de nombre d’utilisateurs et de la création de Coinbase.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://www.coinbase.com/blog/coinbase-raises-usd75m-from-dfj-growth-usaa-nyse-and-more",
+            "options": {
+              "language": "fr"
+            }
+          }
+        },
+        "description": {
+          "type": "TEXT",
+          "value": "Annonce par Coinbase de la levée de 75 millions USD (Series C), le 20 janvier 2015, sur le blog officiel ; exemple de financement et de croissance de l’écosystème. Distinct des jalons de nombre d’utilisateurs et de la création de Coinbase.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 1002,
+      "id": "644be87209214927af0a4ffb959df6d8",
+      "before_sha256": "fc05fa96cf40bfe307dc526bfa08e357cfe890f9294b943298fbebe9e0195ebd",
+      "fields": {
+        "name": "InfrastructureEvent — Publication de Bitcoin 0.3.22 (frais minimums de relais)",
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2011-06-05",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Bitcoin 0.3.22 est publié le 5 juin 2011, avec modification des frais minimums de relais ; politique logicielle de relais, distincte d’une règle universelle de consensus.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://github.com/bitcoin/bitcoin/commit/2bfda1be11a079f7b468c79d79a91ddb30369557 ; https://github.com/bitcoin/bitcoin/commit/3d962315f24961e9bc9bc198a6773ba41d92a90d ; https://bitcoin.org/en/release/v0.3.22",
+            "options": {
+              "language": "fr"
+            }
+          }
+        },
+        "description": {
+          "type": "TEXT",
+          "value": "Bitcoin 0.3.22 est publié le 5 juin 2011, avec modification des frais minimums de relais ; politique logicielle de relais, distincte d’une règle universelle de consensus.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 1022,
+      "id": "a8d6adc75f72408bb3b4159bb3fb91c3",
+      "before_sha256": "6d2cb96226ecb1b8886cb0b05d75f073e09f0b571840822e945847a46e6e0046",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "une offre du marché libre pour payer la rareté de l'espace de bloc",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "source": {
+            "type": "TEXT",
+            "value": "Keir 2022",
+            "options": {}
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "108",
+            "options": {}
+          },
+          "evidenceStatus": {
+            "type": "TEXT",
+            "value": "direct quote",
+            "options": {}
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {}
+          }
+        }
+      }
+    },
+    {
+      "index": 1051,
+      "id": "0e639d8466ab452e9dd430e671e4bf0d",
+      "before_sha256": "1857b9b70d6b0d18e47744319ee19767653cdcb60e0b40852ebceaef6dba04b4",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "processus de sélection naturelle des monnaies [...] que propose Hayek dans The Denationalization of money",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "source": {
+            "type": "TEXT",
+            "value": "Dréan 2013",
+            "options": {}
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "110",
+            "options": {}
+          },
+          "evidenceStatus": {
+            "type": "TEXT",
+            "value": "direct quote",
+            "options": {}
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {}
+          }
+        }
+      }
+    },
+    {
+      "index": 1110,
+      "id": "cc93220d19dd4c33b995e331a587ec75",
+      "before_sha256": "22455cdf908688f2cc227be0062138d62dd8e7389671ac26632da6bcf2447719",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "créer un réseau entièrement nouveau de monnaies, de marchandises et de titres au-dessus du Bitcoin lui-même",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "source": {
+            "type": "TEXT",
+            "value": "Willett 2012, p. 1",
+            "options": {}
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "118",
+            "options": {}
+          },
+          "evidenceStatus": {
+            "type": "TEXT",
+            "value": "direct quote",
+            "options": {}
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {}
+          }
+        }
+      }
+    },
+    {
+      "index": 1148,
+      "id": "f535babd17f4456bae93f6e02cb93337",
+      "before_sha256": "d19cff28a130f91fb2c83549b22e35a668a083481c74a5e38685cc5dd938053a",
+      "fields": {
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2017-05-23",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Accord initié par Barry Silbert (DCG, mai 2017) : 58 entreprises dans 22 pays, 83,28% du hashrate, 5,1 milliards USD de volume mensuel. Propose SegWit2X : activation de SegWit + augmentation des blocs à 2 Mo. Échoue car signataires sans mandat communautaire. La communauté Bitcoin rejette l'augmentation des blocs et valide SegWit seul.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre II",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 1149,
+      "id": "9aac15db0a154d50855a24fca026aab4",
+      "before_sha256": "fc445e2625f7e095215dbe47eb5e1cef7324a8a387d76592357f5ff7d6c2d55a",
+      "fields": {
+        "name": "InfrastructureEvent — Échéance conditionnelle UASF (1er août 2017)",
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2017-08-01",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "description": {
+            "type": "TEXT",
+            "value": "Échéance conditionnelle UASF le 1er août 2017 ; activation SegWit au bloc 481824 le 24 août, distincte de la scission BTC/BCH le 1er août.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre II",
+            "options": {
+              "language": "fr"
+            }
+          }
+        },
+        "description": {
+          "type": "TEXT",
+          "value": "Le 1er août est l’échéance de prise d’effet conditionnelle du BIP148, distincte du bloc d’activation des règles SegWit le 24 août. Le jeu des propositions et signalisations (BIP91, BIP148, BIP141) et des acteurs constitue le processus de décision ; aucune causalité exclusive n’est déduite.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 1373,
+      "id": "fcddab6ea50c4380a94c2d5dc8b00480",
+      "before_sha256": "d1d5d12b043af2d8f197cf87def0ba3246bc704663314514614181eeff2a2e35",
+      "fields": {
+        "name": "InfrastructureEvent — BitGo lève 12 millions $ (juin 2014)",
+        "attributes": {
+          "description": {
+            "type": "TEXT",
+            "value": "Annonce de la levée de 12 millions USD de BitGo le 16 juin 2014 ; service de portefeuille multisignature.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "date": {
+            "type": "TEXT",
+            "value": "2014-06-16",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://medium.com/redpoint-ventures/redpoint-backs-bitgo-9e94faede0e9 ; https://techcrunch.com/2014/06/16/bitgo-raises-12m-led-by-redpoint-for-multi-signature-bitcoin-wallets-services/",
+            "options": {
+              "language": "fr"
+            }
+          }
+        },
+        "description": {
+          "type": "TEXT",
+          "value": "Annonce de la levée de 12 millions USD de BitGo le 16 juin 2014 ; service de portefeuille multisignature.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 1376,
+      "id": "544943d3d87a4c898c5e706622b2df97",
+      "before_sha256": "5073e08748105a9616b3fcfd1e3f195b419312e858491c2729f80e7425b76a1e",
+      "fields": {
+        "name": "InfrastructureEvent — Audition sur les monnaies virtuelles au Sénat français (15 janvier 2014)",
+        "attributes": {
+          "description": {
+            "type": "TEXT",
+            "value": "Audition de la commission des finances du Sénat sur les monnaies virtuelles le 15 janvier 2014, distincte des auditions ultérieures.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "date": {
+            "type": "TEXT",
+            "value": "2014-01-15",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://www.senat.fr/salle-de-presse/communiques-de-presse/presse/cp20140109a.html",
+            "options": {
+              "language": "fr"
+            }
+          }
+        },
+        "description": {
+          "type": "TEXT",
+          "value": "Audition de la commission des finances du Sénat sur les monnaies virtuelles le 15 janvier 2014, distincte des auditions ultérieures.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 1381,
+      "id": "fb4d19f9cec5420fbadd1b074d7872a4",
+      "before_sha256": "63eb1f6e81840989e4fe2fafb2c78a77e0c3b9082c3edc486f37f9985fc00f4a",
+      "fields": {
+        "attributes": {
+          "description": {
+            "type": "TEXT",
+            "value": "Le 8 novembre 2017, les promoteurs annoncent suspendre la hausse de taille des blocs à 2 Mo en invoquant un consensus insuffisant. Il s’agit d’une annonce de suspension, pas preuve d’une causalité exclusive.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "date": {
+            "type": "TEXT",
+            "value": "2017-11-08",
+            "options": {
+              "language": "fr"
+            }
+          }
+        },
+        "description": {
+          "type": "TEXT",
+          "value": "Annonce le 8 novembre 2017 de la suspension du projet de hard fork SegWit2x, faute de consensus suffisant selon les signataires du message.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 1536,
+      "id": "8447170cc50543d3958c39269c4b35b2",
+      "before_sha256": "0d7ed04da8b5f528192a7fe95f3d099e70ff80e7e4f6714929729476a7eaa198",
+      "fields": {
+        "name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
+        "description": {
+          "type": "TEXT",
+          "value": "Kraken / Jon Southurst, annonce reprise le 27 mai 2016 concernant trading des DAO Tokens, avant le fork et distincte de la cotation ETC.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 1759,
+      "id": "eca094bdfcb84c61a7b2a9f6f6d505dc",
+      "before_sha256": "fad8d6c82f1a5b6b48fd2dc22b635da6fca1e1ef75a89cc51b9cd5a3fa773f4d",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Service de distribution gratuite de BTC de Gavin Andresen, annoncé le 11 juin 2010, offrant 5 BTC par visiteur au début.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 1810,
+      "id": "a717370833b048c2b32b4ce3b4bc5e5c",
+      "before_sha256": "467799eb399aae287c765cb144efb6e8d45769d1c9cb5607653e4681c7119522",
+      "fields": {
+        "name": "Quote — Nakamoto 2010g — « nid de frelons » (WikiLeaks)",
+        "description": {
+          "type": "TEXT",
+          "value": "Réaction publique de Nakamoto en décembre 2010 à l'intérêt de WikiLeaks pour Bitcoin, citée et traduite dans la thèse p.92. Source Nakamoto 2010g, message du 11 décembre 2010 ; distincte de l'acceptation ultérieure.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Il aurait été bon d'attirer cette attention dans un autre contexte. WikiLeaks a donné un coup de pied au nid de frelons, et l'essaim se dirige vers nous.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "speaker": {
+            "type": "TEXT",
+            "value": "Satoshi Nakamoto",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "date": {
+            "type": "TEXT",
+            "value": "2010-12",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "context": {
+            "type": "TEXT",
+            "value": "Réponse article PC World sur WikiLeaks",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "92",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 1828,
+      "id": "3097f3ada89146d89f300ae74fb85ada",
+      "before_sha256": "f705e652b92fd495c7075562bc51a31a31181dff171f9150f4dc5ac8836e0ef6",
+      "fields": {
+        "name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
+        "description": {
+          "type": "TEXT",
+          "value": "Ouverture des contrats à terme Bitcoin du CME le 17 décembre 2017 (date de négociation 18 décembre), après celle du CBOE le 10 décembre 2017.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "date": {
+            "type": "TEXT",
+            "value": "2017-12-17",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "institution": {
+            "type": "TEXT",
+            "value": "Chicago Mercantile Exchange",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "instrument": {
+            "type": "TEXT",
+            "value": "futures BTC",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "dateSource": {
+            "type": "TEXT",
+            "value": "https://www.cmegroup.com/notices/ser/2017/12/SER-8051R.html ; https://www.cmegroup.com/media-room/press-releases/2017/12/01/cme-group-self-certifiesbitcoinfuturestolaunchdec18",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 1841,
+      "id": "0c6543e3c0a74af5b0f004d4e44833e7",
+      "before_sha256": "f71f5be8746730e7c98c6025848ada07f2a5f9dea81dee29b468b473ca961120",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Processus de controverse sur la montée en charge et les qualités monétaires de Bitcoin. Intensification en 2015, propositions concurrentes (XT, Classic, Unlimited, SegWit, NYA/SegWit2x), BIP91/BIP148, bifurcation BTC/BCH le 1er août 2017, activation SegWit le 24 août puis suspension annoncée du 2x le 8 novembre. Distinguer concepteurs, mainteneurs, opérateurs de nœuds, mineurs, prestataires de marché et usagers ; pas de décision unique ni de causalité exclusive.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "dateStart": {
+            "type": "TEXT",
+            "value": "2015",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "decisionType": {
+            "type": "TEXT",
+            "value": "soft fork (SegWit) + hard fork contentieux (Bitcoin Cash)",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "governanceMode": {
+            "type": "TEXT",
+            "value": "publique — controverse technologique ouverte, polycentrique par nature (pas de décideur unique)",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 1849,
+      "id": "2cce8c93e3984269bf089e262d3af80d",
+      "before_sha256": "72f4ff9872ace06d1b2910ff9025a091b3889814120f79e920e4620d700763e5",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Expression utilisée dans la section I.2.1 : Bitcoin réalise sa 'première révolution industrielle' quand la compétition PoW passe d'individuelle à collective (constitution de pools de minage). Les mineurs coopèrent pour combiner leur puissance de hachage malgré une cible de difficulté croissante et des capacités concentrées. Source : Sedgwick 2019k.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 1855,
+      "id": "2a326df566e841dfac836f168751c860",
+      "before_sha256": "991e34ed9ca14ea9ca681a1344a9286941e9cbe3549a456438933669f81f01e4",
+      "fields": {
+        "name": "Quote — Sedgwick 2019k : pool de minage « communisme fondamentalement défectueux »",
+        "description": {
+          "type": "TEXT",
+          "value": "Réaction de bitcoiners critiques au minage coopératif, rapportée par Sedgwick 2019k et citée dans le PDF déposé, p.105.",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "une forme de communisme […] fondamentalement défectueux",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "source": {
+            "type": "TEXT",
+            "value": "Sedgwick 2019k",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "105",
+            "options": {
+              "language": "fr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2069,
+      "id": "a16f8f41434e8fa40149fcd90c7027fe",
+      "before_sha256": "303570ec73e221cb4f339d5233389beddeef064fded7ae44b23b5b756dfd5cb6",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 15. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Les monnaies parallèles, notamment les monnaies locales et complémentaires (MLC) avaient déjà produit une critique en actes mais à moindre échelle (Blanc 1998a; Blanc 1998b; Blanc 2009a).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "15",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2070,
+      "id": "763bf40274abc0b741d478dca716634f",
+      "before_sha256": "5933e3b2f241875db8ec7233686c2a72d6ffc88e6d48e83e90a780acb2bd5c20",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 15. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Les monnaies parallèles, notamment les monnaies locales et complémentaires (MLC) avaient déjà produit une critique en actes mais à moindre échelle (Blanc 1998a; Blanc 1998b; Blanc 2009a).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "15",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2073,
+      "id": "1e58bf66cb08d39fde0ae4ada3d0f6a9",
+      "before_sha256": "e887a6d9d3704b9ae506fb7c34afe929b21b48e54f16b6f7a596c38cb00d3320",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2074,
+      "id": "e9724f86737949327c5fde5473eb8702",
+      "before_sha256": "12589cb90102ab8a476a379c5f5033e8871726445cd3fe9c8b54343c789e8ea1",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 16. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Aux privilèges verticaux du système hiérarchique répondent l’horizontalité et l’universalité d’un protocole de communication et d’un réseau* pair-à-pair (P2P) ouvert et accessible à tous. Ce protocole est censé permettre à des machines indifférenciées – les « nœuds* » – via un système de règles et procédures standardisées, de s’entendre sur la validité d’un ensemble de données endogènes* : la possession et la cession d’unités de compte natives (UCN*), les bitcoins de Bitcoin6.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "16",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2075,
+      "id": "85b91c317701a9114835e49d64caaf24",
+      "before_sha256": "54494f35ef5401e987afb82f34ba3b9fa69b2e2d8650ec738c61cfb1f5347bdf",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2076,
+      "id": "5537c17dc091210af97e7859d08cd8f9",
+      "before_sha256": "77ccc86403ad1bbe1cdf9bfc4556ed475fe91e3a610c8ee8f0fce09e12c7e663",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 17. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "La découverte de ces ambitions monétaires, perçues par certains comme un « rêve » et par d’autres comme un « cauchemar » monétaire « libertarien » (De Filippi 2013; Karlstrøm 2014), nous fit sourire à l’époque autant qu’elle nous questionna.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "17",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2077,
+      "id": "5bb01f77d4400a7331d5d14debbd02b2",
+      "before_sha256": "fac7dc2e554437dcc6708113f3c79fd11ccea8c75b38cd8f5d9d5900169a40c0",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2078,
+      "id": "ef36db8a2215dcce1fb94bd7c8efc72c",
+      "before_sha256": "e0f2c5b69099fc46befa167b53a1bc9ad35afd32a233d92de09ba3c7dc1018d3",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2079,
+      "id": "6306b966ecfa4c628301afbba84d28f1",
+      "before_sha256": "e245aafe9c0db94621ca3c48818f20a32943f641aa103784001dade616563f92",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2080,
+      "id": "bc9bd718a6c737f8b5247d1a27e0a11d",
+      "before_sha256": "887e2f59b29fad0edb28ab70fffec7382bdbfffb0771fd89dfe38b1e326fc98a",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2081,
+      "id": "23f75ed7b48222f6792c6eee09d6371d",
+      "before_sha256": "63f26e9d32c03b0b67ea6d05aa7c5baa7205ca6fa55b7c48bb020ac7e4345f01",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2082,
+      "id": "da3fe7ace418a699cdd5643baaf2f51c",
+      "before_sha256": "aa7101e3b645abc17e09301e69847bcb7ae4f0454eed6241f51ee6d7c05b0d38",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2083,
+      "id": "2823a5ac8bc059fb110a0326d3ca0dea",
+      "before_sha256": "00e5e19aa0ff6c1d50a17f2590d75f8b45f4fd61f7b2fdff63b325c90f821734",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2084,
+      "id": "9d0c38bc72a49f0482a1b1ed5dcabb85",
+      "before_sha256": "7ac94e8957cd66bfc3371fe6e2f390c27c3eb35f66e464d8ec8484bbf8b5b5eb",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 19. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Ils y voyaient seulement « Bulle, fraude et trouble » (Krugman 2018) avec un destin prévisible.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "19",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2085,
+      "id": "c06ee39f2ae7c87f9aa4aae26c29c28a",
+      "before_sha256": "b38791b2137796bd7a8c39abc307e1e155db7c0e8190f7112ecc37e7eb7caf28",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 19. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Si les CM ne s’effondraient pas d’elles-mêmes, il fallait les interdire pour protéger le « système monétaire et financier », la société et la planète de tous les dangers qu’elles représentent (Stiglitz 2017; Servet et Dufrêne 2021).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "19",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2086,
+      "id": "edf074ca957bfc5e4dbfec8b0a766e15",
+      "before_sha256": "0e68f16d165b4c4027fcafb5bb4df1461c27997c1ae076727d63860306728730",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 20. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "des travaux ont ainsi étudié les propriétés de Bitcoin et les déterminants de son prix de marché (et d’éventuelles manipulations de cours, Halaburda et Gandal 2014 ; Gandal et al. 2018)",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "20",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2087,
+      "id": "fd603b42d164993bdf522666f83f839d",
+      "before_sha256": "1857f33f763309d5b0a404351b05487e60979f8d9a8db84891f114f1c836e370",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "les risques et les enjeux macroéconomiques des CM (Brito et Castillo 2013).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "20",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2088,
+      "id": "f260b6fe30fb808ad4c71744b5172b5e",
+      "before_sha256": "0fec021be68e91fdeed29486a30b0cb2c2dc29859a9683ee32f098074213b314",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 20. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "les risques et les enjeux macroéconomiques des CM (Brito et Castillo 2013 ; Aglietta, Ponsot et Ould-Ahmed 2014 ; Böhme et al. 2015 ; Raskin et Yermack 2016)",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "20",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2089,
+      "id": "afa3606f3be2c41432ec7e04ead35e71",
+      "before_sha256": "4539719ad13012f69ccdf1c2fc782171407c7a5b0857a950f676be830878c36b",
+      "fields": {
+        "name": "Quote — Pieters 2016",
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "les implications sur les taux de change et l’évitement des contrôles de capitaux (Pieters 2016).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "20",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2090,
+      "id": "56961d650f51d99b30d8bb3216c9de9f",
+      "before_sha256": "26d0c200405c00ec8206f16fc9b9836f1417349b21c42cdba8d6af0e44e676a0",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "les problèmes de l'encadrement légal du Bitcoin et des autres CM, plateformes et pratiques qu'il a inaugurées (Walch 2017).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "20",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2091,
+      "id": "45b2d7f7a41ac3a40bddde6b71f2ac08",
+      "before_sha256": "0f04726c07da8620f1a9e4d509d036a0b29d0f516f6e96ca8577f5c8d4734260",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 20. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Le statut monétaire des CM, revendiqué en concurrence des monnaies traditionnelles, reste discuté, voire contesté, mais est aussi reconnu marginalement par certains travaux (Yermack, 2013 ; Maurer et al, 2013 ; Ali et al, 2013 ; Jeong 2013 ; Böhme et al, 2015 ; Raskin et Yermack, 2016 ; Dodd, 2017).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "20",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2092,
+      "id": "483e745f9c2c127f746d0750843ac9a9",
+      "before_sha256": "8e2f87f952ec22fdae75b109655f4bddd02fea3c319a25c8662dca3148573d4a",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2094,
+      "id": "3d3e6d2f5a57f544e82a62918b6ac714",
+      "before_sha256": "ea2af75ef3dbeb33717984f131ba26d4f69af5147c1a8c9a77248e90fc082c42",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2095,
+      "id": "1037c3fec5ef863dc264e2c602615df1",
+      "before_sha256": "8449acc3161356c9813ff18ab718dff10770f3b1ad792d9bc62f7484ab100036",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 166. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Avec Knapp (1924), nous pensons que se focaliser sur la matérialité de l’objet monnaie relève d’« une grave erreur » et ceux qui le font, comme le « numismate ne [peuvent apprendre grand-chose sur] la monnaie, car [ils n'ont] affaire qu'à son cadavre » (Knapp 1924, p. 1)255.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre II",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "Chapitre II, II.2.2",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "166",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2096,
+      "id": "c6ba05aa7025b825d62b4dab9a484c18",
+      "before_sha256": "97f60dd6ef7b6e6e043d680590787c322e7fc8d45548ec5d96adc82641172853",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2097,
+      "id": "4934a3d82e301437cef436aa053d9c90",
+      "before_sha256": "eea73627337be88b89c891a2e9362f8c54cf5ddcb6af85302a53aeabe2b7bfb2",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2098,
+      "id": "09e251ee7f72840abb5f27bfc2a8980c",
+      "before_sha256": "8b44566e93ad5c06dd669223ba2b202c4ad2e8f678709035cc24741b52255a71",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2099,
+      "id": "8cb926887aa7a241c69310fb4571809b",
+      "before_sha256": "603f8645c152905877d7df1393a44eac743b6ec5e87f89211f0e01a3d9a74f55",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2100,
+      "id": "e658f7abe2b7510dd179b29f43bb3585",
+      "before_sha256": "c92203f2f310b3ec03462d974458374f921d1ce41bceb2b670c32c95bdc5eb98",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2101,
+      "id": "d851c55a3005de233c077ef23ef23184",
+      "before_sha256": "4a1afcc809da641825fe0d0da410417d6655918e9129064e0fcdbd2294a8c3f5",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2102,
+      "id": "161d489f22a7593b5bad0a7a3a1e70d1",
+      "before_sha256": "643787dd029a626bd5b1becb2ff28b0f939d8f4f8e4ecc83ca83ea0316b590ed",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 22. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Accompagnée de prescriptions en termes d'indépendance, de transparence et de crédibilité pour les politiques monétaires et les autorités responsables (Friedman 2008 ; King 1999 ; Feiertag et Margairaz (dir) 2012), cette victoire théorique et pratique, bien que totale dans les esprits17, ne l’est pas totalement les faits.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "22",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2103,
+      "id": "8d39eb33e072ef0a28a0fc07d6f24436",
+      "before_sha256": "a440565711b24aefd67712df86e851f3264fae2728de77504adfb0ce19580cc3",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2104,
+      "id": "098a4dd0dfd89307d41e5db61dd03545",
+      "before_sha256": "5861ce2cae009b3a5045cdc4d7b02b8641409e7ad434d449e7ded6064a544a04",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2105,
+      "id": "a9ec34372b163d6946a83e95de827e19",
+      "before_sha256": "2ae90f02e4de0f4faaa4a8f50d5f6d6c22e9849375f0fdf2b247e0a9204fae62",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2106,
+      "id": "54b4587e96505999483cf0854af1690b",
+      "before_sha256": "17a5f75eea5c60a2e6527c0947247a9f94304b409a5bf1df3a4130d79f3a82e7",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2107,
+      "id": "fede96f20c3e270160cd26a3af49cf8a",
+      "before_sha256": "8986b307b4b44ea8a53994acf28ebec53e95e3a48ed767777c29ac121dba2e95",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 23. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "D’abord, il y a la gouvernance par l’infrastructure qui encadre les interactions et résout les conflits sur l’historique des transactions* via l’algorithme de consensus*, comme avec le « consensus de Nakamoto » pour Bitcoin (cf. Chap. I). Cependant, cette gouvernance mène à une autre, plus sociale et politique, la gouvernance sur l’infrastructure.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "23",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2108,
+      "id": "47e1e27343cb84839b4c3d1de2211b75",
+      "before_sha256": "462a74227968432f94cf579fd119c62d567aa73c18a3f8b8744c23e4001b9299",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2109,
+      "id": "73c2a0a3d541387d3599b99d2e074b85",
+      "before_sha256": "89adf6cc022bfda69305447bbdd65223c3d41644b00cf91fe20aea5aed7d6d6b",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2110,
+      "id": "94da61214e745c072bea0e37f593e488",
+      "before_sha256": "7ab7d5feb9b85075f5b870230fc88b38fd6f0d3151f76aff2e745d81d3a2fd24",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2111,
+      "id": "78272343dd049fef21552fd7bed6b4a6",
+      "before_sha256": "7d1fa121130454435efde68f334a1a38075ba88d0249a2ca0832a90dd34fc6bb",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2112,
+      "id": "3ebaa5a4d4b6cbd207f3038b9bf3220b",
+      "before_sha256": "0a055d3b114d089fb64f62885ffa7476df6ed75b903e08de02978bd9c893eeda",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2114,
+      "id": "fd4ee3e9b47644eb6541475ef85bf523",
+      "before_sha256": "05727482d2a66cd53b39725cbea2c7a6b5830e5b118b7c522113fab515f84e4d",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 27. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Contrairement au mythe économique du troc, aucune société ne « fut complètement démunie » d’argent, lequel est « un fait social » : c'est « d'une institution, d'une foi » dont il est question, « nullement [d’]un fait matériel et physique […] ; sa valeur est celle de sa force d'achat, et la mesure de la confiance qu'on a en elle » (Mauss 1914, p. 3-4).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "27",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2115,
+      "id": "81f4e832d344830ec9439fd0035e0cef",
+      "before_sha256": "68d7c5aa829cc904483f939e0ae98b5f7f5a8af87443b166bc0841a13edb74f6",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 27. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Son langage métrologique de la valeur économique structure les relations de dettes et de créances entre les acteurs de la division du travail (Cartelier 1996 ; Aglietta et Cartelier 1998).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "27",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2116,
+      "id": "1dfe7e2c8de699f851885d7f5950192d",
+      "before_sha256": "e94e9c27289427b6d417686b3bf7e5f81738e284e53765882aba2043f86967f6",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "L'IMF adopte une approche nominaliste qui n'est pas « étatiste », contrairement aux théories chartalistes ou néo-chartalistes.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "27",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2117,
+      "id": "8b8cc76336dbf7647e63e6551eb20080",
+      "before_sha256": "f6aad8b3b7b89a91801648ecff4474fe9074bc21133c97062c7e414b39d8292a",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 27. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "L’IMF adopte une approche nominaliste qui n’est pas « étatiste », contrairement aux théories chartalistes ou néo- chartalistes (Orléan 1998 ; Desmedt et Piégay 2007).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "27",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2119,
+      "id": "d1d6964b693ea5bebae0b3c20aff1af7",
+      "before_sha256": "2c31b1a7894a7227e2452c6e59f4a6131becb4d6f8e0867456d568b0e40f4476",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "une approche historique [des] pratiques monétaires observables (Courbis, Froment et Servet 1990, p. 5).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "27",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2120,
+      "id": "52403c8c32615531142a28206ed67d0d",
+      "before_sha256": "7962f36550589c56f816b402b819c7167f251dbba01f51a09553860a6f04e386",
+      "fields": {
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Ces universaux monétaires sont la dette, la confiance, et la souveraineté.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "27",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2123,
+      "id": "86f6569d885516f94fdc7db0a38ab3d9",
+      "before_sha256": "f5fa4afb9597b80a9d89921e3e07738cf2c63a90dbe5452e425f398f544dc32a",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2124,
+      "id": "b89079af72c8a0c9a21f0d15fa7d17fe",
+      "before_sha256": "9913d9db1bf7e676ecd93a894dee55a0f51b8fcb8c020874b4c68bcf34731e57",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2125,
+      "id": "79fe221da32a96862207f1f40ab87da2",
+      "before_sha256": "2e70e8d85034bd8caa3c339b050912f0af837d69f7496f9a3562886d93d67fcf",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2126,
+      "id": "e95029b817014f818a05eb749162ab76",
+      "before_sha256": "490352a15fcd61f42d9186594cd4e4625ac1309ec4284e67aa4612698059113c",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2127,
+      "id": "1c7b8cd493330ff40a0145f8954a199c",
+      "before_sha256": "60e2ff0c7e073573e5781584861f6369208143a174a7bba8a8ac737415035d68",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2128,
+      "id": "d3411fed24d1702cddbdb707143cb1af",
+      "before_sha256": "368e8a4125e63b9e3d3b3be42bf8f0bc9565ec239f5324ca4796c9a56f74ab8b",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2129,
+      "id": "d6cb4dc115f989f771758d00a600185b",
+      "before_sha256": "4671527c4e6e870d11bb82716bbeac5ce536999c12b704782e412ca0db280fdd",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2130,
+      "id": "7ffc5f72e4b7ebfc42e186839c1b0e3f",
+      "before_sha256": "bcd287de207ea0e3630a52b15e4b3429f165a3d36df8c05edca1cc9816276c2b",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2131,
+      "id": "5ab67534ffd78ce04efe81cc73bc5618",
+      "before_sha256": "06a607643b141fd453306372fbed78ef4886d9f3505ae2d8635eedc1b1863422",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 31. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Une infrastructure est relationnelle et écologique, apparaissant « comme une propriété relationnelle, et non comme une chose dénuée d'usage » (Star, 1999, p. 377).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "intro",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "31",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2132,
+      "id": "453df06792868a5193dc47a849c03a30",
+      "before_sha256": "6951dc6f7ab2840a72a92712998570208773c6fa44b45aa52878e9c94cf46027",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2133,
+      "id": "9bc52bccff9cc34ee75c3a30871d7642",
+      "before_sha256": "8e03047259fc7a33822424e06b3f4e2bcde4838eb7728a265f965b35a8a3a060",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2134,
+      "id": "98b94304ad4b34d8ba41dbb131febb31",
+      "before_sha256": "911dd0be6f495b62936b082cdd9a51e733b0c0357906f547231f33aad6a22711",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 53. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Bitcoin renvoie à un projet politique, constitutionnel même, qui, quoique distribué, évolutif et « sans État, est loin d'être apolitique par nature » (Jeong 2013, p. 2 et 3).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "53",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2135,
+      "id": "9bd259bdb454c07ce33d107a5572b2aa",
+      "before_sha256": "f36c3c4c1ffd44dd05c95d6bb8f13926b830f07aa23be4cb173261f9656cb34f",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 54. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "En second lieu, les CM sont des infrastructures sociotechniques dont les formes et contenus sont renégociés par des usages débordant de tous côtés les desseins du concepteur.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "54",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2136,
+      "id": "88c15dbe94a2dcf3cb5717f154543da7",
+      "before_sha256": "fc3c5eaff9d0538779b2e9cb026744c74daa03d5f84481433d7c220d07adb5c3",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 54. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "C’est ce processus que nous désignons comme la dynamique carnavalesque du développement infrastructurel des CM,",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "54",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2137,
+      "id": "cd6af248cce3b9dff788733c002c6b91",
+      "before_sha256": "1133fa1137b7f478efc7e78e308a145a69eb3c416c755b98600135e4693a26f0",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 58. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Dans le champ des CM, l’impression que Bitcoin naît ex nihilo de la cuisse d’un démiurge révolutionnaire peut prévaloir : « imprévisible », il aurait « émergé de nulle part » (Pouliot 2018).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "58",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2138,
+      "id": "51cf731ae7cd1c02b959c1401ea3e63d",
+      "before_sha256": "b359fbfd4ff4233b384e9b59b6080793200ae73f26dc2c0113f665935901e86a",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2139,
+      "id": "aa75dd5f4ab7b73440f5db4c9b389130",
+      "before_sha256": "a2e273d3a2b7da94c545347b0a24f3444ebecdbf37ed2fba483b3a4ce1212d0b",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 58. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Son développement est « organique : il a été ouvert à tous dès ses débuts, a lentement attiré les plus intéressés puis s’est développé progressivement, sans précipitation. » (Lars 2021).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "58",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2140,
+      "id": "15f93043ba5415b38ee7c6c8bb667992",
+      "before_sha256": "5575bbde5c350abd5e12c34596b9ecbec099df229fe1d4c5ca0b457a9378eb4e",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 72. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "L’usage de la PoW* fut proposé à l’origine comme protection des boîtes mail contre les spams. Dans ce cas, chaque destinataire de courriels demande à l’envoyeur la transmission d’un hash* cible (c’est-à-dire ayant demandé un certain niveau d’effort) avant de l’accepter (Dwork & Noar 1992, Back 1997, cité dans (Ibid., p. 11‑12).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "72",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2143,
+      "id": "839f852e9030c63aa5f9131f81f9354e",
+      "before_sha256": "4ea134b44f8f319461ae346ba90b0cb71c09b8d8957576ea4b49a02edc3cc7f7",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 90. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Si, à l’origine, le code source Bitcoin était « simplement un fichier .rar hébergé sur SourceForge [forçant] les premiers développeurs* [à échanger] des correctifs de code avec Satoshi par courrier électronique », dès le « 30 octobre 2009, Sirius (Martti Malmi) […] crée un dépôt subversion pour le projet Bitcoin sur SourceForge », permettant une gestion plus ouverte ; la migration vers la forge logicielle* Github attendra 2011 (Lopp 2018).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "90",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2144,
+      "id": "ab989232c23d3587af9bdc4a8f846fce",
+      "before_sha256": "283ab8501239ea8ea57e937790e253566c9e19921385c38701856ac9f8d80eed",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 92. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Nakamoto y déclare, avant de disparaître, qu’il « aurait été bon d'attirer cette attention dans un autre contexte. WikiLeaks a donné un coup de pied au nid de frelons, et l'essaim se dirige vers nous. » (Nakamoto 2010g ; Sedgwick 2019d)",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "92",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2145,
+      "id": "ad4b5695b4a7a472d7c05e6e8a94eef8",
+      "before_sha256": "bcd968440d305ff1aa1c9cbc847ab915edd909ea91382d275013124e69750a93",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 128. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Buterin, qui suit les évolutions de l’écosystème depuis 2011, reconnaît l’intérêt de ces stratégies, dont les réponses communautaires suscitées sont « la seule preuve qu'elles essaient de faire quelque chose qui est très nécessaire » (Buterin 2014j).",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "128",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2146,
+      "id": "c2a1952bbe6183541452abb3c4cf71ba",
+      "before_sha256": "a798bea3256a82d0cc5cbfd83cf89f227dce7fe70ff6e2e3b8c11d353ed7ecfb",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Extrait textuel vérifié du PDF déposé, p. 125. Passage de la thèse (auteur et éventuelles citations rapportées).",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "attributes": {
+          "quoteText": {
+            "type": "TEXT",
+            "value": "Wood joue un rôle de premier plan dans le développement de la couche protocolaire (Buterin 2017b) puisqu’on lui doit le développement du langage de programmation* natif d’Ethereum : Solidity196.",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "language": {
+            "type": "TEXT",
+            "value": "fr",
+            "options": {
+              "language": "en"
+            }
+          },
+          "chapter": {
+            "type": "TEXT",
+            "value": "Chapitre I",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "thesisLocation": {
+            "type": "TEXT",
+            "value": "chap1",
+            "options": {
+              "language": "fr"
+            }
+          },
+          "page": {
+            "type": "TEXT",
+            "value": "125",
+            "options": {
+              "language": "en"
+            }
+          },
+          "sourceFormat": {
+            "type": "TEXT",
+            "value": "PDF",
+            "options": {
+              "language": "en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2147,
+      "id": "f22cf43a1b32f2caa862654431e1ffbd",
+      "before_sha256": "e722b4d2009470b9130203e064d73e4339801f931d0b17d13188fbc803339c6c",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2150,
+      "id": "f0197a1202d1a60d0741096d307cf7eb",
+      "before_sha256": "34e00ac4d83b2a532242d57afbf16ef9bc1b961718097077642ef5e0eb8b4ae4",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2159,
+      "id": "dce8efe4f39bbd41f856b5f9cf67dbd0",
+      "before_sha256": "03c86596bf250088dc28283a2f7ecc0e2486e9ce407ebdee6614c9ff23a513ee",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2160,
+      "id": "882729d7425a5f6c338ace638bc74979",
+      "before_sha256": "e32b5017fe0179106219be40e1506b25a3c93c8d830c80ebbec102333a91db0d",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2161,
+      "id": "08c03bdf8fb114f1c221114458f15b16",
+      "before_sha256": "6379a0323f1ddc8f85308d99cf14693690473aa27f277b3d13054aeae590b652",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2162,
+      "id": "a1ee97b5d441cc3d1f11998515c74d23",
+      "before_sha256": "29f4eb0ae3e427bbaf618fbaf6e8d0a05cd55b6ac076ec24d5492b61a6eb2dd2",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2163,
+      "id": "b5095c128a4949385ac8fe1c4f3bb753",
+      "before_sha256": "1f55ce29a1937aa3ce4efd9b8636cb48b0ad53459ae5ad81d4d1cc3488635b3c",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "index": 2164,
+      "id": "941dc941ade6bc5578536908bb56d3d0",
+      "before_sha256": "cb425d196824d7008bbe2a1c5b1ee89ef45864773712e60d7ad31fde867dcb88",
+      "fields": {
+        "description": {
+          "type": "TEXT",
+          "value": "Repère de recherche non validé comme citation littérale. Texte de travail conservé pour audit.",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    }
+  ],
+  "entities_appended": [
+    {
+      "id": "feacb06de42a0726e012246988df62f8",
+      "name": "InfrastructureEvent — Publication de l’appel au moratoire de The DAO (27 mai 2016)",
+      "description": {
+        "type": "TEXT",
+        "value": "Le 27 mai 2016, publication de l’appel au moratoire sur les propositions de The DAO ; le draft référencé par la thèse est du 26 mai. Distinct de la campagne de vente des jetons et de l’attaque de juin.",
+        "options": {
+          "language": "fr"
+        }
+      },
+      "types": [
+        "49a98b36b4a94099a4d35ee6ca46f629"
+      ],
+      "attributes": {
+        "date": {
+          "type": "TEXT",
+          "value": "2016-05-27",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "dateSource": {
+          "type": "TEXT",
+          "value": "http://hackingdistributed.com/2016/05/27/dao-call-for-moratorium/ ; https://www.sec.gov/litigation/investreport/34-81207.pdf#page=7",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "thesisLocation": {
+          "type": "TEXT",
+          "value": "Chapitre III, III.3.1 p.299",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "id": "0c1b6c6a160639572472bb6694018c6d",
+      "name": "InfrastructureEvent — Création du dépôt Ethereum Classic (10 juillet 2016)",
+      "types": [
+        "49a98b36b4a94099a4d35ee6ca46f629"
+      ],
+      "description": {
+        "type": "TEXT",
+        "value": "Selon la thèse (p.324, Wirdum 2016), un dépôt GitHub Ethereum Classic est créé le 10 juillet, avant la bifurcation technique. La date de création est restituée comme un repère de la thèse, pas comme une vérification indépendante du dépôt d’origine.",
+        "options": {
+          "language": "fr"
+        }
+      },
+      "attributes": {
+        "date": {
+          "type": "TEXT",
+          "value": "2016-07-10",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "dateSource": {
+          "type": "TEXT",
+          "value": "Thèse déposée p.324 (Wirdum 2016)",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "id": "eacb6e772adf8f3377e65d5e4ed45465",
+      "name": "InfrastructureEvent — Adoption du ticker ETC (22 juillet 2016)",
+      "types": [
+        "49a98b36b4a94099a4d35ee6ca46f629"
+      ],
+      "description": {
+        "type": "TEXT",
+        "value": "La communauté adopte le ticker ETC le 22 juillet, postérieurement au fork technique ; cet acte de dénomination ne constitue pas à lui seul la naissance de la monnaie.",
+        "options": {
+          "language": "fr"
+        }
+      },
+      "attributes": {
+        "date": {
+          "type": "TEXT",
+          "value": "2016-07-22",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "dateSource": {
+          "type": "TEXT",
+          "value": "https://ethereumclassic.org/blog/2016-07-22-etc-ticker/",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    },
+    {
+      "id": "93230ecb98617fc8b27655660679026d",
+      "name": "InfrastructureEvent — Activation de SegWit (bloc 481824, 24 août 2017)",
+      "types": [
+        "49a98b36b4a94099a4d35ee6ca46f629"
+      ],
+      "description": {
+        "type": "TEXT",
+        "value": "Activation des règles SegWit au bloc 481824 le 24 août 2017. Distincte de la publication du logiciel Bitcoin Core 0.13.1 (octobre 2016), de l’échéance conditionnelle UASF et de la scission BTC/BCH le 1er août 2017.",
+        "options": {
+          "language": "fr"
+        }
+      },
+      "attributes": {
+        "date": {
+          "type": "TEXT",
+          "value": "2017-08-24",
+          "options": {
+            "language": "fr"
+          }
+        },
+        "dateSource": {
+          "type": "TEXT",
+          "value": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki ; https://bitcoincore.org/en/2017/09/01/release-0.15.0/",
+          "options": {
+            "language": "fr"
+          }
+        }
+      }
+    }
+  ],
+  "relation_splices": [
+    {
+      "index": 502,
+      "before": [
+        {
+          "id": "Ppo3yJEzdJkC729vrKRBEJ",
+          "type": "bc8104e2b59d486386c99d2d4f960242",
+          "from": "ed7b68eeb3114b32a7ab0baabd62cc5a",
+          "to": "6b444dfd2cfe4786a214e3edef593d35",
+          "attributes": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 1490,
+      "before": [
+        {
+          "id": "wMBNCG7fz6L6QgZ6vpXPDv",
+          "type": "bc8104e2b59d486386c99d2d4f960242",
+          "from": "d35d720e1fa24d9fbe665a90ac0abc73",
+          "to": "eeece02d7bd2411f94b4cffa2d816367",
+          "attributes": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 1492,
+      "before": [
+        {
+          "id": "UbcwDvrQf3zp7Fy5H9Z9HW",
+          "type": "50720ca3fec04d5bb07562fa73c3b497",
+          "from": "eeece02d7bd2411f94b4cffa2d816367",
+          "to": "05dae3dc59784e53bf5f7eb6a4d8030e",
+          "attributes": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 1728,
+      "before": [
+        {
+          "type": "e8f2c7e9a46f4821a65ff96a071d9992",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "c4eab4f4b3f54162b2404b3da684b840",
+          "index": "a0"
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 1730,
+      "before": [
+        {
+          "type": "e8f2c7e9a46f4821a65ff96a071d9992",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "c4eab4f4b3f54162b2404b3da684b840",
+          "index": "a0"
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 1732,
+      "before": [
+        {
+          "type": "e8f2c7e9a46f4821a65ff96a071d9992",
+          "from": "3108c405412744959c92ecc3dfe06879",
+          "to": "c4eab4f4b3f54162b2404b3da684b840",
+          "index": "a0"
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 1862,
+      "before": [
+        {
+          "id": "Vb4nBqCCwij1f72JsjZhqP",
+          "type": "e8f2c7e9a46f4821a65ff96a071d9992",
+          "from": "c80f819dcb99461daccbd6220853d816",
+          "to": "ef24c1fb7a7040b49a2c1e0194355cf1",
+          "attributes": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 2039,
+      "before": [
+        {
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "3f908f24165e4c248f55a7f93baab9d6",
+          "to": "3960e7b3294c4364bca1b046734ef886",
+          "index": "a0"
+        }
+      ],
+      "after": [
+        {
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "3f908f24165e4c248f55a7f93baab9d6",
+          "to": "3b17f5b612b54376963e5aa7fe13fff8",
+          "index": "a0"
+        }
+      ]
+    },
+    {
+      "index": 2067,
+      "before": [
+        {
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "45cd642a1b8b411092e611c51acdb791",
+          "to": "3960e7b3294c4364bca1b046734ef886",
+          "index": "a0"
+        }
+      ],
+      "after": [
+        {
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "45cd642a1b8b411092e611c51acdb791",
+          "to": "3b17f5b612b54376963e5aa7fe13fff8",
+          "index": "a0"
+        }
+      ]
+    },
+    {
+      "index": 2393,
+      "before": [
+        {
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "7cda4562e3ee4e9c8bf969bdf639994a",
+          "to": "a2c452a77b394a9d836eed0e16ed5851",
+          "index": "a0"
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 3665,
+      "before": [
+        {
+          "type": "b1f2fdfb5c254687b5adbc8a6f947a09",
+          "from": "bcadca2adf144ddbb061b722a8c85a80",
+          "to": "eeece02d7bd2411f94b4cffa2d816367",
+          "index": "a0"
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 4752,
+      "before": [
+        {
+          "id": "rfdc32fcb6d9746e1bd456e",
+          "type": "d8a4252d50c6428282d32a0c9566d899",
+          "from": "313c66ac111542d3a47de4607949a807",
+          "to": "a717370833b048c2b32b4ce3b4bc5e5c",
+          "attributes": []
+        },
+        {
+          "id": "rfbc5005ab92549aa9be6ac",
+          "type": "e8f2c7e9a46f4821a65ff96a071d9992",
+          "from": "a717370833b048c2b32b4ce3b4bc5e5c",
+          "to": "78dda096c4364121988bd3fb9757c53e",
+          "attributes": []
+        }
+      ],
+      "after": [
+        {
+          "id": "rfdc32fcb6d9746e1bd456e",
+          "type": "d8a4252d50c6428282d32a0c9566d899",
+          "from": "34c52771cbcf9e7e7a941c4307055ee4",
+          "to": "a717370833b048c2b32b4ce3b4bc5e5c",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "index": 5032,
+      "before": [
+        {
+          "id": "r41df0668647d47a18e621d",
+          "type": "d8a4252d50c6428282d32a0c9566d899",
+          "from": "b469ce6b277c4d61a8bd5a9b33619389",
+          "to": "2a326df566e841dfac836f168751c860",
+          "attributes": []
+        }
+      ],
+      "after": [
+        {
+          "id": "r41df0668647d47a18e621d",
+          "type": "d8a4252d50c6428282d32a0c9566d899",
+          "from": "cd74d2f448ec4372b41a8ed63a3f5f98",
+          "to": "2a326df566e841dfac836f168751c860",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "index": 5635,
+      "before": [
+        {
+          "type": "e8f2c7e9a46f4821a65ff96a071d9992",
+          "from": "afa3606f3be2c41432ec7e04ead35e71",
+          "to": "a97e6731b97b32372dc29020e1317b59",
+          "index": "r_17e88ef957d05da3d1ac5ff0dd59db9f"
+        },
+        {
+          "type": "2a2c50b0a6ec42b3a10c66386d9754e8",
+          "from": "a97e6731b97b32372dc29020e1317b59",
+          "to": "afa3606f3be2c41432ec7e04ead35e71",
+          "index": "r_128c6a52226b35843025ee9501a259b2"
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 5662,
+      "before": [
+        {
+          "type": "adaac51ada17446785f6d0fdf5b15425",
+          "from": "1037c3fec5ef863dc264e2c602615df1",
+          "to": "df405dcd975b406486a260da72f1ad4a",
+          "index": "r_ec67ef63bb0015499e4054e4245a6f4a"
+        }
+      ],
+      "after": [
+        {
+          "type": "adaac51ada17446785f6d0fdf5b15425",
+          "from": "1037c3fec5ef863dc264e2c602615df1",
+          "to": "5b5935bc3ede49028b7dfbdaa4f34b6d",
+          "index": "r_ec67ef63bb0015499e4054e4245a6f4a"
+        }
+      ]
+    },
+    {
+      "index": 8071,
+      "before": [
+        {
+          "id": "acead27e91b1115fa39b2808753002b4",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "da7e8dda9cacdb8cddfbab73bb6ecd0b",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "III.2.1",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 251
+            }
+          }
+        },
+        {
+          "id": "87a1f8bdbfd619bba84e46aeabb5d02d",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "c0467f14e398a272fec4936abcea39e3",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "III.2.3",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 277
+            }
+          }
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 8075,
+      "before": [
+        {
+          "id": "d0935768d6a52f2b336673e09fadc632",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "486a5848fb304465a19d3a28bafcb603",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "III.4",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 329
+            }
+          }
+        },
+        {
+          "id": "097ebdea9ab560955a8c0aea40db5128",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "ed2c565cbede474da7b6144bcb22d753",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.3.2",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 111
+            }
+          }
+        },
+        {
+          "id": "fb9bdfd9c2a0f1dfb4c21a6cbe2f0e44",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "46111186b53041829a0a98218f9611fe",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.3.3",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 114
+            }
+          }
+        },
+        {
+          "id": "48674cfd8a65a1eedb59da299d409632",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "3268b571c4ce4389bf99a35c93ed287b",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.4",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 139
+            }
+          }
+        },
+        {
+          "id": "5f65af8e769deabd1a7f70c401c1b8d1",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "15830fdda2ac359d0858aa7b2f8aa2be",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "II.3.3",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 198
+            }
+          }
+        },
+        {
+          "id": "3420e4a37273abe075da372ebee86bef",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "21ff5747290e4951a3b0b601ddbbe9d6",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "intro_B",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 32
+            }
+          }
+        },
+        {
+          "id": "2891d0fd1c2745cb757c06fb29971498",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "018c87f7337246b99ab36add53a537e3",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "intro_C",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 35
+            }
+          }
+        },
+        {
+          "id": "5883835e0b9e400b6a264d521ee94584",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "7a1965a429f1468180346e845d793eab",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "intro_D",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 46
+            }
+          }
+        },
+        {
+          "id": "c1e37924bc4e32e6765b226129c4be20",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "280a842a11bd4101b743f6527821c04e",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "intro_E",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 51
+            }
+          }
+        },
+        {
+          "id": "992354ccc534209149cd8db44c639539",
+          "from": "397b81c157a94dad81db77ac1db2e84d",
+          "to": "9c72c7227c3e0cee55b8b4820e7492d8",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "conclu_resume",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 333
+            }
+          }
+        },
+        {
+          "id": "269a8c5323f63e97b8b48c7bf5f576c1",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "da7e8dda9cacdb8cddfbab73bb6ecd0b",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "III.2.1",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 251
+            }
+          }
+        },
+        {
+          "id": "00bed2135cd92f4114b8f4ca597227da",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "c0467f14e398a272fec4936abcea39e3",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "III.2.3",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 277
+            }
+          }
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 8089,
+      "before": [
+        {
+          "id": "abecb6c4d13f5869118b8a8b62fc1164",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "486a5848fb304465a19d3a28bafcb603",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "III.4",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 329
+            }
+          }
+        },
+        {
+          "id": "f5c9bba6fb3054ba44ba6b37ffea3c3c",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "ed2c565cbede474da7b6144bcb22d753",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.3.2",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 111
+            }
+          }
+        },
+        {
+          "id": "bce791f796ad37f9e1d3577fb60e8d40",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "46111186b53041829a0a98218f9611fe",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.3.3",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 114
+            }
+          }
+        },
+        {
+          "id": "d91ecf522ed598c7c867a7d9cae2d535",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "3268b571c4ce4389bf99a35c93ed287b",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.4",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 139
+            }
+          }
+        },
+        {
+          "id": "d2ac01df3c9cd5b1b8dab761528b452e",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "15830fdda2ac359d0858aa7b2f8aa2be",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "II.3.3",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 198
+            }
+          }
+        },
+        {
+          "id": "0bcd02bc14e1480fddcc97964758ddd1",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "21ff5747290e4951a3b0b601ddbbe9d6",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "intro_B",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 32
+            }
+          }
+        },
+        {
+          "id": "118469d523db2d4532c22925ce15a33f",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "018c87f7337246b99ab36add53a537e3",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "intro_C",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 35
+            }
+          }
+        },
+        {
+          "id": "d6ae56dfc3abc225c629f0f1934258ef",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "7a1965a429f1468180346e845d793eab",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "intro_D",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 46
+            }
+          }
+        },
+        {
+          "id": "956a9b908791968855004038c9e68c8c",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "280a842a11bd4101b743f6527821c04e",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "intro_E",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 51
+            }
+          }
+        },
+        {
+          "id": "f93284a42f4354d47ad369d5ad4648d7",
+          "from": "3749fa6aa1aa4d1a8cb92fd638390cdf",
+          "to": "9c72c7227c3e0cee55b8b4820e7492d8",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "conclu_resume",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 333
+            }
+          }
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 18523,
+      "before": [
+        {
+          "id": "ba742580f0ca4883af5d436c940d6114",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "c80f819dcb99461daccbd6220853d816",
+          "to": "1168d4e0c868c27a81ac371cb6879359",
+          "attributes": []
+        }
+      ],
+      "after": [
+        {
+          "id": "ba742580f0ca4883af5d436c940d6114",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "c80f819dcb99461daccbd6220853d816",
+          "to": "93f13f18c6da412292eba80dcd630ac7",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "index": 18620,
+      "before": [
+        {
+          "id": "6876f949c7424b349c3b0fffb57dc9b3",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "1037c3fec5ef863dc264e2c602615df1",
+          "to": "0fcc7028560c47cc9b82309f469b700c",
+          "attributes": []
+        }
+      ],
+      "after": [
+        {
+          "id": "6876f949c7424b349c3b0fffb57dc9b3",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "1037c3fec5ef863dc264e2c602615df1",
+          "to": "42f154e655e3c61c6d754a82f5dc4356",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "index": 18658,
+      "before": [
+        {
+          "id": "52ff6fc26d3144eda03d2ef1ba08fe9b",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "98b94304ad4b34d8ba41dbb131febb31",
+          "to": "7a1965a429f1468180346e845d793eab",
+          "attributes": []
+        },
+        {
+          "id": "7d76036fcd5440f488559108564ae454",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "9bd259bdb454c07ce33d107a5572b2aa",
+          "to": "7a1965a429f1468180346e845d793eab",
+          "attributes": []
+        },
+        {
+          "id": "3c75efd1ea7e44c89d98f423456f2703",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "88c15dbe94a2dcf3cb5717f154543da7",
+          "to": "7a1965a429f1468180346e845d793eab",
+          "attributes": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "index": 20211,
+      "before": [],
+      "after": [
+        {
+          "id": "b840818eebc17181b5e8b28adddb4716",
+          "type": "d1b9e840542b44acb314d2b4581499b3",
+          "from": "3f908f24165e4c248f55a7f93baab9d6",
+          "to": "45cd642a1b8b411092e611c51acdb791",
+          "attributes": []
+        },
+        {
+          "id": "f6a6dd04542b0bb435c6833fd9e8fb2f",
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "eeece02d7bd2411f94b4cffa2d816367",
+          "to": "3b17f5b612b54376963e5aa7fe13fff8",
+          "attributes": []
+        },
+        {
+          "id": "a925bc047567b64a32d70460808c3d3b",
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "7cda4562e3ee4e9c8bf969bdf639994a",
+          "to": "273dcf0b4f784d78afc99c800c4a3be6",
+          "attributes": []
+        },
+        {
+          "id": "5ef0d2ed4db4e93ef439af6c62163e5e",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "feacb06de42a0726e012246988df62f8",
+          "to": "cf7dfaf42b4f3caa74d2078a8eacc9e6",
+          "attributes": []
+        },
+        {
+          "id": "f5669f42b0da32232e541ce1b108e4a7",
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "feacb06de42a0726e012246988df62f8",
+          "to": "bb565b2132f5430eac529b953711be41",
+          "attributes": []
+        },
+        {
+          "id": "264b6e99540b5d5fa9301c429a26d074",
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "0c1b6c6a160639572472bb6694018c6d",
+          "to": "bb565b2132f5430eac529b953711be41",
+          "attributes": []
+        },
+        {
+          "id": "fcbf5bae65c777bbed28a0648b667b05",
+          "type": "b1f2fdfb5c254687b5adbc8a6f947a09",
+          "from": "0c1b6c6a160639572472bb6694018c6d",
+          "to": "4d915f21188945fbb8c5b856f1362640",
+          "attributes": []
+        },
+        {
+          "id": "56dc9c6145f16edc624cbd3ff090a71f",
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "eacb6e772adf8f3377e65d5e4ed45465",
+          "to": "bb565b2132f5430eac529b953711be41",
+          "attributes": []
+        },
+        {
+          "id": "9f0956a13cc0e84a7d0f4fdb12d9a592",
+          "type": "b1f2fdfb5c254687b5adbc8a6f947a09",
+          "from": "eacb6e772adf8f3377e65d5e4ed45465",
+          "to": "4d915f21188945fbb8c5b856f1362640",
+          "attributes": []
+        },
+        {
+          "id": "71e93bfe332ede6283c71accc9e5d32d",
+          "type": "f7f1c5e7b4604f2cbecaca60e8dbada9",
+          "from": "93230ecb98617fc8b27655660679026d",
+          "to": "3b17f5b612b54376963e5aa7fe13fff8",
+          "attributes": []
+        },
+        {
+          "id": "1cb1c29e23ce86759ea665c95b8c1d0c",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "93230ecb98617fc8b27655660679026d",
+          "to": "7b3312fed875cffb74320f0a579763c7",
+          "attributes": []
+        },
+        {
+          "id": "016e24f06c3bc7a6c6ddc8d8580f5dac",
+          "type": "416b8ae38b544f23a37b41a16093cf36",
+          "from": "6b444dfd2cfe4786a214e3edef593d35",
+          "to": "c4eab4f4b3f54162b2404b3da684b840",
+          "attributes": []
+        },
+        {
+          "id": "b747e775521cdfef1769b54c7c0493ba",
+          "type": "b1f2fdfb5c254687b5adbc8a6f947a09",
+          "from": "6b444dfd2cfe4786a214e3edef593d35",
+          "to": "c4070e12b06b4bf995229ff2df211a65",
+          "attributes": []
+        },
+        {
+          "id": "27a5aa4a795553c641e2f305297e23a8",
+          "type": "416b8ae38b544f23a37b41a16093cf36",
+          "from": "e2cdb978bbdd4119aa946a271051a753",
+          "to": "eacb6e772adf8f3377e65d5e4ed45465",
+          "attributes": []
+        },
+        {
+          "id": "a60b2945a1a05b8a93a73b056992ef2f",
+          "type": "416b8ae38b544f23a37b41a16093cf36",
+          "from": "f979ff6cc3cd4861b1de30ec72463c7c",
+          "to": "9aac15db0a154d50855a24fca026aab4",
+          "attributes": []
+        },
+        {
+          "id": "5c3fb34331ca50d120a5be298406ca52",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "cfdb999d9b1c4989b7424a931fef16c4",
+          "to": "f54e436de2b4736f249f52544967daa2",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "III.1.2",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 246
+            }
+          }
+        },
+        {
+          "id": "2184ae1aa69c119313ff633f9bf3d6d6",
+          "type": "b1f2fdfb5c254687b5adbc8a6f947a09",
+          "from": "318b090059f34be4b52d389f0b38c3a7",
+          "to": "0c6543e3c0a74af5b0f004d4e44833e7",
+          "attributes": []
+        },
+        {
+          "id": "2c93f50a63f97f9a41265d94d6da37ed",
+          "type": "b1f2fdfb5c254687b5adbc8a6f947a09",
+          "from": "f535babd17f4456bae93f6e02cb93337",
+          "to": "0c6543e3c0a74af5b0f004d4e44833e7",
+          "attributes": []
+        },
+        {
+          "id": "c1b98a96f8430b33a96bd5eef851166e",
+          "type": "416b8ae38b544f23a37b41a16093cf36",
+          "from": "f535babd17f4456bae93f6e02cb93337",
+          "to": "fb4d19f9cec5420fbadd1b074d7872a4",
+          "attributes": []
+        },
+        {
+          "id": "13a195f8210afeefa086c05e119b8fb6",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "09d15bd8d03c4fa38ecbd33cf5862f9b",
+          "to": "9cee8e18f8f9f0dd9853e9ecd1cf0855",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.2.1",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 91
+            }
+          }
+        },
+        {
+          "id": "cf963febead9c80daca86cbaa5472dbb",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "0ec8d4683eb14f49a2b5dd37ac2c8858",
+          "to": "9cee8e18f8f9f0dd9853e9ecd1cf0855",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.2.1",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 91
+            }
+          }
+        },
+        {
+          "id": "5d0ce374fe577b413f8a4ccd6402e51c",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "7cda4562e3ee4e9c8bf969bdf639994a",
+          "to": "9cee8e18f8f9f0dd9853e9ecd1cf0855",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.2.1",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 98
+            }
+          }
+        },
+        {
+          "id": "687d915a326f87066d47e7dd70eb04eb",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "78dda096c4364121988bd3fb9757c53e",
+          "to": "9cee8e18f8f9f0dd9853e9ecd1cf0855",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.2.1",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 92
+            }
+          }
+        },
+        {
+          "id": "7accd403dafcee0b1c492059d3fda7b0",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "4f57a750014849e6b8676b66ef2aadd2",
+          "to": "9cee8e18f8f9f0dd9853e9ecd1cf0855",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "I.2.1",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 92
+            }
+          }
+        },
+        {
+          "id": "a4ce07184e2308fbc87e330380f3476d",
+          "type": "416b8ae38b544f23a37b41a16093cf36",
+          "from": "feacb06de42a0726e012246988df62f8",
+          "to": "c4eab4f4b3f54162b2404b3da684b840",
+          "attributes": []
+        },
+        {
+          "id": "ad3ba1588a3625826b5f51e46cb46dcb",
+          "type": "b1f2fdfb5c254687b5adbc8a6f947a09",
+          "from": "feacb06de42a0726e012246988df62f8",
+          "to": "c4070e12b06b4bf995229ff2df211a65",
+          "attributes": []
+        },
+        {
+          "id": "9f3b7ac00f3b46f8059353b34440de2d",
+          "type": "416b8ae38b544f23a37b41a16093cf36",
+          "from": "0c1b6c6a160639572472bb6694018c6d",
+          "to": "e2cdb978bbdd4119aa946a271051a753",
+          "attributes": []
+        },
+        {
+          "id": "7cdcd1353aed5513dadb3d806075981d",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "0c1b6c6a160639572472bb6694018c6d",
+          "to": "83985da6c275abd60faf4dbe9f08f332",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "III.3.4",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 325
+            }
+          }
+        },
+        {
+          "id": "8b87e83036b65ac4a28c9224d6689289",
+          "type": "f004d0e68f0964e8787d19b350e3ca24",
+          "from": "eacb6e772adf8f3377e65d5e4ed45465",
+          "to": "83985da6c275abd60faf4dbe9f08f332",
+          "attributes": {
+            "section_key": {
+              "type": "TEXT",
+              "value": "III.3.4",
+              "options": {
+                "language": "fr"
+              }
+            },
+            "page_approx": {
+              "type": "NUMBER",
+              "value": 325
+            }
+          }
+        },
+        {
+          "id": "6026ec25dd4292482d9e0d5d0b1d1478",
+          "type": "416b8ae38b544f23a37b41a16093cf36",
+          "from": "d25e5ffe06df4701bfc3755bdc9d1b31",
+          "to": "f979ff6cc3cd4861b1de30ec72463c7c",
+          "attributes": []
+        },
+        {
+          "id": "b97000e47943b506fffacd98b6eb01a0",
+          "type": "416b8ae38b544f23a37b41a16093cf36",
+          "from": "9aac15db0a154d50855a24fca026aab4",
+          "to": "93230ecb98617fc8b27655660679026d",
+          "attributes": []
+        },
+        {
+          "id": "bda5bb1e290516afd09d54ba22133b7e",
+          "type": "b1f2fdfb5c254687b5adbc8a6f947a09",
+          "from": "93230ecb98617fc8b27655660679026d",
+          "to": "0c6543e3c0a74af5b0f004d4e44833e7",
+          "attributes": []
+        }
+      ]
+    }
+  ]
+}

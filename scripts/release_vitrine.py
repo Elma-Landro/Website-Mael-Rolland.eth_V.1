@@ -32,6 +32,9 @@ MAX_BYTES = 1_000_000_000
 PAGES = "404 collaborate contact crisis curriculum cv index observatoire rare-pepe soutenance soutenance-edition talks these legal".split()
 ROOT_FILES = {f"{p}{s}.html" for p in PAGES for s in ("", "-fr")} | set("""
     graphe.html lecteur.html plan-du-site.html sitemap.html carnet.html carnet-fr.html
+    observatoire-recherche.html graphe-observatoire.html
+    observatoire-recherche.css observatoire-recherche.js observatoire-recherche-data.js
+    graphe-observatoire.css graphe-observatoire.lecture.js graphe-observatoire-index.js
     style.css profil.css accueil.css rare-pepe.css observatoire.css observatoire.js cv-preview.js
     graphe-index.js graphe.lecture.css graphe.lecture.js carnet.css carnet-theme.js media-consent.js media-consent.css
     favicon_16x16.png favicon_32x32.png LICENSE robots.txt llms.txt sitemap.xml .nojekyll
@@ -161,7 +164,7 @@ def validate_file_names(files, policy, source, catalog_records=None):
     for slug, permitted in policy.items():
         required = {f"carnet-{slug}.html", f"carnet-{slug}-fr.html", f"assets/MD/carnet/carnet-{slug}.md", f"assets/MD/carnet/carnet-{slug}-fr.md"}
         need((required <= files.keys()) if permitted else not(required & files.keys()), f"Incomplete or unavailable mirror pair: {slug}")
-    need({"index.html","index-fr.html","legal.html","legal-fr.html","lecteur.html","graphe.html","graphe-index.js","carnet.html","carnet-fr.html","robots.txt","llms.txt","sitemap.xml"} <= files.keys(), "Public V2 entry points or discovery missing")
+    need({"index.html","index-fr.html","legal.html","legal-fr.html","lecteur.html","graphe.html","graphe-index.js","carnet.html","carnet-fr.html","robots.txt","llms.txt","sitemap.xml","observatoire-recherche.html","observatoire-recherche-data.js","graphe-observatoire.html","graphe-observatoire-index.js"} <= files.keys(), "Public V2 entry points or discovery missing")
     need(sha(files["assets/pdf/ROLLAND_Mael_These_Complete.pdf"]) == "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652", "Deposited French thesis checksum changed")
 
 def projection(path):
@@ -213,13 +216,14 @@ def projection(path):
 class PageLinks(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[]; self.templates=0; self.consent=0; self.details=[]; self.active=[]; self.canonical=[]; self.noindex=False
+        self.links=[]; self.templates=0; self.consent=0; self.details=[]; self.active=[]; self.canonical=[]; self.noindex=False; self.csp=[]
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag=="details":
             self.details.append("data-vitrine-consent" in a)
             self.consent += self.details[-1]
         if tag=="template": self.templates+=1
+        if tag=="meta" and (a.get("http-equiv") or "").lower()=="content-security-policy": self.csp.append(a.get("content") or "")
         if tag=="meta" and (a.get("name") or "").lower()=="robots" and "noindex" in (a.get("content") or "").lower(): self.noindex=True
         if tag=="link" and a.get("rel")=="canonical": self.canonical.append(a.get("href"))
         if a.get("srcset"):
@@ -255,8 +259,15 @@ def validate_links(files, base):
             page=PageLinks(); page.feed(content)
             need(not page.active, f"External load before consent in {name}: {[(x[0],x[1]) for x in page.active]}")
             if '/' not in name and not name.startswith('404'):
-                need(not page.noindex or name.startswith('carnet-'), f"Private-preview metadata in {name}")
-                need(page.canonical == [prefix+name] or name.startswith('carnet-') and len(page.canonical)==1, f"Missing or incorrect canonical in {name}")
+                if name in {"observatoire-recherche.html", "graphe-observatoire.html"}:
+                    need(page.noindex and not page.canonical, f"Research WIP must be excluded from indexing: {name}")
+                    # Defense in depth: no inline scripts, arbitrary remote resources,
+                    # forms, embeds, or base rebinding. Graph geometry uses local inline styles.
+                    expected_csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+                    need(page.csp == [expected_csp], f"Missing or relaxed research CSP: {name}")
+                else:
+                    need(not page.noindex or name.startswith('carnet-'), f"Private-preview metadata in {name}")
+                    need(page.canonical == [prefix+name] or name.startswith('carnet-') and len(page.canonical)==1, f"Missing or incorrect canonical in {name}")
             urls=page.links
         elif path.suffix==".css":
             urls=[v.strip().strip("\"'") for v in re.findall(r"url\(([^)]+)\)",content,re.I)]
@@ -296,6 +307,8 @@ def gate(folder, source, base, today=None):
     records=json.loads(catalog.read_text(encoding="utf-8"))["articles"]
     validate_file_names(files,policy,source,records)
     counts=projection(files["graphe-index.js"])
+    from observatoire_research_gate import validate_research
+    counts["observatoire_documentaire"] = validate_research(folder, source)
     validate_links(files,base)
     return {"date_paris":today.isoformat(),"files":len(files),"bytes":size,"sha256_manifest":sha(files["SHA256SUMS"]),"projection":counts,"mirror_slugs":[s for s,p in policy.items() if p]}, files, rows
 
