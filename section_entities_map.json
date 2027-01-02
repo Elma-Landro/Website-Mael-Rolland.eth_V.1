@@ -243,7 +243,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -292,7 +292,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -362,7 +362,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -376,7 +376,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -1622,7 +1622,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -2784,7 +2784,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -3385,7 +3385,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -3434,7 +3434,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -3504,7 +3504,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -3518,7 +3518,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -4799,7 +4799,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 3,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -5926,7 +5926,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -7983,7 +7983,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -8774,7 +8774,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -8823,7 +8823,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -8893,7 +8893,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -8907,7 +8907,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -10181,7 +10181,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -11153,7 +11153,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -13133,7 +13133,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -14000,10 +14000,10 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 5,
         "snippet_status": "proxy",
-        "direct_anchor_count": 0
+        "direct_anchor_count": 2
       },
       {
         "entity_id": "4c335587eb4e430996890cb179d9052c",
@@ -14049,7 +14049,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -14119,7 +14119,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -14133,7 +14133,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -15337,7 +15337,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -16386,7 +16386,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -16435,7 +16435,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -16505,7 +16505,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -16519,7 +16519,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -17723,7 +17723,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -19631,7 +19631,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -19981,10 +19981,10 @@
       },
       {
         "entity_id": "3960e7b3294c4364bca1b046734ef886",
-        "entity_name": "Conformité réglementaire",
+        "entity_name": "Conformité aux réglementations nationales",
         "occurrence_count": 1,
-        "snippet_status": "proxy",
-        "direct_anchor_count": 0
+        "snippet_status": "self",
+        "direct_anchor_count": 2
       },
       {
         "entity_id": "4ece5d2077c14b558480a3a80a7a550f",
@@ -21933,7 +21933,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -22458,21 +22458,21 @@
       },
       {
         "entity_id": "f979ff6cc3cd4861b1de30ec72463c7c",
-        "entity_name": "BIP-148 — Soft fork: SegWit UASF",
+        "entity_name": "BIP148 — attribution de la proposition UASF (12 mars 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
       },
       {
         "entity_id": "eeece02d7bd2411f94b4cffa2d816367",
-        "entity_name": "BIP-0034 — Mandatory block protocol update (Height in coinbase)",
+        "entity_name": "Déploiement de BIP34 — dernier bloc v1 (24 mars 2013)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
       },
       {
         "entity_id": "d25e5ffe06df4701bfc3755bdc9d1b31",
-        "entity_name": "BIPs 141, 143 & 147 — Soft fork: SegWit",
+        "entity_name": "Bitcoin Core 0.13.1 — publication du code SegWit (27 octobre 2016)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -24262,7 +24262,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -25102,10 +25102,10 @@
       },
       {
         "entity_id": "bb565b2132f5430eac529b953711be41",
-        "entity_name": "Altcoins, tokens et surcouches",
+        "entity_name": "Altcoins",
         "occurrence_count": 1,
         "snippet_status": "no-snippet",
-        "direct_anchor_count": 0
+        "direct_anchor_count": 9
       },
       {
         "entity_id": "11596aed3e4340fdb6811050176a3c74",
@@ -26899,7 +26899,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -31313,7 +31313,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -31362,7 +31362,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -31432,7 +31432,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -31446,7 +31446,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -32797,7 +32797,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -33678,7 +33678,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -33804,7 +33804,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -33909,7 +33909,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -33923,7 +33923,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -35701,7 +35701,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -36519,7 +36519,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -36631,7 +36631,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -36708,7 +36708,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -36722,7 +36722,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -37821,7 +37821,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -38507,7 +38507,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -39667,7 +39667,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -39779,7 +39779,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -39856,7 +39856,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -39870,7 +39870,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -41270,7 +41270,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -41892,7 +41892,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -42004,7 +42004,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -42081,7 +42081,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -42095,7 +42095,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -43397,7 +43397,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -44453,7 +44453,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -45069,7 +45069,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -45181,7 +45181,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -45258,7 +45258,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -45272,7 +45272,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -46609,7 +46609,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -47168,7 +47168,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -47756,10 +47756,10 @@
       },
       {
         "entity_id": "3960e7b3294c4364bca1b046734ef886",
-        "entity_name": "Conformité réglementaire",
+        "entity_name": "Conformité aux réglementations nationales",
         "occurrence_count": 1,
         "snippet_status": "no-snippet",
-        "direct_anchor_count": 0
+        "direct_anchor_count": 1
       },
       {
         "entity_id": "d8b2aecc33714e7dbe6864d9c18b6763",
@@ -47882,10 +47882,10 @@
       },
       {
         "entity_id": "bb565b2132f5430eac529b953711be41",
-        "entity_name": "Altcoins, tokens et surcouches",
+        "entity_name": "Altcoins",
         "occurrence_count": 1,
         "snippet_status": "no-snippet",
-        "direct_anchor_count": 0
+        "direct_anchor_count": 1
       },
       {
         "entity_id": "815d09b01606439b8ad159c4ec89eaad",
@@ -49083,7 +49083,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -49545,10 +49545,10 @@
       },
       {
         "entity_id": "d47c813a4d0c424cb80422ff6e6109f9",
-        "entity_name": "Sphère d’usage",
+        "entity_name": "Sphère d’usage réelle et financière",
         "occurrence_count": 1,
-        "snippet_status": "self",
-        "direct_anchor_count": 1
+        "snippet_status": "proxy",
+        "direct_anchor_count": 0
       },
       {
         "entity_id": "d8b2aecc33714e7dbe6864d9c18b6763",
@@ -51797,10 +51797,10 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 5,
         "snippet_status": "proxy",
-        "direct_anchor_count": 0
+        "direct_anchor_count": 2
       },
       {
         "entity_id": "4c335587eb4e430996890cb179d9052c",
@@ -51846,7 +51846,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -51916,7 +51916,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -51930,7 +51930,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -53232,7 +53232,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -54365,7 +54365,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -54414,7 +54414,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -54484,7 +54484,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -54498,7 +54498,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -55800,7 +55800,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 5,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -56562,21 +56562,21 @@
       },
       {
         "entity_id": "f979ff6cc3cd4861b1de30ec72463c7c",
-        "entity_name": "BIP-148 — Soft fork: SegWit UASF",
+        "entity_name": "BIP148 — attribution de la proposition UASF (12 mars 2017)",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
       },
       {
         "entity_id": "eeece02d7bd2411f94b4cffa2d816367",
-        "entity_name": "BIP-0034 — Mandatory block protocol update (Height in coinbase)",
+        "entity_name": "Déploiement de BIP34 — dernier bloc v1 (24 mars 2013)",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
       },
       {
         "entity_id": "d25e5ffe06df4701bfc3755bdc9d1b31",
-        "entity_name": "BIPs 141, 143 & 147 — Soft fork: SegWit",
+        "entity_name": "Bitcoin Core 0.13.1 — publication du code SegWit (27 octobre 2016)",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -57514,7 +57514,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -58499,7 +58499,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -59897,21 +59897,21 @@
       },
       {
         "entity_id": "f979ff6cc3cd4861b1de30ec72463c7c",
-        "entity_name": "BIP-148 — Soft fork: SegWit UASF",
+        "entity_name": "BIP148 — attribution de la proposition UASF (12 mars 2017)",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
       },
       {
         "entity_id": "eeece02d7bd2411f94b4cffa2d816367",
-        "entity_name": "BIP-0034 — Mandatory block protocol update (Height in coinbase)",
+        "entity_name": "Déploiement de BIP34 — dernier bloc v1 (24 mars 2013)",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
       },
       {
         "entity_id": "d25e5ffe06df4701bfc3755bdc9d1b31",
-        "entity_name": "BIPs 141, 143 & 147 — Soft fork: SegWit",
+        "entity_name": "Bitcoin Core 0.13.1 — publication du code SegWit (27 octobre 2016)",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -60135,7 +60135,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -61128,7 +61128,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -62366,7 +62366,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 2,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -64436,21 +64436,21 @@
       },
       {
         "entity_id": "f979ff6cc3cd4861b1de30ec72463c7c",
-        "entity_name": "BIP-148 — Soft fork: SegWit UASF",
+        "entity_name": "BIP148 — attribution de la proposition UASF (12 mars 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
       },
       {
         "entity_id": "eeece02d7bd2411f94b4cffa2d816367",
-        "entity_name": "BIP-0034 — Mandatory block protocol update (Height in coinbase)",
+        "entity_name": "Déploiement de BIP34 — dernier bloc v1 (24 mars 2013)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
       },
       {
         "entity_id": "d25e5ffe06df4701bfc3755bdc9d1b31",
-        "entity_name": "BIPs 141, 143 & 147 — Soft fork: SegWit",
+        "entity_name": "Bitcoin Core 0.13.1 — publication du code SegWit (27 octobre 2016)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -67829,7 +67829,7 @@
       },
       {
         "entity_id": "bb565b2132f5430eac529b953711be41",
-        "entity_name": "Altcoins, tokens et surcouches",
+        "entity_name": "Altcoins",
         "occurrence_count": 1,
         "snippet_status": "no-snippet",
         "direct_anchor_count": 0
@@ -69123,10 +69123,10 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
-        "direct_anchor_count": 0
+        "direct_anchor_count": 1
       },
       {
         "entity_id": "6414d87541f941a0b428c536ce72e032",
@@ -69200,7 +69200,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -69298,7 +69298,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -69312,7 +69312,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -70383,7 +70383,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -70978,7 +70978,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -72160,7 +72160,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -72286,7 +72286,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -72391,7 +72391,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -72405,7 +72405,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -73476,7 +73476,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -74078,7 +74078,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -75190,7 +75190,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -75253,7 +75253,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -75351,7 +75351,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -75365,7 +75365,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -76429,7 +76429,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -77024,7 +77024,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -77674,7 +77674,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -77800,7 +77800,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -77905,7 +77905,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -77919,7 +77919,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -79165,7 +79165,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -79928,7 +79928,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -80613,7 +80613,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -80676,7 +80676,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -80774,7 +80774,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -80788,7 +80788,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -81852,7 +81852,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -82447,7 +82447,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -83097,7 +83097,7 @@
       },
       {
         "entity_id": "3b17f5b612b54376963e5aa7fe13fff8",
-        "entity_name": "Protocole et couche de base",
+        "entity_name": "Protocole Bitcoin",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -83160,7 +83160,7 @@
       },
       {
         "entity_id": "0ec8d4683eb14f49a2b5dd37ac2c8858",
-        "entity_name": "InfrastructureEvent — Bitcoin Faucet",
+        "entity_name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -83258,7 +83258,7 @@
       },
       {
         "entity_id": "92481a368bd24325a8990decb62e666b",
-        "entity_name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+        "entity_name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -83272,7 +83272,7 @@
       },
       {
         "entity_id": "6c92b4f54bb54499b7e2d2c0625fccf7",
-        "entity_name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+        "entity_name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -84336,7 +84336,7 @@
       },
       {
         "entity_id": "8447170cc50543d3958c39269c4b35b2",
-        "entity_name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+        "entity_name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -84931,7 +84931,7 @@
       },
       {
         "entity_id": "3097f3ada89146d89f300ae74fb85ada",
-        "entity_name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+        "entity_name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
         "occurrence_count": 1,
         "snippet_status": "proxy",
         "direct_anchor_count": 0
@@ -85527,10 +85527,10 @@
       },
       {
         "entity_id": "bb565b2132f5430eac529b953711be41",
-        "entity_name": "Altcoins, tokens et surcouches",
+        "entity_name": "Altcoins",
         "occurrence_count": 1,
         "snippet_status": "no-snippet",
-        "direct_anchor_count": 0
+        "direct_anchor_count": 4
       },
       {
         "entity_id": "5e4c337b84714fb086d36f65b4805fe6",
@@ -86740,7 +86740,7 @@
       },
       {
         "entity_id": "bb565b2132f5430eac529b953711be41",
-        "entity_name": "Altcoins, tokens et surcouches",
+        "entity_name": "Altcoins",
         "occurrence_count": 1,
         "snippet_status": "no-snippet"
       },

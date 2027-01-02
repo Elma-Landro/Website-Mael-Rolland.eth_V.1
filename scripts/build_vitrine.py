@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
-from vitrine_discovery import apply_discovery, private_site, TEXT_FILES
+from vitrine_discovery import apply_discovery, private_site, TEXT_FILES, WIP_PAGES
 
 from build_cv_previews import preview_paths
 from vitrine_graph_projection import GRAPH, ANCHORS, INDEX, write_index
@@ -19,11 +19,13 @@ from vitrine_graph_projection import GRAPH, ANCHORS, INDEX, write_index
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("404 collaborate contact crisis curriculum cv index observatoire "
          "rare-pepe soutenance soutenance-edition talks these").split()
-ONE = "graphe lecteur plan-du-site sitemap".split()
+ONE = "graphe lecteur plan-du-site sitemap".split() + sorted(p.removesuffix(".html") for p in WIP_PAGES)
 OWNER_GRAPH_FILES = [GRAPH, ANCHORS, "section-headings-map.json", "section_entities_map.json",
                      "section_overrides.json", "story-presets.mjs", "sections.helpers.js"]
 FILES = """style.css profil.css accueil.css rare-pepe.css observatoire.css
 observatoire.js sitemap.xml cv-preview.js graphe.lecture.css graphe.lecture.js
+observatoire-recherche.css observatoire-recherche.js observatoire-recherche-data.js
+graphe-observatoire.css graphe-observatoire.lecture.js graphe-observatoire-index.js
 favicon_16x16.png favicon_32x32.png assets/Mael_Rolland_CV_Court2026.html
 assets/MD/lecture.md assets/MD/05_glossary_EN.md assets/MD/05_glossaire_annexes_FR_depot.md assets/MD/06_resume_FR_depot.md
 assets/MD/07_bibliographie_FR_depot.md assets/MD/style.css LICENSE robots.txt llms.txt""".split()
@@ -237,7 +239,7 @@ def assemble(target, base, compress, offline, private_preview, owner_graph=False
         raise ValueError("Check official thesis PDF")
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
     urls = {e.text.removeprefix(BASE+"/") for e in sitemap.findall("{*}url/{*}loc")}
-    expected = (pages - {"404.html","404-fr.html","graphe-atelier.html"}) | set(TEXT_FILES)
+    expected = (pages - ({"404.html","404-fr.html","graphe-atelier.html"} | WIP_PAGES)) | set(TEXT_FILES)
     if urls != expected:
         raise ValueError(f"Review sitemap: {urls ^ expected}")
     # Public document hashes must agree with the files actually linked.
@@ -266,6 +268,8 @@ def assemble(target, base, compress, offline, private_preview, owner_graph=False
         else:
             shutil.copyfile(source,dest)
     write_index(target, ROOT)
+    from observatoire_research_gate import validate_research
+    validate_research(target, ROOT)
     paths.add(INDEX)
     from vitrine_legal import apply_legal
     apply_legal(target, pages, paths)

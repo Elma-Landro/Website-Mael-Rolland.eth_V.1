@@ -15,18 +15,18 @@ const {prepare, search, scene, select, ui, notes, picks} = window.GrapheLecture;
 const packed = JSON.parse(read('graphe-index.js').match(/^window\.grapheIndex = (.*);\s*$/s)[1]);
 const model = prepare(packed);
 const initMS = performance.now() - start;
-assert.equal(model.nodes.length,535);
-assert.equal(packed.links.length,2493);
-assert.equal(model.anchors.size,25);
-assert.equal(model.nodes.filter(n=>n.kind==='SourceQuote').length,112);
+assert.equal(model.nodes.length,547);
+assert.equal(packed.links.length,2534);
+assert.equal(model.anchors.size,23);
+assert.equal(model.nodes.filter(n=>n.kind==='SourceQuote').length,120);
 assert.equal(packed.reviewOmitted,42);
-assert.equal(packed.supplementOmitted,92);
-assert.equal(packed.policyOmitted,643);
-assert.equal(packed.collapsedRelations,22);
+assert.equal(packed.supplementOmitted,563);
+assert.equal(packed.policyOmitted,658);
+assert.equal(packed.collapsedRelations,29);
 assert.equal(packed.projectionFormat,'consultation-projection-v2');
 const first = select(model,new URLSearchParams()).node;
 const routes=['923f4b0f','6baa8059','de6da7fa','a444085b','a078b1b2'];
-const expectedOpening={'923f4b0f':[6,0], '6baa8059':[3,1], de6da7fa:[1,3], a444085b:[3,3], a078b1b2:[5,0]};
+const expectedOpening={'923f4b0f':[6,0], '6baa8059':[3,1], de6da7fa:[1,4], a444085b:[3,3], a078b1b2:[5,0]};
 let openingLines=0,openingShortcuts=0;
 for (const key of routes) {
   const n = model.byKey.get(key);
@@ -49,7 +49,7 @@ for (const key of routes) {
   assert.match(ui(model,true).detail(n),/Thesis · p\. \d+/);
 }
 assert.equal(openingLines,18);
-assert.equal(openingShortcuts,7);
+assert.equal(openingShortcuts,8);
 assert.ok(scene(first,true).lines.length>=2);
 assert.ok(scene(first,false).lines.length>=2);
 assert.equal(search(model,'monetisation')[0].key,'de6da7fa');
@@ -127,7 +127,7 @@ for (const n of model.nodes) {
 const page = read('graphe.html');
 assert.equal((page.match(/id="drawing"/g)||[]).length,1);
 assert.match(page,/src="graphe-index\.js"/);
-assert.doesNotMatch(read('graphe.lecture.js'), /grc20-these-mael-rolland-v115\.json|narrative-anchors\.json/);
+assert.doesNotMatch(read('graphe.lecture.js'), /grc20-these-mael-rolland-v\d+\.json|narrative-anchors\.json/);
 const owner=existsSync(join(dir,'graphe-atelier.html'));
 if (owner) {
   assert.match(page,/id="advanced" href="graphe-atelier.html"/);

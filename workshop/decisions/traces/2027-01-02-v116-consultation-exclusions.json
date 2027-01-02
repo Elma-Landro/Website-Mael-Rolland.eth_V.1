@@ -1,0 +1,338 @@
+{
+  "schema": "projection-exclusions-v116",
+  "sourceSha256": "9752bcea40ab1c420b2cebd0c1438eede1bfd1fbf9e0633fdb59cccba0011472",
+  "sourceGraph": "grc20-these-mael-rolland-v116.json",
+  "sourcePdfSha256": "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652",
+  "scope": "Exclusions de consultation, pas suppressions du graphe canonique. Les traces historiques v115 restent inchangées.",
+  "displayReview": [
+    {
+      "indexZeroBased": 37,
+      "from": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "predicate": "inspired by",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "hNzygJHuwh1vYfX5Ewmmd8"
+    },
+    {
+      "indexZeroBased": 49,
+      "from": "ed7b68eeb3114b32a7ab0baabd62cc5a",
+      "predicate": "caused crisis",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "1ZqnAVxGEe8epPFtJBmPVA"
+    },
+    {
+      "indexZeroBased": 121,
+      "from": "e3742113c4674c52930e54ff203f0ac6",
+      "predicate": "caused crisis",
+      "to": "a4553092b4a94a52a56858474c8da2c9",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "sHYE4Dc8mb8HxZJPzymAuw"
+    },
+    {
+      "indexZeroBased": 220,
+      "from": "933ea1ffffba4a38ac567d3c55cd8e73",
+      "predicate": "inspired by",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "npFRgf2dZiaj3sciG7uWja"
+    },
+    {
+      "indexZeroBased": 234,
+      "from": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "predicate": "inspired by",
+      "to": "f4b9aff00c1976c266295ed020e3c8e2",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "UxbgtjFnwq2hUYpKcsBUwn"
+    },
+    {
+      "indexZeroBased": 502,
+      "from": "c4eab4f4b3f54162b2404b3da684b840",
+      "predicate": "caused crisis",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "8jJHf5LdCanM5HV6XmUfwf"
+    },
+    {
+      "indexZeroBased": 503,
+      "from": "e2cdb978bbdd4119aa946a271051a753",
+      "predicate": "caused crisis",
+      "to": "4d915f21188945fbb8c5b856f1362640",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "1ytZBk6ba4NJ7txYDvPB1t"
+    },
+    {
+      "indexZeroBased": 543,
+      "from": "2cc2e87266524c59bfd887bd0280661a",
+      "predicate": "created",
+      "to": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "C6yj6BpkDJzM9dBoXu3KR1"
+    },
+    {
+      "indexZeroBased": 563,
+      "from": "49ce14952768472a9fe4c0c8f712e2e9",
+      "predicate": "created",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "gz9Zur9cTA5F3mNQfkkYUC"
+    },
+    {
+      "indexZeroBased": 2946,
+      "from": "9784ca2f71354c4f86e70e540ce64ea3",
+      "predicate": "inspired by",
+      "to": "5fd4d8dcdc404c1998aa8015ff944ecb",
+      "reason": "Retrait de la projection antérieure maintenu"
+    },
+    {
+      "indexZeroBased": 2953,
+      "from": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "predicate": "inspired by",
+      "to": "933ea1ffffba4a38ac567d3c55cd8e73",
+      "reason": "Retrait de la projection antérieure maintenu"
+    },
+    {
+      "indexZeroBased": 2957,
+      "from": "5fd4d8dcdc404c1998aa8015ff944ecb",
+      "predicate": "inspired by",
+      "to": "9784ca2f71354c4f86e70e540ce64ea3",
+      "reason": "Retrait de la projection antérieure maintenu"
+    },
+    {
+      "indexZeroBased": 2979,
+      "from": "f4b9aff00c1976c266295ed020e3c8e2",
+      "predicate": "inspired by",
+      "to": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "reason": "Retrait de la projection antérieure maintenu"
+    },
+    {
+      "indexZeroBased": 2981,
+      "from": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "predicate": "inspired by",
+      "to": "2956b3b87db1448f8a2ddde82d39e9c9",
+      "reason": "Retrait de la projection antérieure maintenu"
+    },
+    {
+      "indexZeroBased": 3163,
+      "from": "09fcce1d9ae8400bbe50931845ded369",
+      "predicate": "affiliated with",
+      "to": "fe98ae72d33a49208a2d301d9a46e156",
+      "reason": "Retrait de la projection antérieure maintenu"
+    },
+    {
+      "indexZeroBased": 3191,
+      "from": "ad19591afb62496e90aba4dd1d65d1ef",
+      "predicate": "affiliated with",
+      "to": "ab4096771e454ece84ae3a904dad36ea",
+      "reason": "Retrait de la projection antérieure maintenu"
+    },
+    {
+      "indexZeroBased": 4377,
+      "from": "f266d482c99043ce809e7106960c93e0",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r93c245092e0a48b0a6621f"
+    },
+    {
+      "indexZeroBased": 4378,
+      "from": "09fcce1d9ae8400bbe50931845ded369",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r64a5a4b9e4ab4194a33707"
+    },
+    {
+      "indexZeroBased": 4427,
+      "from": "7b29b0d2d8404396bbaa5742e07d8f21",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r8fd684ef573b4890bbef3b"
+    },
+    {
+      "indexZeroBased": 4428,
+      "from": "d642ff3e0fd04625ac7d6c6a95aca5d2",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "rc2e6c11b3f654809916dc2"
+    },
+    {
+      "indexZeroBased": 4429,
+      "from": "5479509f9ca84a06a2aa3a9a2e63f1f8",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "rc0add4cbbe394b3fbf184e"
+    },
+    {
+      "indexZeroBased": 4430,
+      "from": "4c741e8749314b5e888f93ee5c76677e",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "rab6862e8e5af4f12a0b501"
+    },
+    {
+      "indexZeroBased": 4431,
+      "from": "6507ded1532f40d89dfe61550b5bd7cb",
+      "predicate": "affiliated with",
+      "to": "a444085b9b2d4ea1aa734f7e25db6a6c",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r2ed77eafb3764674a05339"
+    },
+    {
+      "indexZeroBased": 4502,
+      "from": "ed7476ec5a5040a281789a0b83cd4b90",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r7126afa631614dd5a2de7c"
+    },
+    {
+      "indexZeroBased": 4508,
+      "from": "2cc2e87266524c59bfd887bd0280661a",
+      "predicate": "caused crisis",
+      "to": "db9a125c4c7a4d03bd19d3dc8c474a9e",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r6fc60114d1b2452a8556af"
+    },
+    {
+      "indexZeroBased": 4509,
+      "from": "7b29b0d2d8404396bbaa5742e07d8f21",
+      "predicate": "affiliated with",
+      "to": "a22f20aea49d4f86ab927e9c71d0a850",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "ra8120c568cb6468da643ff"
+    },
+    {
+      "indexZeroBased": 4510,
+      "from": "ed7476ec5a5040a281789a0b83cd4b90",
+      "predicate": "affiliated with",
+      "to": "a22f20aea49d4f86ab927e9c71d0a850",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r9c246e6b4de043be99416c"
+    },
+    {
+      "indexZeroBased": 4511,
+      "from": "4399f9aaf36a48db9bed14aff8f3b109",
+      "predicate": "affiliated with",
+      "to": "a22f20aea49d4f86ab927e9c71d0a850",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r70098b43187144f687f357"
+    },
+    {
+      "indexZeroBased": 5071,
+      "from": "fb0eeba9b7474ed286cdb934791d022d",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r769427302b4740abbbb8cd"
+    },
+    {
+      "indexZeroBased": 5085,
+      "from": "d70884e543e042b3b958af33d880b619",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "ra1985a445d8144d1b93d6a"
+    },
+    {
+      "indexZeroBased": 5094,
+      "from": "13989b28210b4313a20754a322f64cdb",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r53a3f9397a6849e08c0493"
+    },
+    {
+      "indexZeroBased": 5109,
+      "from": "5906a40da0324b92a5178f6aac6e7184",
+      "predicate": "affiliated with",
+      "to": "ed76fa7b8f0f4bff8201cb8223c1e09d",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r0774ce26d3af4221b93aee"
+    },
+    {
+      "indexZeroBased": 5110,
+      "from": "ed76fa7b8f0f4bff8201cb8223c1e09d",
+      "predicate": "affiliated with",
+      "to": "5906a40da0324b92a5178f6aac6e7184",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "rd2fc7f6f3b3c4ea6b308ec"
+    },
+    {
+      "indexZeroBased": 5115,
+      "from": "5995286495544a848363ce1964e72887",
+      "predicate": "affiliated with",
+      "to": "3a486f75b5d449c1a903e3019afb82e5",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r97c29096b3db477896229a"
+    },
+    {
+      "indexZeroBased": 5118,
+      "from": "c157790787f842a385fe46a62f07fd43",
+      "predicate": "affiliated with",
+      "to": "f4fa0d2621154a349e948e275efdacd3",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "r1078769db5b5474996f3d5"
+    },
+    {
+      "indexZeroBased": 19308,
+      "from": "5cf3c3e7fefd424280ef88908b0add9b",
+      "predicate": "caused crisis",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "97c9d2ab44b14be5b01554"
+    },
+    {
+      "indexZeroBased": 19373,
+      "from": "7e848d1ec0cc48b99712469d666395bf",
+      "predicate": "appears in section",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "e122fba8085ba01af05f1dbb262f9491"
+    },
+    {
+      "indexZeroBased": 19374,
+      "from": "bb935455a9754ce290e4ac350239978e",
+      "predicate": "appears in section",
+      "to": "e2cdb978bbdd4119aa946a271051a753",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "39a16de6d3777c3b67fc6169cc9dddfa"
+    },
+    {
+      "indexZeroBased": 19375,
+      "from": "eccebadfbfc24deb8c5e160e9289f3fa",
+      "predicate": "appears in section",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "8d523be17c832b347c43b96d4d0ae12a"
+    },
+    {
+      "indexZeroBased": 19376,
+      "from": "764a775ae8c74db990354cf0a7e8d0db",
+      "predicate": "appears in section",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "ecb835810020c0e72bc4794fd10efb50"
+    },
+    {
+      "indexZeroBased": 19411,
+      "from": "53e16cb611ff4dd6997b42194419652d",
+      "predicate": "appears in section",
+      "to": "d35d720e1fa24d9fbe665a90ac0abc73",
+      "reason": "Retrait de la projection antérieure maintenu",
+      "id": "f6e933ae6a75b78fbd911317f0b802fe"
+    },
+    {
+      "indexZeroBased": 19414,
+      "from": "72d182705407492c",
+      "predicate": "contributes to",
+      "to": "e3b7d91585004ef7a392934a0b37292f",
+      "reason": "missing_from",
+      "id": "9dee2daa2afa4212f6369b059e0cf78c"
+    }
+  ]
+}

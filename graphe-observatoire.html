@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphe documentaire de l’Observatoire · Maël Rolland</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="Suivre les acteurs, les concepts et les sources de la thèse de Maël Rolland sur la gouvernance de Bitcoin et d’Ethereum. Graphe de recherche en cours de construction.">
+  <link rel="icon" href="favicon_32x32.png">
+  <link rel="stylesheet" href="graphe.lecture.css">
+  <script defer src="graphe-observatoire-index.js"></script>
+  <link rel="stylesheet" href="graphe-observatoire.css">
+  <script defer src="graphe-observatoire.lecture.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" id="home" href="index-fr.html">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 24 16 6l11 18H5l11-6 11 6M16 6v12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M2 21h6v6H2zM13 3h6v6h-6zM24 21h6v6h-6zM13 15h6v6h-6z" fill="currentColor"/>
+      </svg>
+      Maël Rolland
+    </a>
+    <nav aria-label="Site">
+      <a href="these-fr.html" id="thesis">Thèse</a>
+      <a href="lecteur.html" id="reader">Lecteur</a>
+      <a id="language" href="graphe-observatoire.html?lang=en" lang="en" hreflang="en">EN</a>
+      <button id="theme" aria-label="Changer de thème" title="Changer de thème">◐</button>
+    </nav>
+  </header>
+  <main>
+    <aside class="experimental-warning" role="note"><strong>Projection documentaire · travail en cours / Documentary projection · work in progress</strong><p id="projection-summary">Sélection documentaire reliée à l’Observatoire ; le graphe général demeure distinct.</p><a href="observatoire-recherche.html">← Observatoire de recherche</a> · <a href="graphe.html">Graphe général</a></aside>
+    <div class="mast">
+      <div>
+        <div class="eyebrow"><span lang="fr">Au-delà des codes</span><span class="wip" id="wip">Travail en cours</span></div>
+        <h1>Graphe documentaire de l’Observatoire</h1>
+      </div>
+      <form role="search" autocomplete="off" hidden>
+        <label for="query" id="search-label">Rechercher dans le graphe</label>
+        <input id="query" type="search" placeholder="The DAO, monnaie, gouvernance…" maxlength="150" aria-controls="matches">
+        <div id="matches" hidden></div>
+      </form>
+    </div>
+    <div id="loading" aria-live="polite">
+      <p>Chargement de la carte…</p>
+      <noscript>Activez JavaScript pour explorer les liens. <a href="these-fr.html">Consulter la thèse</a></noscript>
+    </div>
+    <div id="explore" hidden>
+      <nav id="routes" aria-label="Points de départ"></nav>
+      <p id="notice" role="alert" hidden></p>
+      <p id="consultation-scope" class="hint">Consultation partielle · des données de travail sont conservées hors de ce paquet.</p>
+      <details id="public-catalogue">
+        <summary id="catalogue-title">Acteurs, repères historiques et mentions bibliographiques</summary>
+        <div id="catalogue-entries"></div>
+      </details>
+      <div class="workspace">
+        <section id="map" aria-label="Graphe">
+          <div class="map-bar">
+            <button type="button" id="back" hidden>← Retour</button>
+            <button type="button" id="read-entry" data-read>Lire la fiche ↓</button>
+            <span id="map-scope"></span>
+          </div>
+          <div id="drawing" class="lang-fr" lang="fr"></div>
+          <div class="hint" id="hint">Sélectionnez un nœud pour afficher sa fiche et ses liens.</div>
+        </section>
+        <article aria-labelledby="name">
+          <div id="detail"></div>
+          <div id="list"></div>
+        </article>
+      </div>
+    </div>
+    <footer>
+      <p id="method">GRC20 · v116 · Projection de consultation partielle. Les relations relues renvoient à leur contexte dans le PDF ; les autres liens restent à vérifier. La thèse déposée fait référence.</p>
+      <!-- owner-graph-link -->
+    </footer>
+  </main>
+</body>
+</html>

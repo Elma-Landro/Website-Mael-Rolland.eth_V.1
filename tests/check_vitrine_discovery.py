@@ -18,7 +18,7 @@ from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build_vitrine import build, BASE
-from vitrine_discovery import apply_discovery, TEXT_FILES
+from vitrine_discovery import apply_discovery, TEXT_FILES, WIP_PAGES
 
 
 class Page(HTMLParser):
@@ -74,7 +74,11 @@ def check_public(root, base):
                 assert linked in urls
                 assert {x.get("href") for x in urls[linked].findall("{*}link")} == set(variants)
     all_pages = {f.name for f in root.glob("*.html") if not f.name.startswith("404")}
-    assert all(base + "/" + page in urls for page in all_pages)
+    assert all(base + "/" + page in urls for page in all_pages - WIP_PAGES)
+    for name in all_pages & WIP_PAGES:
+        assert base + "/" + name not in urls
+        page = Page(root / name)
+        assert page.meta("robots") == ["noindex, nofollow, noarchive, nosnippet"] and not page.hrefs("canonical")
     llms = (root / "llms.txt").read_text()
     assert llms.startswith("# Maël Rolland")
     internal = [x for x in re.findall(r"\]\(([^)]+)\)", llms)

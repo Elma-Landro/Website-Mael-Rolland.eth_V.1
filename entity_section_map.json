@@ -9547,7 +9547,7 @@
   },
   "6b444dfd2cfe4786a214e3edef593d35": {
     "name": "The DAO ICO",
-    "type": "CrisisEvent",
+    "type": "InfrastructureEvent",
     "sections": [
       {
         "section_key": "III.2.1",
@@ -20772,7 +20772,7 @@
     ]
   },
   "f979ff6cc3cd4861b1de30ec72463c7c": {
-    "name": "BIP-148 — Soft fork: SegWit UASF",
+    "name": "BIP148 — attribution de la proposition UASF (12 mars 2017)",
     "type": "CrisisEvent",
     "sections": [
       {
@@ -20814,8 +20814,8 @@
     ]
   },
   "eeece02d7bd2411f94b4cffa2d816367": {
-    "name": "BIP-0034 — Mandatory block protocol update (Height in coinbase)",
-    "type": "CrisisEvent",
+    "name": "Déploiement de BIP34 — dernier bloc v1 (24 mars 2013)",
+    "type": "ProtocolChange",
     "sections": [
       {
         "section_key": "III.1.2",
@@ -20856,7 +20856,7 @@
     ]
   },
   "d25e5ffe06df4701bfc3755bdc9d1b31": {
-    "name": "BIPs 141, 143 & 147 — Soft fork: SegWit",
+    "name": "Bitcoin Core 0.13.1 — publication du code SegWit (27 octobre 2016)",
     "type": "CrisisEvent",
     "sections": [
       {
@@ -22596,7 +22596,7 @@
     ]
   },
   "d47c813a4d0c424cb80422ff6e6109f9": {
-    "name": "Sphère d’usage",
+    "name": "Sphère d’usage réelle et financière",
     "type": "InfrastructureDomain",
     "sections": [
       {
@@ -22632,7 +22632,7 @@
     ]
   },
   "3960e7b3294c4364bca1b046734ef886": {
-    "name": "Conformité réglementaire",
+    "name": "Conformité aux réglementations nationales",
     "type": "InfrastructureDomain",
     "sections": [
       {
@@ -22644,7 +22644,7 @@
     ]
   },
   "3b17f5b612b54376963e5aa7fe13fff8": {
-    "name": "Protocole et couche de base",
+    "name": "Protocole Bitcoin",
     "type": "InfrastructureDomain",
     "sections": [
       {
@@ -27042,7 +27042,7 @@
     ]
   },
   "0ec8d4683eb14f49a2b5dd37ac2c8858": {
-    "name": "InfrastructureEvent — Bitcoin Faucet",
+    "name": "InfrastructureEvent — Annonce du faucet de Gavin Andresen",
     "type": "InfrastructureEvent",
     "sections": [
       {
@@ -30570,7 +30570,7 @@
     ]
   },
   "92481a368bd24325a8990decb62e666b": {
-    "name": "InfrastructureEvent — Nakamoto réserve le nom de domaine bitcoin.org",
+    "name": "InfrastructureEvent — Enregistrement du domaine bitcoin.org",
     "type": "InfrastructureEvent",
     "sections": [
       {
@@ -31050,7 +31050,7 @@
     ]
   },
   "6c92b4f54bb54499b7e2d2c0625fccf7": {
-    "name": "InfrastructureEvent — Publication du code Bitcoin v0.1",
+    "name": "InfrastructureEvent — Annonce et mise à disposition de Bitcoin v0.1",
     "type": "InfrastructureEvent",
     "sections": [
       {
@@ -82386,7 +82386,7 @@
     ]
   },
   "8447170cc50543d3958c39269c4b35b2": {
-    "name": "Kraken / Southurst 2016 — Trading Ethereum Classic after DAO fork",
+    "name": "Kraken / Southurst 2016 — Kraken to Support Direct DAO Token Trading for Fiat Currency",
     "type": "Reference",
     "sections": [
       {
@@ -111102,7 +111102,7 @@
     ]
   },
   "3097f3ada89146d89f300ae74fb85ada": {
-    "name": "InfrastructureEvent — CME : marchés futurs Bitcoin (2017)",
+    "name": "InfrastructureEvent — Lancement des contrats à terme Bitcoin au CME (17 décembre 2017)",
     "type": "InfrastructureEvent",
     "sections": [
       {

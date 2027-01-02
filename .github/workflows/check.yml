@@ -145,6 +145,8 @@ jobs:
           python3 scripts/build_vitrine.py "$RUNNER_TEMP/vitrine-prive" --preview-url https://review.chatgpt.site
           python3 tests/check_vitrine_discovery.py "$RUNNER_TEMP/vitrine-public" "$RUNNER_TEMP/vitrine-prive" --http
           python3 tests/check_carnet_release.py "$RUNNER_TEMP/vitrine-public" "$RUNNER_TEMP/vitrine-prive"
+          node tests/check_observatoire_matrix.cjs "$RUNNER_TEMP/vitrine-public"
+          node tests/check_observatoire_graph.cjs "$RUNNER_TEMP/vitrine-public"
           node --check assets/MD/carnet-source/carnet-theme.js
           python3 tests/test_release_vitrine.py
           python3 scripts/release_vitrine.py "$RUNNER_TEMP/vitrine-public" --base-url https://elma-landro.github.io/Website-Mael-Rolland.eth_V.1

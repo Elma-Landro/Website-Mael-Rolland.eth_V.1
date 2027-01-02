@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Conservative, read-only public graph projection, specifically pinned to v115.
+"""Conservative, read-only public graph projection, specifically pinned to v116.
 
 No canonical graph attributes/descriptions/quotes are serialized. A term being
 attested in the deposited PDF is a publication-scope check, not an evidentiary
@@ -15,17 +15,17 @@ import subprocess
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-GRAPH = "grc20-these-mael-rolland-v115.json"
+GRAPH = "grc20-these-mael-rolland-v116.json"
 ANCHORS = "narrative-anchors.json"
 PDF = "assets/pdf/ROLLAND_Mael_These_Complete.pdf"
-TRACE = "workshop/decisions/traces/2026-12-28_graphe-v2.json"
-SUPPLEMENT = "workshop/decisions/traces/2027-01-01-consultation-supplement.json"
+TRACE = "workshop/decisions/traces/2027-01-02-v116-consultation-exclusions.json"
+SUPPLEMENT = "workshop/decisions/traces/2027-01-02-v116-consultation-holds.json"
 INDEX = "graphe-index.js"
-GRAPH_DIGEST = "eac0d62a7c0b0ced2672b20c83317335a1d0670dd9295e1dac53a88d1fd4de43"
+GRAPH_DIGEST = "9752bcea40ab1c420b2cebd0c1438eede1bfd1fbf9e0633fdb59cccba0011472"
 PDF_DIGEST = "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652"
 SCOPE = "consultation-projection-v2"
-REVIEW = "workshop/decisions/traces/2027-01-01-consultation-public-review.json"
-LOCATORS = "workshop/decisions/traces/2027-01-01-consultation-page-locators.json"
+REVIEW = "workshop/decisions/traces/2027-01-02-v116-consultation-public-review.json"
+LOCATORS = "workshop/decisions/traces/2027-01-02-v116-consultation-page-locators.json"
 # Exact list of scope-eligible, already proposed V2 route/pick/label keys.
 # Awemany (Person) intentionally excluded; no other actor/editorial node is
 # silently promoted by adding a JS note. Review this list before publication.
@@ -59,8 +59,8 @@ def verified_page_index(root):
     if (ledger.get("schema"),ledger.get("sourceSha256"),ledger.get("sourcePdfSha256")) != ("consultation-page-locators-v2",GRAPH_DIGEST,PDF_DIGEST):
         raise ValueError("Page locator evidence changed")
     pages=ledger["pages"]
-    if len(pages)!=118 or any(type(p) is not int or not 1<=p<=382 for p in pages.values()):
-        raise ValueError("Expected 118 single-page strict locators")
+    if len(pages)!=128 or any(type(p) is not int or not 1<=p<=382 for p in pages.values()):
+        raise ValueError("Expected 128 single-page strict locators")
     return pages
 
 
@@ -166,7 +166,7 @@ def review_data(graph, ledger, excluded):
 
 
 def project(graph, anchors, located, trace, supplement, deposited_text, ledger):
-    if graph["space"]["version"] != "v115" or trace.get("sourceSha256") != GRAPH_DIGEST:
+    if graph["space"]["version"] != "v116" or trace.get("sourceSha256") != GRAPH_DIGEST:
         raise ValueError("A different canonical graph requires scope review")
     kinds = {t["id"]:t["name"] for t in graph["types"]}
     relnames = {t["id"]:t["name"] for t in graph["relation_types"]}
@@ -174,7 +174,7 @@ def project(graph, anchors, located, trace, supplement, deposited_text, ledger):
     if supplement.get("sourceSha256") != GRAPH_DIGEST or supplement.get("sourcePdfSha256") != PDF_DIGEST:
         raise ValueError("Supplemental review ledger must match graph and PDF")
     previous_excluded = resolve_exclusions(graph, trace)
-    newly_excluded = resolve_exclusions(graph, supplement, expected=92)
+    newly_excluded = resolve_exclusions(graph, supplement, expected=563)
     if previous_excluded & newly_excluded:
         raise ValueError("Duplicate relation between exclusion ledgers")
     excluded = previous_excluded | newly_excluded
@@ -286,7 +286,7 @@ def project(graph, anchors, located, trace, supplement, deposited_text, ledger):
         a,b = marker["primaryEntityId"], marker["sourceQuoteId"]
         if a in positions and b in positions and nodes[positions[b]][1] == "SourceQuote":
             kept_anchors.append([marker["id"],a,b])
-    return {"projectionFormat":SCOPE,"version":"v115","nodes":nodes,"links":links,
+    return {"projectionFormat":SCOPE,"version":"v116","nodes":nodes,"links":links,
             "anchors":kept_anchors,"reviewedLinks":reviewed_links,"reviewOmitted":len(previous_excluded),
             "supplementOmitted":len(newly_excluded),"policyOmitted":withheld_policy,
             "collapsedRelations":collapsed}

@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / 'assets/pdf/ROLLAND_Mael_These_Complete.pdf'
 PDF_SHA256 = '563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652'
-GRAPH = ROOT / 'grc20-these-mael-rolland-v115.json'
+GRAPH = ROOT / 'grc20-these-mael-rolland-v116.json'
 DISPLAY = ROOT / 'graphe.citations.js'
 
 

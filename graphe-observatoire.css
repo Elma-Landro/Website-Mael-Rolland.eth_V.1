@@ -1,0 +1,4 @@
+/* Experimental overlay only */
+.experimental-warning{padding:1rem;margin:1rem 0;border:2px solid #79d7ff;border-radius:.5rem;background:var(--paper);color:var(--ink)}
+.experimental-warning p{margin:.5rem 0}
+#drawing .experimental-wire{stroke:#79d7ff;stroke-width:3;stroke-dasharray:11 3 2 3}
