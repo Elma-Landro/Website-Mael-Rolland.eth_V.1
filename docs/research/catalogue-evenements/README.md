@@ -2,7 +2,7 @@
 
 **Ce dossier ne fait pas partie du graphe GRC-20.** Il conserve un instrument de travail du chantier de valorisation de la thèse : un catalogue d'événements construit par croisement du graphe `grc20-these-mael-rolland-v97.json` avec un catalogue de calibrage établi à la lecture du texte.
 
-Le catalogue n’est pas à lui seul une source d’autorité pour le graphe. Les versions historiques restent des instruments de travail ; seule la sélection documentaire explicitement contrôlée de la v3-5 alimente la consultation et sa recette croisée avec le graphe v116. Le CSV complet et le journal de corrections restent hors du paquet public.
+Le catalogue n’est pas à lui seul une source d’autorité pour le graphe. Les versions historiques restent des instruments de travail ; seule la sélection documentaire explicitement contrôlée reconduite dans la v3-6 alimente la consultation et sa recette croisée avec le graphe v117. Le CSV complet et le journal de corrections restent hors du paquet public.
 
 ## Contenu
 
@@ -43,4 +43,4 @@ Le dédoublonnage des événements *du graphe* est un chantier distinct, versé 
 
 ## Revue du 2 janvier 2027
 
-Lire [REVUE-2027-01-02.md](REVUE-2027-01-02.md). La version de travail courante est `catalogue-evenements-v3-5.csv`, avec historique de la v3-4 et journal documentaire. Le build public ne copie pas le catalogue ni le journal : il ne contient que les deux projections documentaires expressément sélectionnées et contrôlées.
+Lire [REVUE-2027-01-02.md](REVUE-2027-01-02.md). La version de travail courante est `catalogue-evenements-v3-6.csv`, correction G112 de la v3-5 ; même sélection de 213 repères. Les v3-4 et v3-5 demeurent des instantanés historiques. Le build public ne copie pas le catalogue ni le journal : il ne contient que les deux projections documentaires expressément sélectionnées et contrôlées.

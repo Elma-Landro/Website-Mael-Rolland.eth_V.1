@@ -43,7 +43,7 @@ def validate_research(folder,source):
     d=data_file(folder,source,'observatoire-recherche-data.js','window.OBS_DATA = ')
     need(set(d)=={'title','policy','domains','rows'},'schéma fermé du catalogue')
     need(tuple(x['index'] for x in d['domains'])==DOMAINS and tuple(x['colour'] for x in d['domains'])==COLOURS and all(set(x)=={'index','label','colour'} for x in d['domains']),'huit domaines historiques')
-    with (source/'docs/research/catalogue-evenements/catalogue-evenements-v3-5.csv').open(encoding='utf-8-sig',newline='') as f:cat={r['id']:r for r in csv.DictReader(f,delimiter=';') if r['repere_documentaire']=='oui'}
+    with (source/'docs/research/catalogue-evenements/catalogue-evenements-v3-6.csv').open(encoding='utf-8-sig',newline='') as f:cat={r['id']:r for r in csv.DictReader(f,delimiter=';') if r['repere_documentaire']=='oui'}
     rows=d['rows']; by={r['event_key']:r for r in rows}; gids={}
     need(len(rows)==len(by)==len(cat)==213 and by.keys()==cat.keys(),'213 repères uniques, concordants avec le catalogue')
     for r in rows:
@@ -63,7 +63,7 @@ def validate_research(folder,source):
     need(by['E059']['domains']==['i','viii'] and by['E058']['domains']==['i','iv'] and by['G042']['domains']==by['G069']['domains']==['vi'],'arbitrages multidomaine et protocole conservés')
     memberships=sum(len(r['domains']) for r in rows); blank=sum(not r['domains'] for r in rows);need((memberships,blank,len(gids))==(178,37,80),'comptes de la sélection revue')
     g=data_file(folder,source,'graphe-observatoire-index.js','window.grapheObservatoireIndex = ')
-    need(set(g)==GRAPH_FIELDS and g['projectionFormat']=='consultation-projection-v2' and g['version']=='v116' and not g['candidate_node_map'] and not g['anchors'],'schéma étroit du graphe documentaire v116')
+    need(set(g)==GRAPH_FIELDS and g['projectionFormat']=='consultation-projection-v2' and g['version']=='v117' and not g['candidate_node_map'] and not g['anchors'],'schéma étroit du graphe documentaire v117')
     nodes=g['nodes'];nmap={n[0]:n for n in nodes};need(len(nodes)==len(nmap)==142 and len({n[0][:8] for n in nodes})==len(nodes),'nœuds uniques')
     for n in nodes:
         need(isinstance(n,list) and len(n)==6 and IDENT.fullmatch(n[0]) and all(isinstance(s,str) and 0<len(s)<=180 and not CONTACT.search(s) for s in n[:4]),'nœud public minimal')
@@ -84,13 +84,13 @@ def validate_research(folder,source):
     for key,v in g['candidate_relation_evidence'].items():need(tuple(key.split('|')) in cand and set(v)=={'sources'} and all(source_url(u) for u in v['sources']),'preuves de relation publiques')
     # The canonical source stays out of the build. Every documentary node
     # AND relation must match the stable identifiers in the current revision.
-    raw=source/'grc20-these-mael-rolland-v116.json'
-    need(raw.is_file(),'graphe maître v116 requis pour la recette commune')
+    raw=source/'grc20-these-mael-rolland-v117.json'
+    need(raw.is_file(),'graphe maître v117 requis pour la recette commune')
     canonical=json.loads(raw.read_text(encoding='utf-8'))
-    need(canonical['space']['version']=='v116','version exacte du graphe maître')
+    need(canonical['space']['version']=='v117','version exacte du graphe maître')
     rawids={n['id'] for n in canonical['entities']}
-    need(set(nmap)<=rawids,'nœuds de consultation et routes présents dans le graphe maître v116')
+    need(set(nmap)<=rawids,'nœuds de consultation et routes présents dans le graphe maître v117')
     predicates={r['id']:r['name'] for r in canonical['relation_types']}
     canonical_triples={(r['from'],r['to'],predicates[r['type']]) for r in canonical['relations']}
-    need(triples<=canonical_triples,'toutes les relations documentaires sont présentes dans le graphe maître v116')
+    need(triples<=canonical_triples,'toutes les relations documentaires sont présentes dans le graphe maître v117')
     return {'reperes':len(rows),'appartenances':memberships,'sans_domaine':blank,'routes_reciproques':len(gids),'noeuds':len(nodes),'liens_documentaires':len(links)}

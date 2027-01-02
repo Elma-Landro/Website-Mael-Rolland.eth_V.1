@@ -1,4 +1,4 @@
-// Une vue de lecture sans écriture sur la v116. Les clés courtes des parcours
+// Une vue de lecture sans écriture sur la v117. Les clés courtes des parcours
 // sont contrôlées au démarrage. Les liens publics utilisent les ID complets.
 (function (env) {
   'use strict';
@@ -91,7 +91,7 @@
   function prepare(data) {
     // Exclusion counts describe each projection, not its format: the
     // documentary index and the main graph can legitimately differ.
-    if (!data || data.version !== 'v116' || data.projectionFormat !== 'consultation-projection-v2' ||
+    if (!data || data.version !== 'v117' || data.projectionFormat !== 'consultation-projection-v2' ||
         !['reviewOmitted','supplementOmitted','policyOmitted','collapsedRelations'].every(k=>Number.isSafeInteger(data[k]) && data[k]>=0) ||
         !['nodes','links','anchors','reviewedLinks','observatoireCandidateLinks'].every(k=>Array.isArray(data[k])) ||
         !['observatoireRouteEvents','candidate_node_map','candidate_relation_evidence'].every(k=>data[k] && typeof data[k]==='object' && !Array.isArray(data[k])))
@@ -384,7 +384,7 @@
       loading:'Loading the graph…','search-label':'Search entries in French',
       back:'← Back',
       'catalogue-title':'Public actors, historical markers and bibliographic mentions',
-      method:'GRC20 · v116 · Partial consultation projection. Reviewed links have page pointers. Other working links need checking. The deposited thesis is the reference.'
+      method:'GRC20 · v117 · Partial consultation projection. Reviewed links have page pointers. Other working links need checking. The deposited thesis is the reference.'
     })) $(id).textContent=value;
     if ($('advanced')) $('advanced').textContent='Advanced workshop · private review';
   }

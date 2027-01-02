@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generated_from": "grc20-these-mael-rolland-v116.json (révision ciblée des ancrages historiques v110)",
+  "generated_from": "grc20-these-mael-rolland-v117.json (révision ciblée des ancrages historiques v110, passages et libellés corrigés)",
   "generated_at": "2026-08-07T04:09:17.673Z",
   "total": 120,
   "featured_ids": [
@@ -3624,11 +3624,11 @@
       "sourceQuoteId": "c8b6701bb8d0405dae7750212d4c0b2a",
       "chapterKey": "ch2",
       "chapterEntityId": "5b5935bc3ede49028b7dfbdaa4f34b6d",
-      "sectionKey": "II.3.1.b Retournement positif du concept : réintégrer le pouvoir et la politique",
+      "sectionKey": "II.3.2 Quand les CM réactivent un débat monétaire ancien : conflit symbolique et matériel autour de la « bonne » gouvernance des CM",
       "page": 194,
       "chapter": "Chapitre II",
       "thesisLocation": "",
-      "quoteText": "une monnaie électronique fiable, une méthode par laquelle, sur Internet, vous pouvez transférer des fonds de A à B sans que A ne connaisse B ou que B ne connaisse A",
+      "quoteText": "une monnaie électronique fiable - une méthode par laquelle, sur Internet, vous pouvez transférer des fonds de A à B sans que A ne connaisse B ou que B ne connaisse A",
       "primaryEntityId": "d35d720e1fa24d9fbe665a90ac0abc73",
       "primaryEntityName": "Bitcoin",
       "primaryEntityType": "Protocol",
@@ -3637,19 +3637,19 @@
         "0c0929e6ef0140ad855052b0dd078f00"
       ],
       "secondaryEntityNames": [
-        "Son Money / Monnaie saine",
+        "Sound Money / Monnaie saine",
         "Règle contre discrétion (Rules vs Discretion)"
       ],
       "bridgeEntityIds": [],
       "readerLabel": "Bitcoin",
       "storyTitle": "Bitcoin",
-      "storyBody": "une monnaie électronique fiable, une méthode par laquelle, sur Internet, vous pouvez transférer des fonds de A à B sans que A ne connaisse B ou que B ne connaisse A",
+      "storyBody": "une monnaie électronique fiable - une méthode par laquelle, sur Internet, vous pouvez transférer des fonds de A à B sans que A ne connaisse B ou que B ne connaisse A",
       "featured": true,
       "graphScene": {
         "id": "scene-c8b6701b",
         "focusNodes": [
           "Bitcoin",
-          "Son Money / Monnaie saine",
+          "Sound Money / Monnaie saine",
           "Règle contre discrétion (Rules vs Discretion)"
         ],
         "cameraPreset": "cluster",

@@ -1,4 +1,4 @@
-// Index de lecture v116, vérifiable avec python3 scripts/check_citation_pages.py.
+// Index de lecture v117, vérifiable avec python3 scripts/check_citation_pages.py.
 // Seuls les extraits retrouvés après normalisation dans le PDF intégral ont une
 // page ici. Une correspondance textuelle ne valide ni le contexte ni l’analyse.
 (function (global) {
@@ -107,6 +107,7 @@
     "c1ca75bbe39a432c94ca82b41fc8808c": 204,
     "c2a1952bbe6183541452abb3c4cf71ba": 125,
     "c54092da200441519f388c649307c386": 224,
+    "c66401d7a86f407e8258dae7b0e1ad2c": 196,
     "c6fadcf486a54b64ad07f6652e49fb53": 49,
     "c80f819dcb99461daccbd6220853d816": 104,
     "c8b6701bb8d0405dae7750212d4c0b2a": 194,

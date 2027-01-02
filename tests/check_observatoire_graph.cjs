@@ -57,7 +57,7 @@ const doc=makeDocument();
 const env={URL,URLSearchParams,console};env.window=env;vm.createContext(env);
 vm.runInContext(graph,env);vm.runInContext(ui,env);
 const d=env.grapheObservatoireIndex,L=env.GrapheObservatoireLecture,m=L.prepare(d);let scenes=0;
-assert.equal(d.version,'v116');assert.equal(d.supplementOmitted,92);
+assert.equal(d.version,'v117');assert.equal(d.supplementOmitted,92);
 assert.equal(L.prepare({...d,supplementOmitted:563}).nodes.length,m.nodes.length,'counts describe separate projections');
 assert.throws(()=>L.prepare({...d,supplementOmitted:-1}),/incompatible/);
 assert.throws(()=>L.prepare({...d,version:'v115'}),/incompatible/);

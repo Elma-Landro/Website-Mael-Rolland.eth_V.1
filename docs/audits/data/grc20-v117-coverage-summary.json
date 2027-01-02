@@ -1,0 +1,128 @@
+{
+  "before": {
+    "chapter_breakdown": {
+      "ccl": {
+        "headings": 7,
+        "keyed_canonical_headings": 6,
+        "visible_keyed_headings": 1,
+        "distinct_raw_incident_nodes": 513,
+        "distinct_raw_incident_substantive_nodes": 216,
+        "distinct_projected_incident_nodes": 61,
+        "distinct_projected_incident_substantive_nodes": 35
+      },
+      "ch1": {
+        "headings": 37,
+        "keyed_canonical_headings": 12,
+        "visible_keyed_headings": 11,
+        "distinct_raw_incident_nodes": 1201,
+        "distinct_raw_incident_substantive_nodes": 537,
+        "distinct_projected_incident_nodes": 247,
+        "distinct_projected_incident_substantive_nodes": 167
+      },
+      "ch2": {
+        "headings": 40,
+        "keyed_canonical_headings": 12,
+        "visible_keyed_headings": 12,
+        "distinct_raw_incident_nodes": 836,
+        "distinct_raw_incident_substantive_nodes": 308,
+        "distinct_projected_incident_nodes": 161,
+        "distinct_projected_incident_substantive_nodes": 117
+      },
+      "ch3": {
+        "headings": 50,
+        "keyed_canonical_headings": 13,
+        "visible_keyed_headings": 13,
+        "distinct_raw_incident_nodes": 858,
+        "distinct_raw_incident_substantive_nodes": 354,
+        "distinct_projected_incident_nodes": 192,
+        "distinct_projected_incident_substantive_nodes": 124
+      },
+      "intro": {
+        "headings": 28,
+        "keyed_canonical_headings": 27,
+        "visible_keyed_headings": 4,
+        "distinct_raw_incident_nodes": 1023,
+        "distinct_raw_incident_substantive_nodes": 398,
+        "distinct_projected_incident_nodes": 128,
+        "distinct_projected_incident_substantive_nodes": 92
+      }
+    },
+    "source_graph": "grc20-these-mael-rolland-v116.json",
+    "source_graph_sha256": "9752bcea40ab1c420b2cebd0c1438eede1bfd1fbf9e0633fdb59cccba0011472",
+    "source_pdf_sha256": "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652",
+    "nodes": 2297,
+    "relations": 20204,
+    "projection_nodes": 547,
+    "projection_links": 2534,
+    "headings": 162,
+    "keyed_headings": 70,
+    "canonical_matched_headings": 70,
+    "projection_visible_headings": 41,
+    "unmatched_headings": 92,
+    "keys_without_deposited_heading_count": 14,
+    "scope": "French deposited-reader section ranges, direct graph edges and all keyed descendants; unkeyed headings unknown; no personal nodes disclosed"
+  },
+  "after": {
+    "chapter_breakdown": {
+      "ccl": {
+        "headings": 7,
+        "keyed_canonical_headings": 6,
+        "visible_keyed_headings": 6,
+        "distinct_raw_incident_nodes": 526,
+        "distinct_raw_incident_substantive_nodes": 229,
+        "distinct_projected_incident_nodes": 78,
+        "distinct_projected_incident_substantive_nodes": 52
+      },
+      "ch1": {
+        "headings": 37,
+        "keyed_canonical_headings": 12,
+        "visible_keyed_headings": 12,
+        "distinct_raw_incident_nodes": 1228,
+        "distinct_raw_incident_substantive_nodes": 550,
+        "distinct_projected_incident_nodes": 258,
+        "distinct_projected_incident_substantive_nodes": 199
+      },
+      "ch2": {
+        "headings": 40,
+        "keyed_canonical_headings": 12,
+        "visible_keyed_headings": 12,
+        "distinct_raw_incident_nodes": 866,
+        "distinct_raw_incident_substantive_nodes": 326,
+        "distinct_projected_incident_nodes": 182,
+        "distinct_projected_incident_substantive_nodes": 141
+      },
+      "ch3": {
+        "headings": 50,
+        "keyed_canonical_headings": 13,
+        "visible_keyed_headings": 13,
+        "distinct_raw_incident_nodes": 875,
+        "distinct_raw_incident_substantive_nodes": 371,
+        "distinct_projected_incident_nodes": 214,
+        "distinct_projected_incident_substantive_nodes": 146
+      },
+      "intro": {
+        "headings": 28,
+        "keyed_canonical_headings": 27,
+        "visible_keyed_headings": 17,
+        "distinct_raw_incident_nodes": 1025,
+        "distinct_raw_incident_substantive_nodes": 403,
+        "distinct_projected_incident_nodes": 161,
+        "distinct_projected_incident_substantive_nodes": 110
+      }
+    },
+    "source_graph": "grc20-these-mael-rolland-v117.json",
+    "source_graph_sha256": "ed8fcf7057774b5a22be8683964e91c93031512c3f54665b2fc06d41430b2ab2",
+    "source_pdf_sha256": "563f2c58aec4980983279ab7d37ab2f427c5d3e4abc0d156466a9365a0e46652",
+    "nodes": 2324,
+    "relations": 20408,
+    "projection_nodes": 657,
+    "projection_links": 2775,
+    "headings": 162,
+    "keyed_headings": 70,
+    "canonical_matched_headings": 70,
+    "projection_visible_headings": 60,
+    "unmatched_headings": 92,
+    "keys_without_deposited_heading_count": 14,
+    "scope": "French deposited-reader section ranges, direct graph edges and all keyed descendants; unkeyed headings unknown; no personal nodes disclosed"
+  }
+}
