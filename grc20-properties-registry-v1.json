@@ -387,6 +387,7 @@
         "index-fr.html",
         "index.html",
         "lecteur.html",
+        "observatoire-recherche.html",
         "plan-du-site.html",
         "rare-pepe-fr.html",
         "rare-pepe.html",
@@ -397,6 +398,7 @@
         "scripts/make_v104_ethereum_hard_forks.py",
         "scripts/make_v107_wire_chapter_I_tree.py",
         "scripts/make_v112_apply_chronology_dates_patch.py",
+        "scripts/make_v116_apply_documentary_revision.py",
         "scripts/match_chronology_events.py",
         "scripts/polish_v105_editorial.py",
         "scripts/preflight_candidate_patches.py",
@@ -803,6 +805,7 @@
         "scripts/make_v113_apply_bibliography_retypes.py",
         "scripts/make_v114_apply_bibliography_authorship_relations.py",
         "scripts/make_v115_apply_favier_2021_label_correction.py",
+        "scripts/make_v116_apply_documentary_revision.py",
         "scripts/make_v97_remove_truncated_broken_relations.py",
         "scripts/make_v98_add_missing_chronology_events.py",
         "scripts/make_v99_wire_maturation_phase.py",
@@ -1071,6 +1074,7 @@
       "count": 59,
       "status": "structural",
       "readBy": [
+        "graphe-observatoire.lecture.js",
         "observatoire-recherche.js",
         "scripts/audit_graph.py",
         "scripts/make_section_creation_patch.py",
@@ -2526,6 +2530,7 @@
         "scripts/make_v113_apply_bibliography_retypes.py",
         "scripts/make_v114_apply_bibliography_authorship_relations.py",
         "scripts/make_v115_apply_favier_2021_label_correction.py",
+        "scripts/make_v116_apply_documentary_revision.py",
         "scripts/make_v98_add_missing_chronology_events.py",
         "scripts/make_v99_wire_maturation_phase.py",
         "scripts/polish_v105_editorial.py",
@@ -4603,7 +4608,8 @@
       "count": 1,
       "status": "structural",
       "readBy": [
-        "observatoire-recherche.js"
+        "observatoire-recherche.js",
+        "scripts/make_v116_apply_documentary_revision.py"
       ],
       "vocabulary": null,
       "derivedFrom": null,

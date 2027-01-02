@@ -4,8 +4,26 @@
   'use strict';
   const pdfHref = page => Number.isInteger(page) && page >= 1 && page <= 454
     ? 'assets/pdf/ROLLAND_Mael_These_Complete.pdf#page=' + (page + 1) : null;
-  const esc = text => String(text ?? '').replace(/[&<>"']/g, c =>
-    ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+  // Documentary sources are links, never markup. Refuse non-HTTP schemes,
+  // credentials and syntactically invalid URLs, including in relation evidence.
+  function externalUrl(value) {
+    if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return null;
+    try {
+      const url = new URL(value);
+      return ['https:','http:'].includes(url.protocol) && url.hostname && !url.username && !url.password ? url : null;
+    } catch { return null; }
+  }
+  function element(doc, tag, attrs={}, ...children) {
+    const node=doc.createElement(tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,String(value));
+    node.append(...children.flat(Infinity).filter(x=>x!=null));
+    return node;
+  }
+  function fragment(doc, ...children) {
+    const node=doc.createDocumentFragment();
+    node.append(...children.flat(Infinity).filter(x=>x!=null));
+    return node;
+  }
   const fold = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
   const routes = [
@@ -71,11 +89,19 @@
     return 'work';
   }
   function prepare(data) {
-    if (data.version !== 'v116' || data.projectionFormat !== 'consultation-projection-v2' || data.reviewOmitted !== 42 || data.supplementOmitted !== 92)
+    // Exclusion counts describe each projection, not its format: the
+    // documentary index and the main graph can legitimately differ.
+    if (!data || data.version !== 'v116' || data.projectionFormat !== 'consultation-projection-v2' ||
+        !['reviewOmitted','supplementOmitted','policyOmitted','collapsedRelations'].every(k=>Number.isSafeInteger(data[k]) && data[k]>=0) ||
+        !['nodes','links','anchors','reviewedLinks','observatoireCandidateLinks'].every(k=>Array.isArray(data[k])) ||
+        !['observatoireRouteEvents','candidate_node_map','candidate_relation_evidence'].every(k=>data[k] && typeof data[k]==='object' && !Array.isArray(data[k])))
       throw Error('Index de consultation incompatible');
     const byId = new Map(), byKey = new Map();
     const candidates = new Set(data.observatoireCandidateLinks.map(x=>JSON.stringify(x)));
     const nodes = data.nodes.map(([id,kind,name,basis,extra=[],page]) => {
+      if (typeof id!=='string' || !/^[a-f0-9]{32}$/.test(id) || typeof kind!=='string' || typeof name!=='string' ||
+          !Array.isArray(extra) || !extra.every(x=>typeof x==='string') || (page!=null&&!pdfHref(page)))
+        throw Error('Fiche de consultation invalide');
       const key = id.slice(0,8);
       if (byKey.has(key)) throw Error('Préfixe ambigu');
       if (!['piste-v2','terme-localise','page-localisee','acteur-public-revu','repere-public-revu','reference-mention'].includes(basis)) throw Error('Statut de consultation inconnu');
@@ -90,7 +116,7 @@
     if (reviewed.size!==data.reviewedLinks.length) throw Error('Repères de relation non uniques');
     for (const [i,j,predicate] of data.links) {
       const from=nodes[i], to=nodes[j];
-      if (!from || !to) throw Error('Un lien sort du périmètre de consultation');
+      if (!Number.isInteger(i)||!Number.isInteger(j)||!from||!to||typeof predicate!=='string') throw Error('Un lien sort du périmètre de consultation');
       const group=family(from,to,predicate);
       // The projection has already withheld the review trace. Other labels
       // remain provisional; absence from that trace is not verification.
@@ -103,6 +129,7 @@
     }
     if (reviewed.size) throw Error('Relation relue absente de la carte');
     const anchors = new Map(data.anchors.map(([id,entity,source])=>[id,{node:byId.get(entity),source:byId.get(source)}]));
+    if (!routes.every(([key])=>byKey.has(key))) throw Error('Parcours de consultation incomplet');
     return {nodes,byId,byKey,anchors};
   }
   function search(model,text) {
@@ -205,33 +232,52 @@
     'initiated by':'initié par','has governance process':'processus de gouvernance associé','governed object':'objet gouverné','held in':'arène','alternative proposal':'proposition alternative',
     'has chapter':'comprend le chapitre','chapter of':'chapitre de','studies case':'étudie le cas','subcategory of':'sous-catégorie de'
   };
-  function ui(model, english) {
+  function ui(model, english, doc=env.document) {
     const roleOf=kind=>english?kind:(Object.hasOwn(roles,kind)?roles[kind]:kind);
     const t=(fr,en)=>english?en:fr;
-    const url=n=>(env.location?.protocol==='file:'?'#node=':'graphe-observatoire.html?node=')+encodeURIComponent(n.id)+(english?'&amp;lang=en':'');
-    const link=(n,cls,body,attrs='')=>'<a href="'+url(n)+'" class="'+cls+'" data-node="'+esc(n.id)+'" '+attrs+'>'+body+'</a>';
+    const el=(tag,attrs,...children)=>element(doc,tag,attrs,...children);
+    const frag=(...children)=>fragment(doc,...children);
+    const url=n=>(env.location?.protocol==='file:'?'#node=':'graphe-observatoire.html?node=')+encodeURIComponent(n.id)+(english?'&lang=en':'');
+    const link=(n,cls,body,attrs={})=>n?el('a',{href:url(n),class:cls,'data-node':n.id,...attrs},body):null;
+    const pdfLink=(href,body)=>href?el('a',{target:'_blank',rel:'noopener',href},body):null;
+    const note=body=>el('p',{class:'note'},body);
+    function documentaryLink(value) {
+      const safe=externalUrl(value);
+      return safe?el('a',{target:'_blank',rel:'noopener noreferrer',href:safe.href},t('Source documentaire','Documentary source')+' · '+safe.hostname+' ↗'):null;
+    }
     function drawing(view) {
-      const paths=view.lines.map(({from,to,reviewed,experimental})=>'<path class="branch-'+to.style.split(' ').pop()+' '+(experimental?'experimental-wire':reviewed?'reviewed-wire':'provisional-wire')+'" d="M'+from.x+' '+from.y+' L'+to.x+' '+to.y+'"/>').join('');
+      const svgNS='http://www.w3.org/2000/svg',svg=doc.createElementNS(svgNS,'svg');
+      svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('viewBox','0 0 100 100');
+      svg.setAttribute('preserveAspectRatio','none');
+      for(const {from,to,reviewed,experimental} of view.lines) {
+        const path=doc.createElementNS(svgNS,'path');
+        path.setAttribute('class','branch-'+to.style.split(' ').pop()+' '+(experimental?'experimental-wire':reviewed?'reviewed-wire':'provisional-wire'));
+        path.setAttribute('d','M'+from.x+' '+from.y+' L'+to.x+' '+to.y);
+        svg.append(path);
+      }
       const nodes=view.points.map(({n,x,y,style,shortcut})=>{
-        const key=n.key,sub=milestones[key]?'<small>'+milestones[key]+'</small>':'';
-        const name='<span>'+esc((n.observatoire?.catalogue?n.name:labels[key]||n.name))+'</span>'+sub;
+        const key=n.key,sub=milestones[key]?el('small',{},milestones[key]):null;
+        const name=[el('span',{},n.observatoire?.catalogue?n.name:labels[key]||n.name),sub];
         const description=n.name+(shortcut?t(' · raccourci de lecture, sans lien affirmé',' · reading shortcut, no claimed relation'):'');
-        const attrs='style="--x:'+x+'%;--y:'+y+'%" title="'+esc(description)+'" aria-label="'+esc(description)+'"';
-        if(style==='core')return '<button class="node core" data-read '+attrs+'>'+name+'</button>';
-        return link(n,'node '+style,name,attrs);
+        const attrs={title:description,'aria-label':description};
+        const point=style==='core'?el('button',{class:'node core','data-read':'',type:'button',...attrs},name):link(n,'node '+style,name,attrs);
+        point.style.setProperty('--x',x+'%');
+        point.style.setProperty('--y',y+'%');
+        return point;
       });
-      return '<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">'+paths+'</svg>'+nodes.join('');
+      return frag(svg,nodes);
     }
     function sourceBlock(n) {
-      if(!n.page)return '<p class="note">'+t('Repère non inclus dans cette consultation.','Reading marker not included in this consultation.')+'</p>';
-      return '<a target="_blank" rel="noopener" href="'+pdfHref(n.page)+'">PDF · p. '+n.page+' ↗</a><p class="note">'+t('Page localisée lors d’une première passe automatique. Aucune transcription n’est publiée ici ; vérifier le passage, son contexte et son attribution dans le PDF.','Page located by a first automated pass. No transcription is published here; check the passage, context and attribution in the PDF.')+'</p>';
+      if(!pdfHref(n.page))return note(t('Repère non inclus dans cette consultation.','Reading marker not included in this consultation.'));
+      return frag(pdfLink(pdfHref(n.page),'PDF · p. '+n.page+' ↗'),note(t('Page localisée lors d’une première passe automatique. Aucune transcription n’est publiée ici ; vérifier le passage, son contexte et son attribution dans le PDF.','Page located by a first automated pass. No transcription is published here; check the passage, context and attribution in the PDF.')));
     }
     function detail(n,source) {
       const copy=notes[n.key],quote=n.kind==='SourceQuote';
-      const kind=(copy?t('Piste de lecture','Reading note'):t('Fiche de travail','Working entry'))+' · '+esc(n.types.map(roleOf).join(' · '));
-      const heading='<p class="kicker">'+kind+'</p><h2 tabindex="-1" id="name" lang="fr">'+esc((n.observatoire?.catalogue?n.name:copy?.[0]||n.name))+'</h2>';
+      const kind=(copy?t('Piste de lecture','Reading note'):t('Fiche de travail','Working entry'))+' · '+n.types.map(roleOf).join(' · ');
+      const heading=[el('p',{class:'kicker'},kind),el('h2',{tabindex:'-1',id:'name',lang:'fr'},n.observatoire?.catalogue?n.name:copy?.[0]||n.name)];
       const text=copy?.[1];
-      const paragraph=quote?sourceBlock(n):text?'<p lang="fr">'+esc(text)+'</p>':'<p class="note">'+t('Fiche limitée à un libellé et des liens de travail. Les autres données ne figurent pas dans cette projection.','Entry limited to a name and working links. Other data is not included in this projection.')+'</p>';
+      const paragraph=quote?sourceBlock(n):text?el('p',{lang:'fr'},text):note(t('Fiche limitée à un libellé et des liens de travail. Les autres données ne figurent pas dans cette projection.','Entry limited to a name and working links. Other data is not included in this projection.'));
       const labelBasis = n.observatoire?.candidate?t('Nœud candidat de l’Observatoire · non arbitré','Observatoire candidate node · pending review'):{
         'piste-v2':t('Périmètre éditorial proposé · à relire','Editorial scope proposal · under review'),
         'terme-localise':t('Libellé retrouvé dans le PDF · lien à vérifier','Name matched in PDF · links need checking'),
@@ -242,29 +288,30 @@
       }[n.selectionBasis];
       const chapter=copy?.[3]||chapters[n.key],links=[];
       if(n.observatoire){const o=n.observatoire;
-        if(o.catalogue)links.push('<a href="observatoire-recherche.html#'+encodeURIComponent(o.event_id)+'">'+t('Observatoire · retour à la fiche','Observatoire · back to event')+'</a>');
-        for(const p of o.pages)links.push('<a target="_blank" rel="noopener" href="assets/pdf/ROLLAND_Mael_These_Complete.pdf#page='+p.leaf+'">'+t('Contexte dans la thèse','Thesis context')+' · p. '+esc(p.label)+' ↗</a>');
-        for(const u of o.sources)if(/^https?:\/\//.test(u))links.push('<a target="_blank" rel="noopener" href="'+esc(u)+'">'+t('Source documentaire','Documentary source')+' · '+esc(new URL(u).hostname)+' ↗</a>');
+        if(o.catalogue && typeof o.event_id==='string')links.push(el('a',{href:'observatoire-recherche.html#'+encodeURIComponent(o.event_id)},t('Observatoire · retour à la fiche','Observatoire · back to event')));
+        for(const p of o.pages)if(Number.isInteger(p.leaf)&&p.leaf>=1&&p.leaf<=455)links.push(pdfLink('assets/pdf/ROLLAND_Mael_These_Complete.pdf#page='+p.leaf,t('Contexte dans la thèse','Thesis context')+' · p. '+p.label+' ↗'));
+        for(const u of o.sources)if(externalUrl(u))links.push(documentaryLink(u));
       }
-      if(n.page&&!quote)links.push('<a target="_blank" rel="noopener" href="'+pdfHref(n.page)+'">'+t('Contexte dans le PDF','PDF context')+' · p. '+n.page+' ↗</a>');
-      if(copy)links.push('<a target="_blank" rel="noopener" href="'+pdfHref(copy[2])+'">'+t('Thèse','Thesis')+' · p. '+copy[2]+' ↗</a>');
-      if(chapter)links.push('<a href="lecteur.html?chapter='+chapter+(english?'&amp;lang=en':'')+'">'+t('Ouvrir le lecteur','Open reader')+'</a>');
+      if(n.page&&!quote)links.push(pdfLink(pdfHref(n.page),t('Contexte dans le PDF','PDF context')+' · p. '+n.page+' ↗'));
+      if(copy)links.push(pdfLink(pdfHref(copy[2]),t('Thèse','Thesis')+' · p. '+copy[2]+' ↗'));
+      if(chapter)links.push(el('a',{href:'lecteur.html?chapter='+encodeURIComponent(chapter)+(english?'&lang=en':'')},t('Ouvrir le lecteur','Open reader')));
       const processByCase={db9a125c:'44e842cd',ed7b68ee:'cf8cf57a',c4eab4f4:'cf8cf57a',e2cdb978:'cf8cf57a'};
       if(processByCase[n.key]&&model.byKey.has(processByCase[n.key]))links.push(link(model.byKey.get(processByCase[n.key]),'route',t('Suivre le processus et les acteurs','Explore the process and actors')));
       if(n.key==='a444085b'&&model.byKey.has('0c6543e3'))links.push(link(model.byKey.get('0c6543e3'),'route',t('Guerre des blocs · repère','Blocksize debate · marker')));
-      if(n.key===start)links.push('<a href="'+t('crisis-fr.html','crisis.html')+'">'+t('Comparer les cas','Compare cases')+' →</a>');
+      if(n.key===start)links.push(el('a',{href:t('crisis-fr.html','crisis.html')},t('Comparer les cas','Compare cases')+' →'));
       if(n.key==='a078b1b2')for(const key of picks[n.key]){
         const cn=model.byKey.get(key);
-        links.push(link(cn,'route',esc(labels[key]||cn.name)));
+        if(cn)links.push(link(cn,'route',labels[key]||cn.name));
       }
       if(n.key==='e2cdb978')links.push(link(model.byKey.get('4d915f21'),'route',t('Suivre Ethereum Classic','Follow Ethereum Classic')));
       if(n.key==='a444085b')links.push(link(model.byKey.get('fba623af'),'route',t('Par et sur le protocole','Rules and discretion')));
-      const anchor=source&&source!==n?'<hr><p class="kicker">'+t('Depuis le lecteur','From the reader')+'</p>'+sourceBlock(source):'';
+      const anchor=source&&source!==n?[el('hr',{}),el('p',{class:'kicker'},t('Depuis le lecteur','From the reader')),sourceBlock(source)]:null;
       const actualKeys = new Set(n.edges.map(e=>e.other.key));
       const neutralOpening = entryRoutes.has(n.key)?scene(n,false).points.filter(p=>p.shortcut).map(p=>p.n.key):[];
       const retainedSuggestions = [...new Set([...(picks[n.key]||[]).filter(key=>!actualKeys.has(key)&&model.byKey.has(key)),...neutralOpening])];
-      const shortcuts = retainedSuggestions.length ? '<hr><p class="note">'+t('Autres fiches proposées dans la V2 · raccourcis de lecture sans relation affirmée','Other entries proposed in V2 · reading shortcuts without a claimed relation')+'</p><div class="sources">'+retainedSuggestions.map(key=>link(model.byKey.get(key),'route',esc(labels[key]||model.byKey.get(key).name))).join('')+'</div>' : '';
-      return heading+'<p class="note">'+esc(labelBasis)+'</p>'+(n.observatoire?'<p>'+t(n.observatoire.catalogue?'Événement du catalogue':'Nœud candidat hors comptage',n.observatoire.catalogue?'Catalogue event':'Candidate node outside counts')+(n.observatoire.event_id?' '+esc(n.observatoire.event_id):'')+(n.kind==='Organization'&&!n.observatoire.date?'':' · '+esc(n.observatoire.date||t('Date non établie','Date not established')))+(n.observatoire.date_end?' – '+esc(n.observatoire.date_end):'')+(n.kind==='MonetaryObject'&&n.observatoire.date?' · '+t('séparation protocolaire, non preuve de monétisation','protocol separation, not proof of monetisation'):'')+'</p>':'')+paragraph+(links.length?'<div class="sources">'+links.join('')+'</div>':'')+shortcuts+anchor;
+      const shortcuts = retainedSuggestions.length ? [el('hr',{}),note(t('Autres fiches proposées dans la V2 · raccourcis de lecture sans relation affirmée','Other entries proposed in V2 · reading shortcuts without a claimed relation')),el('div',{class:'sources'},retainedSuggestions.map(key=>link(model.byKey.get(key),'route',labels[key]||model.byKey.get(key).name)))]:null;
+      const o=n.observatoire, event=o?el('p',{},t(o.catalogue?'Événement du catalogue':'Nœud candidat hors comptage',o.catalogue?'Catalogue event':'Candidate node outside counts')+(o.event_id?' '+o.event_id:'')+(n.kind==='Organization'&&!o.date?'':' · '+(o.date||t('Date non établie','Date not established')))+(o.date_end?' – '+o.date_end:'')+(n.kind==='MonetaryObject'&&o.date?' · '+t('séparation protocolaire, non preuve de monétisation','protocol separation, not proof of monetisation'):'')):null;
+      return frag(heading,note(labelBasis),event,paragraph,links.some(Boolean)?el('div',{class:'sources'},links):null,shortcuts,anchor);
     }
     const names={work:t('Relations de travail','Working relations'), sources:t('Sources et extraits','Sources and excerpts'),text:t('Repères dans la thèse','Thesis references')};
     function relations(n) {
@@ -278,24 +325,25 @@
           text:t('Ces liens situent une mention ou une partie du texte.','These links locate mentions or sections in the text.')
         }[group];
         const rows=edges.map(({other,predicate,out,pages,experimental,evidence})=>{
+          const verb=english?predicate:(Object.hasOwn(verbs,predicate)?verbs[predicate]:predicate);
           if(pages){
             const context=experimental?t('Relation documentaire proposée (à arbitrer) · ','Proposed documentary relation (pending review) · '):['exemplified by','studies case','applied to','has concept','has chapter','chapter of'].includes(predicate)?t('Relation relue dans le contexte de la thèse · ','Relation reviewed in the thesis context · '):t('Relation relue dans le contexte historique · ','Relation reviewed in historical context · ');
-            const label=context+(english?predicate:(verbs[predicate]||predicate))+t(out?' · sortante':' · entrante',out?' · outgoing':' · incoming');
-            const sources=pages.map(p=>'<a target="_blank" rel="noopener" href="'+pdfHref(p)+'">'+(experimental?t('Contexte PDF','PDF context'):'PDF')+' p. '+p+' ↗</a>').join('')+(evidence||[]).map(u=>'<a target="_blank" rel="noopener" href="'+esc(u)+'">'+t('Source documentaire','Documentary source')+' · '+esc(new URL(u).hostname)+' ↗</a>').join('');
-            return '<div class="relation-row">'+link(other,'relation','<small>'+esc(label)+'</small><span lang="fr">'+esc(other.name)+'</span>')+'<div class="reviewed-pages">'+sources+'</div></div>';
+            const label=context+verb+t(out?' · sortante':' · entrante',out?' · outgoing':' · incoming');
+            const sources=[pages.map(p=>pdfLink(pdfHref(p),(experimental?t('Contexte PDF','PDF context'):'PDF')+' p. '+p+' ↗')),evidence.map(documentaryLink)];
+            return el('div',{class:'relation-row'},link(other,'relation',[el('small',{},label),el('span',{lang:'fr'},other.name)]),el('div',{class:'reviewed-pages'},sources));
           }
-          const label=(other.kind==='SourceQuote'||n.kind==='SourceQuote')?t('Rapprochement documentaire à vérifier','Documentary link to check'):t('Libellé de travail : ','Provisional label: ')+(english?predicate:(verbs[predicate]||predicate))+t(' · à vérifier',' · to check');
-          return link(other,'relation','<small>'+esc(label)+'</small><span lang="fr">'+esc(other.name)+'</span>');
+          const label=(other.kind==='SourceQuote'||n.kind==='SourceQuote')?t('Rapprochement documentaire à vérifier','Documentary link to check'):t('Libellé de travail : ','Provisional label: ')+verb+t(' · à vérifier',' · to check');
+          return link(other,'relation',[el('small',{},label),el('span',{lang:'fr'},other.name)]);
         });
-        output.push('<details><summary>'+names[group]+' ('+rows.length+')</summary><p>'+message+'</p>'+rows.join('')+'</details>');
+        output.push(el('details',{},el('summary',{},names[group]+' ('+rows.length+')'),el('p',{},message),rows));
       }
-      return output.join('');
+      return frag(output);
     }
     function results(hits) {
-      return hits.length?hits.map(n=>link(n,'result','<small>'+esc(roleOf(n.kind))+' · '+n.key+'</small>'+esc(n.name))).join(''):'<p>'+t('Aucun résultat','No match')+'</p>';
+      return frag(hits.length?hits.map(n=>link(n,'result',[el('small',{},roleOf(n.kind)+' · '+n.key),n.name])):el('p',{},t('Aucun résultat','No match')));
     }
     function tabs(node) {
-      return routes.map(([key,fr,en])=>link(model.byKey.get(key),'route',t(fr,en),key===node.key?'aria-current="page"':'')).join('');
+      return frag(routes.map(([key,fr,en])=>link(model.byKey.get(key),'route',t(fr,en),key===node.key?{'aria-current':'page'}:{})));
     }
     function catalogue(){
       const groups=[
@@ -304,7 +352,7 @@
         [t('Nœuds candidats de l’Observatoire','Observatoire candidate nodes'),model.nodes.filter(n=>n.observatoire?.candidate)],
         [t('Mentions auteur–année (sans lien d’attribution)','Author–year mentions (no attribution link)'),model.nodes.filter(n=>n.selectionBasis==='reference-mention')]
       ];
-      return groups.map(([title,entries])=>'<section><h2>'+esc(title)+' ('+entries.length+')</h2>'+entries.sort((a,b)=>a.name.localeCompare(b.name)).map(n=>link(n,'catalogue-link',esc(n.name)+(n.page?' · p. '+n.page:n.observatoire?.date?' · '+esc(n.observatoire.date):''))).join('')+'</section>').join('');
+      return frag(groups.map(([title,entries])=>el('section',{},el('h2',{},title+' ('+entries.length+')'),entries.sort((a,b)=>a.name.localeCompare(b.name)).map(n=>link(n,'catalogue-link',n.name+(n.page?' · p. '+n.page:n.observatoire?.date?' · '+n.observatoire.date:''))))));
     }
     return {drawing,detail,relations,results,tabs,catalogue};
   }
@@ -353,12 +401,12 @@
     const candidateCount=model.nodes.reduce((total,n)=>total+n.edges.filter(e=>e.experimental).length,0)/2;
     const candidateNodes=model.nodes.filter(n=>n.observatoire?.candidate).length, routeCount=model.nodes.filter(n=>n.observatoire?.catalogue).length;
     $('projection-summary').textContent=t(candidateNodes+' nœuds candidats · '+candidateCount+' relations documentaires proposées · '+routeCount+' fiches reliées au catalogue. Cette vue est distincte du graphe général.',''+candidateNodes+' candidate nodes · '+candidateCount+' proposed documentary relations · '+routeCount+' events linked to the catalogue. This view is separate from the main graph.');
-    $('catalogue-entries').innerHTML=render.catalogue();
+    $('catalogue-entries').replaceChildren(render.catalogue());
     $('consultation-scope').textContent=t('Projection documentaire, travail en cours : '+model.nodes.length+' fiches ('+candidateNodes+' candidats), '+edges+' liens (dont '+reviewedCount+' relus historiquement et '+candidateCount+' propositions documentaires à arbitrer). Les autres liens restent provisoires.','Documentary work-in-progress projection: '+model.nodes.length+' entries ('+candidateNodes+' candidates), '+edges+' links ('+reviewedCount+' historically reviewed and '+candidateCount+' documentary proposals pending review). Other links remain provisional.');
     let current;
     function draw() {
       const view=scene(current,media.matches);
-      $('drawing').innerHTML=render.drawing(view);
+      $('drawing').replaceChildren(render.drawing(view));
       $('map-scope').textContent=view.points.length+t(view.points.length>1?' fiches':' fiche',view.points.length>1?' entries':' entry');
       $('hint').textContent=view.lines.some(l=>l.experimental)?t('Traits bleus : propositions documentaires à arbitrer. Traits pleins : relations historiquement relues. Pointillés : liens provisoires.','Blue lines: documentary proposals pending review. Solid lines: historically reviewed. Dashed lines: provisional links.'):entryRoutes.has(current.key)?
         t('Traits pleins : relations relues (pages dans les fiches). Cartes en pointillés sans trait : raccourcis de lecture.','Solid lines: reviewed relations (pages in entries). Dashed cards without a line: reading shortcuts.'):
@@ -372,9 +420,9 @@
       current=node;
       $('notice').hidden=!missing;
       $('notice').textContent=missing?t('Ce repère n’est pas inclus dans la consultation. La comparaison des deux crises est affichée.','This marker is not included in the consultation. Showing the two crises.'):'';
-      $('routes').innerHTML=render.tabs(node);
-      $('detail').innerHTML=render.detail(node,source);
-      $('list').innerHTML=render.relations(node);
+      $('routes').replaceChildren(render.tabs(node));
+      $('detail').replaceChildren(render.detail(node,source));
+      $('list').replaceChildren(render.relations(node));
       $('back').hidden=!history.state?.grapheDepth&&node.key===start;
       const advanced=$('advanced');
       if(advanced){
@@ -413,7 +461,8 @@
       box.hidden=!term.trim();
       if(!box.hidden){
         const hits=search(model,term);
-        box.innerHTML=render.results(hits.slice(0,40))+(hits.length>40?'<p>'+t('Précisez la recherche pour voir les autres résultats.','Refine your search to see other results.')+'</p>':'');
+        box.replaceChildren(render.results(hits.slice(0,40)));
+        if(hits.length>40)box.append(element(document,'p',{},t('Précisez la recherche pour voir les autres résultats.','Refine your search to see other results.')));
         box.scrollTop=0;
       }
     }
@@ -454,7 +503,8 @@
   }
   load().then(prepare).then(startReader).catch(error=>{
     console.error(error);
-    $('loading').innerHTML='<p>'+t('La projection de consultation est indisponible. Ouvrir la thèse depuis l’en-tête.','Could not load the consultation projection. Open the thesis from the header.')+'</p><button>'+t('Réessayer','Retry')+'</button>';
-    $('loading').querySelector('button').onclick=()=>location.reload();
+    const retry=element(document,'button',{type:'button'},t('Réessayer','Retry'));
+    $('loading').replaceChildren(element(document,'p',{},t('La projection de consultation est indisponible. Ouvrir la thèse depuis l’en-tête.','Could not load the consultation projection. Open the thesis from the header.')),retry);
+    retry.onclick=()=>location.reload();
   });
 })(window);

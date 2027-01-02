@@ -74,6 +74,16 @@ class Guard(unittest.TestCase):
         for invalid in (html.replace("<details data-vitrine-consent>","<details>"),html.replace('<template>','').replace('</template>',''),html.replace('href="index.html"','href="/index.html"'),html.replace('href="index.html"','href="carnet-bauwens.html"'),html.replace('Home','grc20-these-mael-rolland-v115.json')):
             p.write_text(invalid)
             with self.assertRaises(R.ReleaseError):R.validate_links(files,base.rstrip('/'))
+    def test_research_csp(self):
+        base="https://example.org/ipfs/site"
+        policy="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+        html='<html><head><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="'+policy+'"></head><body></body></html>'
+        for name in ("observatoire-recherche.html", "graphe-observatoire.html"):
+            p=self.put(name,html);files=self.files(p,self.put("robots.txt","User-agent: *\nDisallow:\n"))
+            R.validate_links(files,base)
+            for unsafe in (html.replace(policy,""), html.replace("script-src 'self'","script-src 'self' 'unsafe-inline'"), html.replace("base-uri 'none'","base-uri *")):
+                p.write_text(unsafe)
+                with self.assertRaisesRegex(R.ReleaseError,"research CSP"):R.validate_links(files,base)
     def test_archive_reproducibility(self):
         files=self.files(self.put("index.html","test"),self.put("nested/file.txt","two"));m=self.manifest(files);files["SHA256SUMS"]=m
         rows=R.checksum_manifest(files)

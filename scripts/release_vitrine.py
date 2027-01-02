@@ -216,13 +216,14 @@ def projection(path):
 class PageLinks(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[]; self.templates=0; self.consent=0; self.details=[]; self.active=[]; self.canonical=[]; self.noindex=False
+        self.links=[]; self.templates=0; self.consent=0; self.details=[]; self.active=[]; self.canonical=[]; self.noindex=False; self.csp=[]
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag=="details":
             self.details.append("data-vitrine-consent" in a)
             self.consent += self.details[-1]
         if tag=="template": self.templates+=1
+        if tag=="meta" and (a.get("http-equiv") or "").lower()=="content-security-policy": self.csp.append(a.get("content") or "")
         if tag=="meta" and (a.get("name") or "").lower()=="robots" and "noindex" in (a.get("content") or "").lower(): self.noindex=True
         if tag=="link" and a.get("rel")=="canonical": self.canonical.append(a.get("href"))
         if a.get("srcset"):
@@ -260,6 +261,10 @@ def validate_links(files, base):
             if '/' not in name and not name.startswith('404'):
                 if name in {"observatoire-recherche.html", "graphe-observatoire.html"}:
                     need(page.noindex and not page.canonical, f"Research WIP must be excluded from indexing: {name}")
+                    # Defense in depth: no inline scripts, arbitrary remote resources,
+                    # forms, embeds, or base rebinding. Graph geometry uses local inline styles.
+                    expected_csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+                    need(page.csp == [expected_csp], f"Missing or relaxed research CSP: {name}")
                 else:
                     need(not page.noindex or name.startswith('carnet-'), f"Private-preview metadata in {name}")
                     need(page.canonical == [prefix+name] or name.startswith('carnet-') and len(page.canonical)==1, f"Missing or incorrect canonical in {name}")

@@ -18,3 +18,48 @@ Travail d’amélioration du graphe, de ses ancrages et de sa consultation. Le f
 Le constructeur de projection publique est épinglé à l'empreinte v116 et vérifie chaque position/triplet et les repères issus du PDF déposé. Les anciens journaux v115 ne sont pas réécrits. Les anciennes exclusions encore présentes sont réindexées ; les nouvelles exclusions de consultation maintiennent hors affichage les relations non étayées ou hors du périmètre (605 relations exclues par les deux registres actuels ; ne pas confondre exclusions avec suppressions canoniques). Aucun nom d'enquêté, extrait, donnée brute, attribut ou journal privé ajouté à la projection. Celle-ci contient 547 nœuds, 2 534 liens (66 précédemment relus), 23 ancrages d'accès et 120 marqueurs PDF génériques ; les 128 localisateurs textuels contrôlés sont distincts des citations dont le fond est validé. Les 18 relations des scènes d'ouverture demeurent relues et les huit raccourcis ne sont pas affichés comme affirmations de relations.
 
 Les libellés dénormalisés et poids d'ancrage ont été resynchronisés sur les fiches corrigées ; le nombre historique d'occurrences n'a pas été recalculé. Les anciens ancrages narratifs sont révisés aux seuls emplacements touchés ; une transcription non retrouvée est retirée de cette vue. La page du lecteur et ses textes ne sont pas modifiés fonctionnellement, seule la référence au graphe actif du mode propriétaire est mise à jour. Pas de publication IPFS, ENS, on-chain ou de données brutes dans la version construite publique.
+
+## Reproduction du graphe canonique
+
+Le correctif documentaire retenu dans la PR est rejouable hors réseau, depuis le seul
+v115 historique et le delta figé
+[`data/grc20-v116-documentary-delta.json`](data/grc20-v116-documentary-delta.json).
+Il ne recalcule pas l'interprétation scientifique : il rejoue exactement les
+changements retenus. Le delta contient les quatre changements de métadonnées,
+les seuls champs modifiés des 127 fiches existantes, quatre fiches ajoutées et
+22 substitutions/insertion(s) de tranches dans le tableau de relations, repérées
+par leur indice **dans le v115**, avec vérification explicite des anciennes
+valeurs. Il ne contient pas une deuxième copie du graphe. Les identifiants
+historiques des entités et leur ordre, les types, les types de relations et les
+274 opérations historiques restent identiques. Les relations à supprimer ou
+remplacer sont explicitement délimitées ; aucune correction documentaire
+nouvelle n'est déduite automatiquement.
+
+```sh
+# Rejouer sans écrire.
+python3 scripts/make_v116_apply_documentary_revision.py --dry-run
+
+# Reconstituer indépendamment le fichier et comparer les octets.
+# Choisir un chemin neuf (un fichier différent préexistant n'est pas écrasé).
+python3 scripts/make_v116_apply_documentary_revision.py --output /tmp/grc20-v116-reproduit.json
+cmp grc20-these-mael-rolland-v116.json /tmp/grc20-v116-reproduit.json
+sha256sum /tmp/grc20-v116-reproduit.json
+
+# Le mode par défaut crée v116 s'il manque, ou constate son égalité exacte.
+python3 scripts/make_v116_apply_documentary_revision.py
+python3 tests/check_v116_reproducibility.py
+```
+
+Le script exige les empreintes des trois états (v115, delta, v116), vérifie
+chaque ancienne fiche modifiée par son ID et son empreinte et chaque ancienne
+tranche de relations octet à octet après sérialisation ordonnée. Il refuse
+toute autre source ou tout écrasement d'un fichier différent, y compris du
+v115. Les contrôles finaux vérifient les cardinalités, les ID d'entité et de
+relations explicites non dupliqués, l'absence de nouveaux homonymes exacts
+(nom et ensemble de types), de nouveau triplet dupliqué ou de nouvel endpoint
+manquant ; l'exception historique d'endpoint tronqué et le triplet déjà
+dupliqué sont inchangés. Les relations historiquement sans ID (2 153 puis
+2 146) sont identifiées par leur position et leur contenu et ne sont pas
+artificiellement renumérotées. La sortie JSON (UTF-8, retrait de deux espaces,
+ordre historique, sans saut de ligne final) doit reproduire exactement
+l'empreinte v116 `9752bcea40ab1c420b2cebd0c1438eede1bfd1fbf9e0633fdb59cccba0011472`.

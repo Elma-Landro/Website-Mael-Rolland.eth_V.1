@@ -2,13 +2,17 @@
 <html lang="fr" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Graphe documentaire de l’Observatoire · Maël Rolland</title>
+  <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="description" content="Suivre les acteurs, les concepts et les sources de la thèse de Maël Rolland sur la gouvernance de Bitcoin et d’Ethereum. Graphe de recherche en cours de construction.">
   <link rel="icon" href="favicon_32x32.png">
+  <link rel="preload" as="style" href="graphe.lecture.css">
   <link rel="stylesheet" href="graphe.lecture.css">
   <script defer src="graphe-observatoire-index.js"></script>
+  <link rel="preload" as="style" href="graphe-observatoire.css">
   <link rel="stylesheet" href="graphe-observatoire.css">
   <script defer src="graphe-observatoire.lecture.js"></script>
 </head>
